@@ -4,24 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ed">
-<title>雀神記帳本 V3.8｜暖白山景</title>
-
+<title>雀神記帳本 V3.9｜暖白山景</title>
 <style>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-:root{
-color-scheme:light;
---ink:#352b24;
---gold:#88591e;
---light:#79695d;
---line:1px solid #eae3d9;
---paper:#f6f3ed;
---safe:env(safe-area-inset-bottom,0px);
-background:var(--paper);
-color:var(--ink);
-font:16px/1.5 -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
--webkit-text-size-adjust:100%;
-scroll-padding-bottom:calc(88px + var(--safe))
-}
+:root{color-scheme:light;--ink:#352b24;--gold:#88591e;--light:#79695d;--line:1px solid #eae3d9;--paper:#f6f3ed;--safe:env(safe-area-inset-bottom,0px);background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(88px + var(--safe))}
 [hidden],.hidden{display:none!important}
 body{margin:auto;max-width:550px;padding:env(safe-area-inset-top,0px) 12px calc(94px + var(--safe));font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 button,input,select,textarea{font:inherit;color:inherit;border:1px solid #ded5c9;border-radius:11px;background:#fff;min-height:44px;padding:7px 10px}
@@ -40,8 +26,6 @@ small,.muted,label{color:var(--light);font-size:14px}
 .row,.between,.player-row,.history-item,.match-label,.title{display:flex;align-items:center;gap:8px}
 .between,.match-label{justify-content:space-between}
 .row>*{flex:1}
-
-/* 暖白山景首頁 */
 header{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;margin:0 -12px;padding:14px 20px;overflow:hidden}
 header small{display:block;font-size:12px;letter-spacing:.06em}
 h1:before{content:"中";font:700 .7em/1.35 "Songti TC",serif;display:inline-block;text-align:center;width:1.1em;background:#a43f29;color:#fff8eb;border-radius:5px;margin-right:.32em;vertical-align:.07em}
@@ -67,8 +51,6 @@ body[data-page=rank] #art{display:block;position:absolute;width:100%;height:100%
 #rankingTabs button[aria-pressed=false]{background:none;color:var(--light)}
 #rankingTabs button[aria-pressed=true]{box-shadow:0 2px 4px #4d32172e}
 #quickSquadArea button{white-space:nowrap;flex:none;font-size:14px;background:#fbf7f0}
-
-/* 英雄榜 */
 table{width:100%;table-layout:fixed;border-spacing:0;text-align:center}
 th{font-size:13px;color:var(--light);font-weight:500;padding:10px 0}
 td{padding:10px 3px;border-bottom:var(--line)}
@@ -87,40 +69,20 @@ td{padding:10px 3px;border-bottom:var(--line)}
 #summaryBody .rank-leader td,#summaryBody .rank-last td{height:56px;border:none}
 #summaryBody td:first-child{border-radius:12px 0 0 12px;color:#84715f;font-weight:600}
 #summaryBody td:last-child{border-radius:0 12px 12px 0}
-
-/* 金銀銅皇冠 */
 .crown{width:36px;max-width:100%;display:block;margin:auto;fill:#d89b24}
 .crown text{font:bold 16px Arial,sans-serif;fill:#492b06}
 tr:nth-child(2) .crown{fill:#b8c2cb}
 tr:nth-child(2) .crown text{fill:#273646}
 tr:nth-child(3) .crown{fill:#d9986e}
 tr:nth-child(3) .crown text{fill:#4b230e}
-
-/* 黑金老闆 */
-.boss{
-display:inline-block;
-padding:4px 6px;
-border:1px solid #c4a063;
-border-radius:7px;
-color:#ffdb88;
-background:linear-gradient(125deg,#141311,#38322a 49%,#100f0e);
-font-size:13px;
-font-weight:700;
-letter-spacing:1px;
-white-space:nowrap;
-box-shadow:0 2px 4px #34230921
-}
+.boss{display:inline-block;padding:4px 6px;border:1px solid #c4a063;border-radius:7px;color:#ffdb88;background:linear-gradient(125deg,#141311,#38322a 49%,#100f0e);font-size:13px;font-weight:700;letter-spacing:1px;white-space:nowrap;box-shadow:0 2px 4px #34230921}
 .crown+.boss{margin:2px 0}
 .win{color:#b73c2a;font-weight:700}
 .lose{color:#206952;font-weight:700}
-
-/* 底部導航 */
 nav,#batchToolbar{position:fixed;left:0;right:0;bottom:0;max-width:550px;margin:auto;z-index:50;display:flex;background:#fffdf9f7;border-top:var(--line);padding-bottom:var(--safe);box-shadow:0 -4px 16px #43332409}
 nav button,#batchToolbar button{flex:1;background:none;border:none;color:var(--light);font-size:13px;padding:8px 0;min-height:65px;border-radius:0}
 nav svg{display:block;margin:auto auto 4px}
 nav [aria-current=page]{color:#74491c;box-shadow:inset 0 3px #ad8045;background:linear-gradient(#f6ecdb,transparent)}
-
-/* 記帳輸入 */
 #inputCard label{display:block;margin:12px 0 4px}
 #inputCard label>*{margin-top:5px}
 .player-row{margin-top:11px}
@@ -143,8 +105,6 @@ nav [aria-current=page]{color:#74491c;box-shadow:inset 0 3px #ad8045;background:
 summary{padding:12px 0;color:var(--gold)}
 details{margin-top:7px;border-top:var(--line)}
 #manageList button,#locList button{margin:3px}
-
-/* 彈出視窗 */
 .overlay{position:fixed;z-index:100;inset:0;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:#30251e80;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .sheet{max-height:84vh;width:94%;max-width:460px;overflow:auto}
 .player-stats-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
@@ -158,341 +118,284 @@ details{margin-top:7px;border-top:var(--line)}
 .match-switch:checked~.match-grid,.match-switch:checked~.match-extra{display:block;padding:10px 16px;background:#faf6ee;font-size:14px}
 .match-grid>div{padding:4px 0}
 
-/* V3.8 聽牌計算機 */
-#calcCard{padding:12px 10px}
-#melds{width:auto;min-height:36px;padding:4px}
-#tools{margin:10px 0;gap:4px}
-#tools button{padding:6px;font-size:14px;min-height:39px;flex:auto;white-space:nowrap}
-
+/* V3.9 淡玉綠立體麻將 */
+#calcCard{
+ --pine:#174f43;
+ --light:#375f53;
+ --edge:#9cbfb1;
+ --rim:inset 0 1px #ffffffc9,0 2px 2px #37644e17;
+ --glass:linear-gradient(155deg,#f7fff9,#d8eee3);
+ padding:14px 10px;
+ background:linear-gradient(145deg,#edf9f0,#d3ebdf 68%,#e5f3e9);
+ color:var(--pine);
+ border-color:#afcfc0;
+ box-shadow:inset 0 1px 1px #fff,0 2px #b1c9bc,0 8px 22px #224f401c
+}
+#calcCard>.between{padding:0 3px}
+#calcCard label{font-weight:500}
+#melds,#tools button,.more,#undoTile{
+ background:var(--glass);
+ border:1px solid var(--edge);
+ color:var(--pine);
+ box-shadow:var(--rim)
+}
+#melds{width:auto;min-height:36px;padding:4px 6px;margin-left:3px}
+#tools{display:grid;grid-template-columns:1.5fr 1.12fr 1fr 1fr;gap:5px;margin:12px 0}
+#tools button{padding:5px 2px;font-size:14px;min-height:40px;white-space:nowrap}
+#tools [aria-pressed=true],#calcCard .more[aria-expanded=true]{
+ background:linear-gradient(155deg,#347b65,#155646);
+ box-shadow:inset 0 1px #ffffff4d,0 2px #103f35,0 4px 7px #1b56412b;
+ color:#fffdf3;
+ border-color:#215d4e
+}
+#tools button:disabled,#undoTile:disabled{
+ opacity:1;
+ color:#536e64;
+ background:#d8e9df;
+ box-shadow:inset 0 1px 2px #30564012
+}
 .rack,#keypad{
-display:grid;
-grid-template-columns:repeat(9,minmax(0,1fr));
-gap:8px 4px;
-align-content:start
+ display:grid;
+ grid-template-columns:repeat(9,minmax(0,1fr));
+ gap:10px 5px;
+ align-content:start
 }
-
+.rack,#keypad,#calcResult{
+ border-radius:14px;
+ border:1px solid #8ab9a7;
+ box-shadow:inset 0 2px 5px #1c56462e,0 1px 1px #fff9
+}
 .rack{
-padding:6px 4px 10px;
-position:relative;
-min-height:min(178px,calc(31vw + 7px));
-background:#eee8de;
-border:1px solid #e0d6c6;
-border-radius:12px;
-max-height:33vh;
-overflow:auto
+ padding:8px 5px 13px;
+ position:relative;
+ background:linear-gradient(155deg,#aad3be,#c4e5d4);
+ min-height:clamp(68px,18vw,84px);
+ max-height:33vh;
+ overflow:auto
 }
-
 .rack:empty:before{
-content:attr(aria-label);
-position:absolute;
-top:40%;
-width:100%;
-text-align:center;
-font-size:14px;
-color:var(--light)
+ content:attr(aria-label);
+ position:absolute;
+ top:50%;
+ transform:translateY(-50%);
+ width:100%;
+ text-align:center;
+ font-size:14px;
+ color:#2b594b
+}
+#hand{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:visible;
+ gap:0;
+ padding:6px 3px 9px
+}
+#tileTip{text-align:center;color:#365d53;font-size:12px;padding:8px 0}
+#keypad{
+ padding:9px 7px 14px;
+ margin:0 -5px;
+ background:radial-gradient(ellipse at 32% 8%,#b9e1ce,#8cbeaa 92%);
+ border-color:#82ae9e
 }
 
+/* 象牙白牌面及玉綠色立體底座 */
 .tile{
-padding:2px 1px;
-min-height:0;
-display:block;
-border:none;
-background:linear-gradient(120deg,#fff,#fffaf0);
-border-radius:5px;
-box-shadow:0 0 0 1px #d5cbbb,0 3px #c6b69e,0 4px 3px #60411833;
-align-self:start;
-user-select:none;
--webkit-user-select:none
+ -webkit-appearance:none;
+ appearance:none;
+ display:block;
+ min-height:0;
+ padding:2px 1px;
+ border:none;
+ border-radius:6px;
+ background:linear-gradient(148deg,#fff 3%,#fffef4 51%,#edf3dd);
+ align-self:start;
+ user-select:none;
+ -webkit-user-select:none;
+ box-shadow:
+ inset 1px 1px 1px #fff,
+ inset -1px -1px 1px #ced9c0,
+ 0 0 0 .8px #598c7c,
+ 0 2px #c2d6bb,
+ 0 4px #4ca389,
+ 0 5px #206a55,
+ 1px 7px 4px #214d3b61
 }
-
 .tile svg{display:block;width:100%;height:auto;pointer-events:none}
 .tile:disabled{opacity:1}
-.tile.used{opacity:.32}
-
-/* 單行手牌 */
-
-#hand{
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:visible;
-min-height:clamp(64px,17.5vw,82px);
-padding:6px 3px 8px;
-gap:0;
-background:linear-gradient(#efe8dc,#f5efe5);
-box-shadow:inset 0 2px 5px #7251280b
+#keypad .tile{position:relative}
+#keypad .tile:before{
+ content:"";
+ position:absolute;
+ top:-3px;
+ left:0;
+ right:0;
+ bottom:-5px
 }
-
-#hand:empty:before{
-top:50%;
-transform:translateY(-50%)
+#keypad .tile:disabled:not(.used){
+ filter:saturate(.78);
+ box-shadow:inset 0 1px #fff,0 0 0 1px #73a28e,0 2px #528d78
 }
-
+#keypad .tile.used{
+ opacity:.5;
+ box-shadow:inset 0 2px 3px #356c55b0;
+ transform:translateY(3px)
+}
+#hand .tile,#calcResult .tile{
+ border-radius:4px;
+ box-shadow:
+ inset 0 1px #fff,
+ 0 0 0 .7px #649381,
+ 0 1.5px #bfd4b9,
+ 0 3px #438f76,
+ 0 4px 2px #18443152
+}
 #hand .tile{
-flex:1 1 0;
-width:0;
-max-width:36px;
-margin:0 1px;
-align-self:center;
-padding:2px 0;
-border-radius:3px;
-position:relative
+ flex:1 1 0;
+ width:0;
+ max-width:36px;
+ margin:0 1px;
+ align-self:center;
+ padding:2px 0;
+ position:relative
 }
-
-#hand .tile:before{
-content:"";
-position:absolute;
-inset:-10px 0
+#hand .tile:before{content:"";position:absolute;inset:-10px 0}
+#hand .tile:active{transform:translateY(-3px)}
+#undoTile{grid-column:span 2;font-size:22px;padding:0}
+#keypad .tile:active:not(:disabled){
+ transform:translateY(3px);
+ box-shadow:inset 0 1px 2px #c5d5bf,0 2px #276f58;
+ filter:none
 }
-
-#hand .tile:active{
-transform:translateY(-3px)
+@media(prefers-reduced-motion:no-preference){
+ #keypad .tile{transition:transform 90ms,box-shadow 90ms}
 }
-
-#undoTile{
-grid-column:span 2;
-font-size:22px;
-padding:0;
-background:#f4eee4
-}
-
-#tileTip{
-text-align:center;
-color:var(--light);
-font-size:12px;
-padding:8px 0
-}
-
-/* 聽牌結果 */
-
 #calcResult{
-margin:17px 0 3px;
-background:#faf6ee;
-border:1px solid #e3d9c8;
-border-radius:13px;
-overflow:hidden
+ margin:14px 0 3px;
+ background:linear-gradient(120deg,#f1faf1,#e2f3e9);
+ border-color:#9dc4b3;
+ box-shadow:var(--rim);
+ overflow:hidden
 }
-
 #calcResult:empty{display:none}
 #calcResult>.muted{padding:13px;text-align:center}
-
-.advice{
-padding:11px 9px;
-scroll-margin-top:12px
-}
-
-.advice+.advice{border-top:var(--line)}
-
-.answer,.discard,.waits{
-display:flex;
-align-items:center
-}
-
-.answer{
---space:7px;
-font-size:15px;
-color:var(--gold);
-font-weight:700
-}
-
-.answer>*+*,.discard .tile{
-margin-left:var(--space)
-}
-
-.discard{
-border-right:1px solid #ddd0b8;
-padding-right:var(--space);
-flex:none
-}
-
+.advice{padding:12px 9px;scroll-margin-top:12px}
+.advice+.advice{border-top:1px solid #b6d6c7}
+.answer,.discard,.waits{display:flex;align-items:center}
+.answer{--space:7px;font-size:15px;font-weight:700}
+.answer>*+*,.discard .tile{margin-left:var(--space)}
+.discard{border-right:1px solid #a6c8b9;padding-right:var(--space);flex:none;color:#7f4635}
 .waits{flex:1}
-
 .waits button{
-border:none;
-padding:0 2px;
-background:transparent;
-flex:1 1 0;
-max-width:39px;
-min-height:45px;
-display:grid;
-grid-template-columns:minmax(0,1fr);
-place-items:center
+ border:none;
+ padding:0 2px;
+ background:transparent;
+ flex:1 1 0;
+ max-width:39px;
+ min-height:45px;
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ place-items:center
 }
-
-#calcResult .waits .tile{
-align-self:center;
-width:100%;
-max-width:30px
-}
-
-#calcResult .tile{
-width:30px;
-flex:none;
-border-radius:4px;
-box-shadow:0 0 0 1px #d9cdbb,0 2px #c2b197
-}
-
+#calcResult .waits .tile{align-self:center;width:100%;max-width:30px}
+#calcResult .tile{width:30px;flex:none}
 #calcResult .waits [aria-pressed=true] .tile{
-box-shadow:0 0 0 1.5px #ab6a26,0 2px #b67830;
-background:#ffedb6
+ box-shadow:0 0 0 1.5px #ab6a26,0 3px #b67830,0 5px 4px #774c2929;
+ background:linear-gradient(#fff4ce,#ffdc86);
+ transform:translateY(-1px)
 }
-
-.more{
-font-size:14px;
-min-height:40px;
-background:#fffefa;
-border:1px solid #d4c4ab;
-padding:6px 10px;
-white-space:nowrap
-}
-
-/* 單行拆牌詳情 */
-
-.explain{
-margin:11px 0 1px;
-border-top:1px solid #e6dac9;
-padding-top:5px
-}
-
-.strip{
-display:flex;
-align-items:center;
-justify-content:center;
-padding:15px 0 14px
-}
-
-/* 每三張牌為一組 */
-
+.more{font-size:14px;min-height:40px;padding:6px 10px;white-space:nowrap}
+.explain{margin:12px 0 1px;border-top:1px solid #bedbce;padding-top:5px}
+.strip{display:flex;align-items:center;justify-content:center;padding:15px 0 14px}
 .pack{
-display:grid;
-grid-auto-flow:column;
-grid-auto-columns:minmax(0,1fr);
-flex:3 1 0;
-max-width:108px;
-position:relative
+ display:grid;
+ grid-auto-flow:column;
+ grid-auto-columns:minmax(0,1fr);
+ flex:3 1 0;
+ max-width:108px;
+ position:relative
 }
-
-/* 將眼兩張 */
-
-.pack.eye{
-flex-grow:2;
-max-width:72px
-}
-
-/* 每組之間的間距 */
-
-.pack+.pack{
-margin-left:clamp(4px,1.25vw,7px)
-}
-
-/* 每組下方獨立紅線 */
-
+.pack.eye{flex-grow:2;max-width:72px}
+.pack+.pack{margin-left:clamp(4px,1.25vw,7px)}
 .pack:after{
-content:"";
-position:absolute;
-bottom:-8px;
-left:1px;
-right:1px;
-height:2px;
-background:#bd4939;
-border-radius:2px
+ content:"";
+ position:absolute;
+ bottom:-9px;
+ left:1px;
+ right:1px;
+ height:2px;
+ background:#b0392d;
+ border-radius:2px
 }
-
 #calcResult .pack .tile{
-width:calc(100% - 1.6px);
-justify-self:center;
-padding:2px 0;
-border-radius:3px;
-box-shadow:0 0 0 .7px #cbbda9,0 2px #b9aa92,0 3px 3px #3e220e13
+ width:calc(100% - 1.6px);
+ justify-self:center;
+ padding:2px 0;
+ border-radius:3px;
+ box-shadow:0 0 0 .7px #7ca890,0 2px #64a68d,0 3px 1px #28534040
 }
-
-/* 等待的牌以淡金色標示 */
-
 #calcResult .pack .incoming{
-position:relative;
-background:#ffedbb;
-box-shadow:0 0 0 1px #ae4a26,0 2px #bc7337
+ position:relative;
+ background:linear-gradient(#fff2b9,#ffda81);
+ box-shadow:0 0 0 1px #ae4a26,0 2px #bc7337
 }
-
-/* 聽牌位置紅色箭頭 */
-
 .incoming:before{
-content:"";
-position:absolute;
-bottom:calc(100% + 4px);
-left:50%;
-transform:translateX(-50%);
-border:5px solid transparent;
-border-top:6px solid #b33222;
-border-bottom:0
+ content:"";
+ position:absolute;
+ bottom:calc(100% + 4px);
+ left:50%;
+ transform:translateX(-50%);
+ border:5px solid transparent;
+ border-top:6px solid #b33222;
+ border-bottom:0
 }
-
-.incoming svg{opacity:.72}
-
-/* 聽牌說明 */
-
-.caption{
-font-size:13px;
-color:#5e4a39;
-min-height:34px
-}
-
+.caption{font-size:13px;color:#305247;min-height:34px}
 .caption b{
-display:inline-block;
-color:#a03525;
-border-radius:6px;
-background:#f9e7de;
-padding:3px 7px;
-margin-right:6px;
-white-space:nowrap
+ display:inline-block;
+ color:#963522;
+ border-radius:6px;
+ background:#f9e7de;
+ padding:3px 7px;
+ margin-right:6px;
+ white-space:nowrap
 }
-
 .caption .nextWay{
-font-size:13px;
-border:0;
-padding:6px 0 6px 5px;
-min-height:36px;
-background:transparent;
-color:#845615
+ font-size:13px;
+ border:0;
+ padding:6px 0 6px 5px;
+ min-height:36px;
+ background:transparent;
+ color:#156249
 }
-
-/* 小尺寸手機 */
-
 @media(max-width:360px){
-.answer{--space:4px}
-.advice{padding:10px 6px}
-.more{padding:6px}
-#calcResult .tile{width:27px}
-.waits button{max-width:34px;padding:0 1.5px}
+ .answer{--space:4px}
+ .advice{padding:10px 6px}
+ .more{padding:6px}
+ #calcResult .tile{width:27px}
+ .waits button{max-width:34px;padding:0 1.5px}
 }
-
 @media(max-width:375px){
-.card,#calcCard{padding:11px 8px}
-.player-row{gap:4px}
-.player-row .score-input{width:68px}
-.sign-btn{flex-basis:36px;min-height:37px}
-#tools button{font-size:13px;padding:4px}
-#groupStatsTable td:nth-child(4){font-size:16px;padding-right:5px}
-#keypad,.rack{column-gap:3px}
-#tileTip{font-size:12px}
-.history-item>aside button{display:block;margin-top:3px}
-.boss{font-size:12px;padding:3px}
+ .card,#calcCard{padding:11px 8px}
+ .player-row{gap:4px}
+ .player-row .score-input{width:68px}
+ .sign-btn{flex-basis:36px;min-height:37px}
+ #tools button{font-size:13px;padding:4px 1px}
+ #groupStatsTable td:nth-child(4){font-size:16px;padding-right:5px}
+ #keypad,.rack{column-gap:4px}
+ #tileTip{font-size:12px}
+ .history-item>aside button{display:block;margin-top:3px}
+ .boss{font-size:12px;padding:3px}
 }
 </style>
 </head>
-
 <body data-page="rank">
 
 <header>
 <div>
-<small>V3.8 <span id="dot"></span><span id="statusText">連線中</span></small>
+<small>V3.9 <span id="dot"></span><span id="statusText">連線中</span></small>
 <h1>雀神記帳本</h1>
 </div>
-
-<button id="book">
-<span id="currentLocationName">蕙儀家</span> ▾
-</button>
-
+<button id="book"><span id="currentLocationName">蕙儀家</span> ▾</button>
 <svg id="art" viewBox="0 0 400 166" preserveAspectRatio="none" aria-hidden="true">
 <defs>
 <linearGradient id="mist">
@@ -528,7 +431,6 @@ color:#845615
 </header>
 
 <main>
-
 <section class="card" id="statsCard">
 <div class="between">
 <div class="title">
@@ -550,19 +452,11 @@ color:#845615
 
 <table id="groupStatsTable">
 <thead>
-<tr>
-<th>名次</th>
-<th>牌友</th>
-<th>場次</th>
-<th>累積輸贏</th>
-</tr>
+<tr><th>名次</th><th>牌友</th><th>場次</th><th>累積輸贏</th></tr>
 </thead>
 <tbody id="summaryBody"></tbody>
 </table>
-
-<p id="rankingHint" class="muted">
-點牌友看戰績，再點日期或金額看明細
-</p>
+<p id="rankingHint" class="muted">點牌友看戰績，再點日期或金額看明細</p>
 
 <div id="personalStatsView" hidden>
 <div class="row">
@@ -582,26 +476,18 @@ color:#845615
 
 <section id="inputCard" class="card" hidden>
 <h2 id="inputTitle">新增戰績</h2>
-
-<label>日期
-<input id="dateInput" type="date">
-</label>
+<label>日期<input id="dateInput" type="date"></label>
 
 <div id="groupInputArea">
 <label>快速發車</label>
 <div id="quickSquadArea"></div>
 
 <div class="row">
-<label>將數
-<input id="jiangInput" type="number" inputmode="numeric" value="1">
-</label>
-<label>東錢
-<input id="dongInput" type="number" inputmode="numeric" value="0">
-</label>
+<label>將數<input id="jiangInput" type="number" inputmode="numeric" value="1"></label>
+<label>東錢<input id="dongInput" type="number" inputmode="numeric" value="0"></label>
 </div>
 
 <div id="playersArea"></div>
-
 <button class="wide" id="addPlayer">＋ 新增選手</button>
 
 <details id="highlightInputs">
@@ -615,9 +501,7 @@ color:#845615
 </div>
 
 <div id="personalInputArea" hidden>
-<label>地點／局名
-<select id="personalLocSelect"></select>
-</label>
+<label>地點／局名<select id="personalLocSelect"></select></label>
 <input id="personalLocCustom" placeholder="輸入新地點" hidden>
 
 <details>
@@ -625,9 +509,7 @@ color:#845615
 <div id="locList"></div>
 </details>
 
-<label>底／台
-<select id="personalStakeSelect"></select>
-</label>
+<label>底／台<select id="personalStakeSelect"></select></label>
 <input id="personalStakeCustom" placeholder="例如 300/100" hidden>
 
 <label>當日輸贏金額</label>
@@ -646,36 +528,28 @@ color:#845615
 </div>
 
 <div id="errorMsg" role="alert"></div>
-
 <button id="saveBtn" class="wide gold">儲存紀錄</button>
-
 <div class="between">
 <button id="manage" class="wide">管理選手</button>
 <button id="cancelBtn" class="wide" hidden>取消修改</button>
 <button id="cancelBtnPersonal" class="wide" hidden>取消修改</button>
 </div>
-
 <div id="manageList" hidden></div>
 </section>
 
 <section class="card" id="historyCard" hidden>
 <h2 id="historyHeader">歷史紀錄</h2>
-
 <div id="filters">
-<select id="filterYear">
-<option value="ALL">全部年份</option>
-</select>
+<select id="filterYear"><option value="ALL">全部年份</option></select>
 <input type="month" id="filterMonth">
 <button id="clearFilters">清除</button>
 </div>
-
 <div id="actions">
 <button class="danger" id="batch">批次刪除</button>
 <button id="import">匯入</button>
 <button id="backup">備份</button>
 <button id="excel">Excel</button>
 </div>
-
 <div id="historyList"></div>
 </section>
 
@@ -684,29 +558,15 @@ color:#845615
 <h2>統計數據</h2>
 <small id="statsRange"></small>
 </div>
-
 <div class="row">
-<div class="box">
-<small>總將數</small>
-<b id="grandTotalJiang"></b>
+<div class="box"><small>總將數</small><b id="grandTotalJiang"></b></div>
+<div class="box"><small>總東錢</small><b id="grandTotalDong"></b></div>
 </div>
-<div class="box">
-<small>總東錢</small>
-<b id="grandTotalDong"></b>
-</div>
-</div>
-
-<div class="box">
-單場最大台　<span id="maxTaiRecord"></span>
-</div>
-
+<div class="box">單場最大台　<span id="maxTaiRecord"></span></div>
 <table>
-<thead>
-<tr><th>月份</th><th>將數</th><th>東錢</th></tr>
-</thead>
+<thead><tr><th>月份</th><th>將數</th><th>東錢</th></tr></thead>
 <tbody id="monthlyStatsBody"></tbody>
 </table>
-
 <div id="yearlyStatsFoot" class="box"></div>
 </section>
 
@@ -716,7 +576,6 @@ color:#845615
 </section>
 
 <section id="calcCard" class="card" hidden>
-
 <div class="between">
 <h2>聽牌計算</h2>
 <label>吃碰槓 <select id="melds"></select></label>
@@ -730,15 +589,10 @@ color:#845615
 </div>
 
 <div class="rack" id="hand" aria-label="點下方牌面加入手牌"></div>
-
 <div class="rack" id="known" aria-label="點下方牌面登記已見牌" hidden></div>
-
 <div id="tileTip"></div>
-
 <div id="keypad"></div>
-
 <div id="calcResult" aria-live="polite"></div>
-
 </section>
 
 </main>
@@ -800,19 +654,12 @@ const all=s=>[...document.querySelectorAll(s)];
 const val=id=>$(id).value;
 const set=(id,x)=>$(id).textContent=x;
 const hide=(id,v)=>$(id).hidden=v;
+
 const num=x=>Number(x)||0;
 const fmt=n=>num(n).toLocaleString('zh-TW');
-
-const amount=(n,money=false)=>
-(n>0?'+':n<0?'-':'')+
-(money?'$':'')+
-fmt(Math.abs(n));
-
+const amount=(n,money=false)=>(n>0?'+':n<0?'-':'')+(money?'$':'')+fmt(Math.abs(n));
 const color=n=>n>0?'win':n<0?'lose':'';
-
-const people=r=>Object.values(r.details||{})
-.filter(p=>p&&p.name);
-
+const people=r=>Object.values(r.details||{}).filter(p=>p&&p.name);
 const unique=a=>[...new Set(a)];
 const year=()=>todayTW().slice(0,4);
 const tz='Asia/Taipei';
@@ -846,23 +693,14 @@ function clear(e){
 
 function opts(e,label,items,old=''){
  clear(e).add(new Option(label,''));
-
- for(const x of items)
- e.add(new Option(x,x));
-
+ for(const x of items)e.add(new Option(x,x));
  e.value=old;
-
  if(e.selectedIndex<0)e.value=''
 }
 
 function line(a,b,c=''){
  const e=make('div','between line');
-
- e.append(
-  make('span','',a),
-  make('b',c,b)
- );
-
+ e.append(make('span','',a),make('b',c,b));
  return e
 }
 
@@ -880,9 +718,7 @@ async function attempt(fn){
 
 const pin=()=>prompt('請輸入安全密碼')==='8888';
 
-const defaults=[
- '宥辰','夏瑋','蕙儀','H','盛安','一中'
-];
+const defaults=['宥辰','夏瑋','蕙儀','H','盛安','一中'];
 
 const squads=[
  [1,0,2,4],
@@ -893,57 +729,29 @@ const squads=[
 const hands='平胡 碰碰胡 混一色 清一色 三暗刻 四暗刻 五暗刻 門清自摸 全求人 大三元 小三元 大四喜 小四喜 字一色 七搶一 八仙過海 天胡 地胡 人胡 流局'.split(' ');
 
 let db,recordsRef,playersRef,settingsRef;
-let bookId='default';
-let group=true;
-let version=0;
+let bookId='default',group=true,version=0;
+let players=defaults,books={},locations=[],stakes=[];
+let records=[],shown=[],ranked=[];
+let activePage='rank',positions={};
+let rankingPeriod=year(),day=todayTW(),status='loading';
+let editing=null,modalName=null,batch=false,serial=0;
 
-let players=defaults;
-let books={};
-let locations=[];
-let stakes=[];
-let records=[];
-let shown=[];
-let ranked=[];
-
-let activePage='rank';
-let positions={};
-let rankingPeriod=year();
-let day=todayTW();
-let status='loading';
-
-let editing=null;
-let modalName=null;
-let batch=false;
-let serial=0;
-
-/* 底部導航 */
-
-const pages=[
- 'rank','entry','history','stats','calc'
-];
+const pages=['rank','entry','history','stats','calc'];
 
 const icons=[
-'M6 4h12v5a6 6 0 0 1-12 0zM6 6H2q0 7 5 6m11-6h4q0 7-5 6M12 15v5m-5 1h10',
-'M11 4H4v16h16v-7M8 16l1-4L19 2l3 3-10 10Z',
-'M4 3h16v18H4zM8 3v18m4-12h5m-5 4h4',
-'M3 20h18M6 16v-6m6 6V4m6 12V8',
-'M4 3h16v18H4zM8 8h8v5H8zM12 6v12'
+ 'M6 4h12v5a6 6 0 0 1-12 0zM6 6H2q0 7 5 6m11-6h4q0 7-5 6M12 15v5m-5 1h10',
+ 'M11 4H4v16h16v-7M8 16l1-4L19 2l3 3-10 10Z',
+ 'M4 3h16v18H4zM8 3v18m4-12h5m-5 4h4',
+ 'M3 20h18M6 16v-6m6 6V4m6 12V8',
+ 'M4 3h16v18H4zM8 8h8v5H8zM12 6v12'
 ];
 
 const nav=pages.map((p,i)=>{
  const b=btn('',()=>goPage(p));
-
  b.dataset.page=p;
-
- b.innerHTML=
- '<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
-
- b.append(make('span','',[
-  '英雄榜','記一場','紀錄','統計','聽牌'
- ][i]));
-
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
+ b.append(make('span','',['英雄榜','記一場','紀錄','統計','聽牌'][i]));
  $('bottomNav').append(b);
-
  return b
 });
 
@@ -952,11 +760,9 @@ function goPage(p,top=false){
 
  const same=p===activePage;
 
- if(!same)
- positions[activePage]=Math.max(0,scrollY);
+ if(!same)positions[activePage]=Math.max(0,scrollY);
 
  document.activeElement.blur();
-
  document.body.dataset.page=activePage=p;
 
  const target={
@@ -967,19 +773,16 @@ function goPage(p,top=false){
   calc:'calcCard'
  }[p];
 
- for(const e of all('main>section'))
- e.hidden=e.id!==target;
+ for(const e of all('main>section'))e.hidden=e.id!==target;
 
- const host=p==='history'?'historyHeader':
- p==='stats'?
- (group?'groupStatsHeader':'personalStatsHeader'):
- p==='rank'&&!group?'statsTitle':'';
+ const host=p==='history'
+  ?'historyHeader'
+  :p==='stats'
+  ?(group?'groupStatsHeader':'personalStatsHeader')
+  :p==='rank'&&!group?'statsTitle':'';
 
  if(host){
-  const anchor=host==='statsTitle'?
-  $(host).closest('.between'):$(host);
-
-  anchor.after($('filters'))
+  (host==='statsTitle'?$(host).closest('.between'):$(host)).after($('filters'))
  }
 
  hide('filters',!host);
@@ -987,31 +790,27 @@ function goPage(p,top=false){
  nav[0].lastChild.textContent=group?'英雄榜':'我的金庫';
  nav[1].lastChild.textContent=editing?'修改中':'記一場';
 
- nav.forEach(b=>b.dataset.page===p?
- b.setAttribute('aria-current','page'):
- b.removeAttribute('aria-current'));
+ nav.forEach(b=>{
+  if(b.dataset.page===p)b.setAttribute('aria-current','page');
+  else b.removeAttribute('aria-current')
+ });
 
  window.scrollTo(0,same||top?0:positions[p]||0)
 }
 
-/* 日期與跨年切換 */
-
 function refreshCalendar(){
  const now=todayTW();
-
  if(day===now)return;
 
- if(!editing&&
- val('dateInput')===day&&
- !$('dateInput').dataset.manual)
- $('dateInput').value=now;
+ if(!editing&&val('dateInput')===day&&!$('dateInput').dataset.manual){
+  $('dateInput').value=now
+ }
 
- if(day.slice(0,4)!==year()&&
- rankingPeriod===day.slice(0,4))
- rankingPeriod=year();
+ if(day.slice(0,4)!==year()&&rankingPeriod===day.slice(0,4)){
+  rankingPeriod=year()
+ }
 
  day=now;
-
  renderRanking()
 }
 
@@ -1019,18 +818,17 @@ $('dateInput').oninput=()=>{
  $('dateInput').dataset.manual='1'
 };
 
-/* Firebase 帳本 */
+/* 帳本及雲端資料 */
 
 function initLocation(id,name,type){
- for(const ref of [
-  recordsRef,playersRef,settingsRef
- ])if(ref)ref.off();
+ for(const ref of [recordsRef,playersRef,settingsRef]){
+  if(ref)ref.off()
+ }
 
  const ticket=++version;
  const pre=id==='default'?'':'locations/'+id+'/';
 
  bookId=id;
-
  group=type==='group';
 
  set('currentLocationName',name);
@@ -1061,17 +859,14 @@ function initLocation(id,name,type){
  $('rankingControls').classList.toggle('hidden',!group);
 
  hide('manage',!group);
-
  set('statsTitle',group?'英雄榜':'我的金庫');
  set('rankingSummary','');
-
  hide('rankingHint',true);
 
  $('filterMonth').value='';
  $('filterYear').value='ALL';
 
  closePlayerStats();
-
  personalOptions();
  reset();
  goPage('rank',true);
@@ -1084,11 +879,9 @@ function initLocation(id,name,type){
    const data=s.val();
    const names=Object.keys(data||{});
 
-   players=data?
-   unique([
-    ...defaults.filter(n=>names.includes(n)),
-    ...names
-   ]):[...defaults];
+   players=data
+    ?unique([...defaults.filter(n=>names.includes(n)),...names])
+    :[...defaults];
 
    if(!data){
     attempt(()=>playersRef.update(
@@ -1096,37 +889,31 @@ function initLocation(id,name,type){
     ))
    }
 
-   for(const r of rows())
-   fillName(
-    r,
-    playerName(r),
-    !r.querySelector('input').hidden
-   );
+   for(const r of rows()){
+    fillName(r,playerName(r),!r.querySelector('input').hidden)
+   }
 
    winners();
    manageList()
+
   },()=>err('無法讀取牌友名單'))
  }else{
   settingsRef.on('value',s=>{
    if(ticket!==version)return;
 
    const x=s.val()||{};
-
    locations=Object.keys(x.myLocations||{});
 
    const st=new Set(['50/20','100/20']);
 
    function read(o,p=''){
     for(const [k,v] of Object.entries(o||{})){
-     if(v&&typeof v==='object')
-     read(v,p+k+'/');
-
+     if(v&&typeof v==='object')read(v,p+k+'/');
      else if(v)st.add(p+k)
     }
    }
 
    read(x.myStakes);
-
    stakes=[...st];
 
    personalOptions()
@@ -1137,40 +924,34 @@ function initLocation(id,name,type){
   if(ticket!==version)return;
 
   records=Object.entries(s.val()||{})
-  .filter(([,r])=>r&&typeof r.date==='string')
-  .map(([id,r])=>({...r,id}))
-  .sort((a,b)=>
-   b.date.localeCompare(a.date)||
-   num(b.timestamp)-num(a.timestamp)
-  );
+   .filter(([,r])=>r&&typeof r.date==='string')
+   .map(([id,r])=>({...r,id}))
+   .sort((a,b)=>b.date.localeCompare(a.date)||num(b.timestamp)-num(a.timestamp));
 
   status='ready';
-
   render()
+
  },()=>{
   if(ticket===version){
    records=[];
    status='error';
-
    render();
-
    err('無法讀取戰績，請確認連線與權限。')
   }
  })
 }
 
 function switchBook(id,name,type){
- if(id!==bookId&&hasDraft()&&
- !confirm('切換帳本會清除未儲存的輸入，確定切換？'))
- return;
+ if(id!==bookId&&hasDraft()&&!confirm('切換帳本會清除未儲存的輸入，確定切換？'))return;
 
  hide('locationModal',true);
 
  if(id===bookId)return;
 
  try{
-  for(const [key,v] of Object.entries({id,name,type}))
-  localStorage.setItem('mj_last_loc_'+key,v)
+  for(const [key,v] of Object.entries({id,name,type})){
+   localStorage.setItem('mj_last_loc_'+key,v)
+  }
  }catch{}
 
  initLocation(id,name,type)
@@ -1180,10 +961,7 @@ function bookList(){
  const pub=clear($('publicBooks'));
  const priv=clear($('privateBooks'));
 
- for(const [id,x] of Object.entries({
-  default:{name:'蕙儀家'},
-  ...books
- })){
+ for(const [id,x] of Object.entries({default:{name:'蕙儀家'},...books})){
   if(!x||!x.name)continue;
 
   const type=x.type||'group';
@@ -1191,9 +969,7 @@ function bookList(){
   const e=make('div','row');
 
   const b=btn(x.name+(id===bookId?' ✓':''),()=>{
-   if(id!==bookId&&personal&&
-   prompt('請輸入金庫密碼')!==x.password)return;
-
+   if(id!==bookId&&personal&&prompt('請輸入金庫密碼')!==x.password)return;
    switchBook(id,x.name,type)
   },'wide');
 
@@ -1201,12 +977,9 @@ function bookList(){
 
   if(id!=='default'){
    const del=btn('✕',()=>attempt(async()=>{
-    if(prompt(
-     '要永久刪除「'+x.name+'」及其戰績，請輸入密碼'
-    )!==x.password)return;
+    if(prompt('要永久刪除「'+x.name+'」及其戰績，請輸入密碼')!==x.password)return;
 
-    if(!confirm('確定永久刪除這個帳本及所有戰績？'))
-    return;
+    if(!confirm('確定永久刪除這個帳本及所有戰績？'))return;
 
     await db.ref().update({
      ['locations_meta/'+id]:null,
@@ -1220,15 +993,13 @@ function bookList(){
    }),'wide danger');
 
    del.style.flex='0 0 44px';
-
    e.append(del)
   }
 
   (personal?priv:pub).append(e)
  }
 
- if(!priv.children.length)
- priv.textContent='尚無私人金庫'
+ if(!priv.children.length)priv.textContent='尚無私人金庫'
 }
 
 $('book').onclick=()=>{
@@ -1242,18 +1013,13 @@ $('closeBook').onclick=()=>hide('locationModal',true);
 
 $('newBook').onclick=()=>attempt(async()=>{
  const name=(prompt('新金庫名稱')||'').trim();
-
  if(!name)return;
 
  const password=prompt('請設定進入與刪除密碼');
-
  if(!password)return;
 
- await db.ref('locations_meta/loc_'+Date.now())
- .set({
-  name,
-  password,
-  type:'personal'
+ await db.ref('locations_meta/loc_'+Date.now()).set({
+  name,password,type:'personal'
  })
 });
 
@@ -1261,36 +1027,30 @@ function personalOptions(){
  const pub=[
   '蕙儀家',
   ...Object.values(books)
-  .filter(x=>x&&x.type!=='personal')
-  .map(x=>x.name)
+   .filter(x=>x&&x.type!=='personal')
+   .map(x=>x.name)
  ];
 
  for(const t of ['Loc','Stake']){
   const a=t==='Loc';
   const s=$('personal'+t+'Select');
   const input=$('personal'+t+'Custom');
-
-  const list=a?
-  unique([...pub,...locations]):stakes;
-
+  const list=a?unique([...pub,...locations]):stakes;
   const old=s.value;
 
   opts(s,a?'請選擇地點':'選擇底／台',list);
-
-  s.add(new Option(
-   a?'＋ 自訂地點':'＋ 自訂底台',
-   'CUSTOM'
-  ));
+  s.add(new Option(a?'＋ 自訂地點':'＋ 自訂底台','CUSTOM'));
 
   if(old&&!list.includes(old)&&old!=='CUSTOM'){
    input.hidden=false;
    input.value=old;
    s.value='CUSTOM'
-  }else s.value=old;
+  }else{
+   s.value=old
+  }
 
   s.onchange=()=>{
    input.hidden=s.value!=='CUSTOM';
-
    if(!input.hidden)input.focus()
   }
  }
@@ -1298,15 +1058,15 @@ function personalOptions(){
  const list=clear($('locList'));
 
  locations.forEach(n=>list.append(btn(n+' ✕',()=>{
-  if(confirm('從常用地點移除「'+n+'」？'))
-  attempt(()=>settingsRef.child('myLocations/'+n).remove())
+  if(confirm('從常用地點移除「'+n+'」？')){
+   attempt(()=>settingsRef.child('myLocations/'+n).remove())
+  }
  })));
 
- if(!locations.length)
- list.textContent='尚無自訂地點'
+ if(!locations.length)list.textContent='尚無自訂地點'
 }
 
-/* 牌友管理 */
+/* 戰績輸入 */
 
 function rows(){
  return [...$('playersArea').children]
@@ -1315,27 +1075,17 @@ function rows(){
 function playerName(r){
  const s=r.querySelector('select');
  const i=r.querySelector('input');
-
- return !i.hidden?
- i.value.trim():
- s.value==='ADD_NEW'?'':s.value
+ return !i.hidden?i.value.trim():s.value==='ADD_NEW'?'':s.value
 }
 
 function winners(){
  const e=$('hlWinnerSelect');
-
- opts(
-  e,
-  '選擇贏家',
-  unique(rows().map(playerName).filter(Boolean)),
-  e.value
- )
+ opts(e,'選擇贏家',unique(rows().map(playerName).filter(Boolean)),e.value)
 }
 
 function sign(b,neg){
  b.className='sign-btn '+(neg?'lose':'win');
  b.textContent=neg?'-':'+';
-
  b.onclick=()=>sign(b,b.textContent==='+')
 }
 
@@ -1399,9 +1149,7 @@ function addPlayerRow(name='',score=''){
 
    s.value='';
 
-   if(!p||
-   /[.#$\/\[\]]/.test(p)||
-   ['Other','ADD_NEW'].includes(p)){
+   if(!p||/[.#$\/\[\]]/.test(p)||['Other','ADD_NEW'].includes(p)){
     winners();
     return err('請輸入有效的名字')
    }
@@ -1427,8 +1175,9 @@ function manageList(){
  const list=clear($('manageList'));
 
  players.forEach(n=>list.append(btn(n+' ✕',()=>{
-  if(confirm('從固定牌友移除「'+n+'」？'))
-  attempt(()=>playersRef.child(n).remove())
+  if(confirm('從固定牌友移除「'+n+'」？')){
+   attempt(()=>playersRef.child(n).remove())
+  }
  })))
 }
 
@@ -1436,7 +1185,6 @@ $('manage').onclick=()=>{
  if($('manageList').hidden&&!pin())return;
 
  $('manageList').hidden=!$('manageList').hidden;
-
  manageList()
 };
 
@@ -1445,13 +1193,10 @@ $('addPlayer').onclick=()=>addPlayerRow();
 for(const team of squads){
  const names=team.map(i=>defaults[i]);
 
- $('quickSquadArea').append(
-  btn(names.join(' / '),()=>{
-   clear($('playersArea'));
-
-   names.forEach(n=>addPlayerRow(n))
-  })
- )
+ $('quickSquadArea').append(btn(names.join(' / '),()=>{
+  clear($('playersArea'));
+  names.forEach(n=>addPlayerRow(n))
+ }))
 }
 
 for(const p of ['p','hl']){
@@ -1461,11 +1206,10 @@ for(const p of ['p','hl']){
 
  t.add(new Option('台數',''));
 
- for(let i=1;i<=30;i++)
- t.add(new Option(i+' 台',i))
+ for(let i=1;i<=30;i++){
+  t.add(new Option(i+' 台',i))
+ }
 }
-
-/* 重置與修改 */
 
 function reset(){
  editing=null;
@@ -1476,7 +1220,6 @@ function reset(){
  set('saveBtn','儲存紀錄');
 
  $('dateInput').value=todayTW();
-
  delete $('dateInput').dataset.manual;
 
  $('jiangInput').value=1;
@@ -1486,11 +1229,8 @@ function reset(){
  hide('cancelBtnPersonal',true);
  hide('manageList',true);
 
- for(const d of all('#inputCard details'))
- d.open=false;
-
- for(const s of all('#inputCard select'))
- s.value='';
+ for(const d of all('#inputCard details'))d.open=false;
+ for(const s of all('#inputCard select'))s.value='';
 
  for(const t of ['Loc','Stake']){
   hide('personal'+t+'Custom',true);
@@ -1503,47 +1243,40 @@ function reset(){
 
  clear($('playersArea'));
 
- if(group)
- for(let i=0;i<4;i++)addPlayerRow();
+ if(group){
+  for(let i=0;i<4;i++)addPlayerRow()
+ }
 
  nav[1].lastChild.textContent='記一場'
 }
 
 function hasDraft(){
- return editing||(group?
- rows().some(r=>
-  playerName(r)||
-  r.querySelector('.score-input').value
- )||
- num(val('dongInput'))||
- num(val('jiangInput'))!==1||
- val('hlHandSelect'):
- val('personalLocSelect')||
- val('personalStakeSelect')||
- val('personalScoreInput')||
- val('pHandSelect'))
+ return editing||(group
+  ?rows().some(r=>playerName(r)||r.querySelector('.score-input').value)
+   ||num(val('dongInput'))
+   ||num(val('jiangInput'))!==1
+   ||val('hlHandSelect')
+  :val('personalLocSelect')
+   ||val('personalStakeSelect')
+   ||val('personalScoreInput')
+   ||val('pHandSelect'))
 }
 
 function cancelEdit(){
  reset();
-
  goPage('history')
 }
 
-$('cancelBtn').onclick=
-$('cancelBtnPersonal').onclick=cancelEdit;
+$('cancelBtn').onclick=$('cancelBtnPersonal').onclick=cancelEdit;
 
 function editRecord(id){
  const r=records.find(x=>x.id===id);
 
  if(!r||$('saveBtn').disabled)return;
 
- if(editing===id)
- return goPage('entry',true);
+ if(editing===id)return goPage('entry',true);
 
- if(hasDraft()&&
- !confirm('要用這筆紀錄取代未儲存的內容嗎？'))
- return;
+ if(hasDraft()&&!confirm('要用這筆紀錄取代未儲存的內容嗎？'))return;
 
  reset();
 
@@ -1560,15 +1293,11 @@ function editRecord(id){
 
   clear($('playersArea'));
 
-  people(r).forEach(x=>
-  addPlayerRow(x.name,num(x.score)));
+  people(r).forEach(x=>addPlayerRow(x.name,num(x.score)));
 
   $('hlWinnerSelect').value=h.player||''
  }else{
-  for(const [t,v] of [
-   ['Loc',r.location||''],
-   ['Stake',r.note||'']
-  ]){
+  for(const [t,v] of [['Loc',r.location||''],['Stake',r.note||'']]){
    const s=$('personal'+t+'Select');
    const i=$('personal'+t+'Custom');
 
@@ -1581,9 +1310,7 @@ function editRecord(id){
    }
   }
 
-  $('personalScoreInput').value=
-  Math.abs(num(r.score));
-
+  $('personalScoreInput').value=Math.abs(num(r.score));
   sign($('personalSignBtn'),r.score<0)
  }
 
@@ -1601,15 +1328,12 @@ function editRecord(id){
 }
 
 function signed(input,b){
- if(!input.value||
- !Number.isSafeInteger(+input.value))
- throw Error('請輸入整數金額');
+ if(!input.value||!Number.isSafeInteger(+input.value)){
+  throw Error('請輸入整數金額')
+ }
 
- return Math.abs(+input.value)*
- (b.textContent==='-'?-1:1)
+ return Math.abs(+input.value)*(b.textContent==='-'?-1:1)
 }
-
-/* 儲存戰績 */
 
 $('saveBtn').onclick=async()=>{
  if(!recordsRef||$('saveBtn').disabled)return;
@@ -1617,16 +1341,13 @@ $('saveBtn').onclick=async()=>{
  const target=recordsRef;
  const id=editing;
  const date=val('dateInput');
-
- const r={
-  date,
-  timestamp:Date.now()
- };
+ const r={date,timestamp:Date.now()};
 
  if(!date)return err('請選日期');
 
- if(id&&!records.some(x=>x.id===id))
- return err('這筆戰績已不存在');
+ if(id&&!records.some(x=>x.id===id)){
+  return err('這筆戰績已不存在')
+ }
 
  if(id&&group&&!pin())return;
 
@@ -1644,8 +1365,7 @@ $('saveBtn').onclick=async()=>{
    r.jiangCount=num(val('jiangInput'));
    r.dongQian=num(val('dongInput'));
 
-   if(!rows().length)
-   return err('請新增選手');
+   if(!rows().length)return err('請新增選手');
 
    const names=new Set();
 
@@ -1654,8 +1374,9 @@ $('saveBtn').onclick=async()=>{
    r.details=rows().map(row=>{
     const name=playerName(row);
 
-    if(!name||names.has(name))
-    throw Error('請確認選手姓名，不能空白或重複');
+    if(!name||names.has(name)){
+     throw Error('請確認選手姓名，不能空白或重複')
+    }
 
     names.add(name);
 
@@ -1669,70 +1390,57 @@ $('saveBtn').onclick=async()=>{
     return {name,score}
    });
 
-   if(sum!==0)
-   return err('帳目不平，玩家總和加東錢差額為 '+sum);
+   if(sum!==0){
+    return err('帳目不平，玩家總和加東錢差額為 '+sum)
+   }
 
    if(hand){
     const winner=val('hlWinnerSelect');
 
-    if(!names.has(winner))
-    return err('請選擇大牌贏家');
+    if(!names.has(winner)){
+     return err('請選擇大牌贏家')
+    }
 
     r.highlight.player=winner
    }
   }else{
-   const read=t=>
-   val('personal'+t+'Select')==='CUSTOM'?
-   val('personal'+t+'Custom').trim():
-   val('personal'+t+'Select');
+   const read=t=>val('personal'+t+'Select')==='CUSTOM'
+    ?val('personal'+t+'Custom').trim()
+    :val('personal'+t+'Select');
 
    r.location=read('Loc');
    r.note=read('Stake');
+   r.score=signed($('personalScoreInput'),$('personalSignBtn'));
 
-   r.score=signed(
-    $('personalScoreInput'),
-    $('personalSignBtn')
-   );
+   if(!r.location||/[.#$\/\[\]]/.test(r.location)||/[.#$\[\]]|^\/|\/\/|\/$/.test(r.note)){
+    return err('請確認地點或底台格式')
+   }
 
-   if(!r.location||
-   /[.#$\/\[\]]/.test(r.location)||
-   /[.#$\[\]]|^\/|\/\/|\/$/.test(r.note))
-   return err('請確認地點或底台格式');
+   if(val('personalLocSelect')==='CUSTOM'){
+    attempt(()=>settingsRef.child('myLocations/'+r.location).set(true))
+   }
 
-   if(val('personalLocSelect')==='CUSTOM')
-   attempt(()=>settingsRef
-   .child('myLocations/'+r.location).set(true));
-
-   if(val('personalStakeSelect')==='CUSTOM'&&r.note)
-   attempt(()=>settingsRef
-   .child('myStakes/'+r.note).set(true))
+   if(val('personalStakeSelect')==='CUSTOM'&&r.note){
+    attempt(()=>settingsRef.child('myStakes/'+r.note).set(true))
+   }
   }
 
   $('saveBtn').disabled=true;
 
-  await (id?
-  target.child(id).update(r):
-  target.push(r));
+  await (id?target.child(id).update(r):target.push(r));
 
   if(recordsRef!==target||editing!==id)return;
 
-  if(id)cancelEdit();
-
-  else{
+  if(id){
+   cancelEdit()
+  }else{
    reset();
-
    positions.entry=0;
 
-   if(activePage==='entry')
-   goPage('entry',true)
+   if(activePage==='entry')goPage('entry',true)
   }
 
-  alert(
-   (id?'修改':'儲存')+
-   '成功'+
-   (group?'，已計入 '+date.slice(0,4)+
-   ' 年度榜與總榜。':'')
-  )
+  alert((id?'修改':'儲存')+'成功'+(group?'，已計入 '+date.slice(0,4)+' 年度榜與總榜。':''))
  }catch(e){
   err(e.message)
  }finally{
@@ -1740,12 +1448,11 @@ $('saveBtn').onclick=async()=>{
  }
 };
 
-/* 年度排行榜 */
+/* 年度英雄榜 */
 
 function years(){
  return unique(
-  records.map(r=>r.date.slice(0,4))
-  .filter(y=>/^\d{4}$/.test(y))
+  records.map(r=>r.date.slice(0,4)).filter(y=>/^\d{4}$/.test(y))
  ).sort().reverse()
 }
 
@@ -1755,20 +1462,20 @@ function render(){
 
  clear(s).add(new Option('全部年份','ALL'));
 
- years().forEach(y=>
- s.add(new Option(y+'年',y)));
+ years().forEach(y=>s.add(new Option(y+'年',y)));
 
  s.value=years().includes(old)?old:'ALL';
 
  renderRanking();
-
  historyStats()
 }
 
 function emptyText(){
- return status==='loading'?'載入中…':
- status==='error'?'讀取失敗，請確認連線':
- '尚無戰績'
+ return status==='loading'
+  ?'載入中…'
+  :status==='error'
+  ?'讀取失敗，請確認連線'
+  :'尚無戰績'
 }
 
 function renderRanking(){
@@ -1776,39 +1483,27 @@ function renderRanking(){
 
  const tabs=clear($('rankingTabs'));
 
- for(const p of unique([
-  'ALL','2026','2027',
-  year(),...years(),rankingPeriod
- ])){
+ for(const p of unique(['ALL','2026','2027',year(),...years(),rankingPeriod])){
   const b=btn(p==='ALL'?'總榜':p,()=>{
    rankingPeriod=p;
-
    renderRanking()
   });
 
   b.dataset.period=p;
-
-  b.setAttribute(
-   'aria-pressed',
-   String(p===rankingPeriod)
-  );
+  b.setAttribute('aria-pressed',String(p===rankingPeriod));
 
   tabs.append(b)
  }
 
- const active=tabs.querySelector(
-  '[aria-pressed=true]'
- );
+ const active=tabs.querySelector('[aria-pressed=true]');
 
- if(active&&tabs.scrollWidth>tabs.clientWidth)
- tabs.scrollLeft=
- active.offsetLeft-tabs.offsetLeft-
- (tabs.clientWidth-active.offsetWidth)/2;
+ if(active&&tabs.scrollWidth>tabs.clientWidth){
+  tabs.scrollLeft=active.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-active.offsetWidth)/2
+ }
 
- ranked=rankingPeriod==='ALL'?
- records:
- records.filter(r=>
- r.date.startsWith(rankingPeriod+'-'));
+ ranked=rankingPeriod==='ALL'
+  ?records
+  :records.filter(r=>r.date.startsWith(rankingPeriod+'-'));
 
  const totals=new Map();
  const counts=new Map();
@@ -1816,26 +1511,19 @@ function renderRanking(){
  for(const r of ranked){
   const data=people(r);
 
-  for(const {name,score} of data)
-  totals.set(
-   name,
-   (totals.get(name)||0)+num(score)
-  );
+  for(const {name,score} of data){
+   totals.set(name,(totals.get(name)||0)+num(score))
+  }
 
-  for(const name of unique(data.map(x=>x.name)))
-  counts.set(
-   name,
-   (counts.get(name)||0)+1
-  )
+  for(const name of unique(data.map(x=>x.name))){
+   counts.set(name,(counts.get(name)||0)+1)
+  }
  }
 
- const sorted=[...totals]
- .sort((a,b)=>b[1]-a[1]);
-
+ const sorted=[...totals].sort((a,b)=>b[1]-a[1]);
  const n=sorted.length;
 
- set('rankingSummary',
- ranked.length+' 場 · '+n+' 位牌友');
+ set('rankingSummary',ranked.length+' 場 · '+n+' 位牌友');
 
  hide('rankingHint',!n);
 
@@ -1843,69 +1531,43 @@ function renderRanking(){
 
  if(!n){
   const td=body.insertRow().insertCell();
-
   td.colSpan=4;
-
   td.textContent=emptyText()
  }
 
  sorted.forEach(([name,score],i)=>{
   const tr=body.insertRow();
-
   const boss=n>1&&i===n-1;
 
-  tr.className=boss?
-  'rank-last':
-  i===0?'rank-leader':'';
+  tr.className=boss?'rank-last':i===0?'rank-leader':'';
 
   const badge=tr.insertCell();
 
   if(i<3){
-   badge.innerHTML=
-   '<svg class="crown" viewBox="0 0 40 34" aria-hidden="true">'+
-   '<path d="M3 8l9 5 8-10 8 10 9-5-4 20H7zM7 30h26v2.5H7z"/>'+
-   '<circle cx="3" cy="7" r="2.3"/>'+
-   '<circle cx="20" cy="3" r="2.5"/>'+
-   '<circle cx="37" cy="7" r="2.3"/>'+
-   '<text x="20" y="25" text-anchor="middle">'+
-   (i+1)+
-   '</text></svg>'
+   badge.innerHTML='<svg class="crown" viewBox="0 0 40 34" aria-hidden="true"><path d="M3 8l9 5 8-10 8 10 9-5-4 20H7zM7 30h26v2.5H7z"/><circle cx="3" cy="7" r="2.3"/><circle cx="20" cy="3" r="2.5"/><circle cx="37" cy="7" r="2.3"/><text x="20" y="25" text-anchor="middle">'+(i+1)+'</text></svg>'
   }else if(!boss){
    badge.textContent=i+1
   }
 
-  if(boss){
-   badge.append(
-    make('span','boss','老闆')
-   )
-  }
+  if(boss)badge.append(make('span','boss','老闆'));
 
-  badge.setAttribute(
-   'aria-label',
-   '第 '+(i+1)+' 名'+(boss?' 老闆':'')
-  );
+  badge.setAttribute('aria-label','第 '+(i+1)+' 名'+(boss?' 老闆':''));
 
-  tr.insertCell().append(
-   btn(name,null,'rank-player')
-  );
-
-  tr.insertCell().textContent=
-  counts.get(name);
+  tr.insertCell().append(btn(name,null,'rank-player'));
+  tr.insertCell().textContent=counts.get(name);
 
   const t=tr.insertCell();
 
   t.className=color(score);
-
   t.textContent=amount(score);
 
   tr.onclick=()=>showPlayer(name)
  });
 
- if(modalName!==null)
- showPlayer(modalName)
+ if(modalName!==null)showPlayer(modalName)
 }
 
-/* 單場明細 */
+/* 個人戰績及單場明細 */
 
 function saveTime(r){
  const d=new Date(num(r.timestamp));
@@ -1914,43 +1576,32 @@ function saveTime(r){
 
  const date=todayTW(d);
 
- return (date===r.date?'':date+' ')+
- d.toLocaleTimeString('en-GB',{
+ return (date===r.date?'':date+' ')+d.toLocaleTimeString('en-GB',{
   timeZone:tz,
   hour:'2-digit',
   minute:'2-digit'
  })
 }
 
-const highlight=r=>
-r.highlight&&r.highlight.hand?
-[
- r.highlight.player,
- r.highlight.hand,
- r.highlight.tai?r.highlight.tai+' 台':''
-].filter(Boolean).join(' · '):'';
+const highlight=r=>r.highlight&&r.highlight.hand
+ ?[r.highlight.player,r.highlight.hand,r.highlight.tai?r.highlight.tai+' 台':''].filter(Boolean).join(' · ')
+ :'';
 
 function showPlayer(name){
  const list=$('playerStatsList');
 
  const same=modalName===name;
-
  const pos=same?list.scrollTop:0;
 
  const opened=new Set(
-  same?
-  all('.match-switch:checked')
-  .map(e=>e.dataset.key):[]
+  same?all('.match-switch:checked').map(e=>e.dataset.key):[]
  );
 
  modalName=name;
 
  document.body.style.overflow='hidden';
 
- set('playerStatsTitle',
- name+' · '+
- (rankingPeriod==='ALL'?'總榜':
- rankingPeriod+' 年度榜'));
+ set('playerStatsTitle',name+' · '+(rankingPeriod==='ALL'?'總榜':rankingPeriod+' 年度榜'));
 
  clear(list);
 
@@ -1959,17 +1610,11 @@ function showPlayer(name){
 
  const dates=new Map();
 
- for(const r of ranked)
- dates.set(
-  r.date,
-  (dates.get(r.date)||0)+1
- );
+ for(const r of ranked){
+  dates.set(r.date,(dates.get(r.date)||0)+1)
+ }
 
- const repeated=new Set(
-  [...dates]
-  .filter(x=>x[1]>1)
-  .map(x=>x[0])
- );
+ const repeated=new Set([...dates].filter(x=>x[1]>1).map(x=>x[0]));
 
  for(const r of ranked){
   const seq=dates.get(r.date);
@@ -1977,21 +1622,16 @@ function showPlayer(name){
   dates.set(r.date,seq-1);
 
   const data=people(r);
-
   const mine=data.filter(x=>x.name===name);
 
   if(!mine.length)continue;
 
-  const score=mine.reduce(
-   (v,x)=>v+num(x.score),0
-  );
+  const score=mine.reduce((v,x)=>v+num(x.score),0);
 
   count++;
-
   total+=score;
 
   const box=make('section','match');
-
   const sw=make('input','match-switch');
   const l=make('label','match-label');
   const d=make('span','match-date',r.date);
@@ -2008,69 +1648,46 @@ function showPlayer(name){
   l.onkeydown=e=>{
    if(e.key==='Enter'||e.key===' '){
     e.preventDefault();
-
     l.click()
    }
   };
 
-  if(repeated.has(r.date))
-  d.append(
-   make('small','','同日第 '+seq+' 筆')
-  );
+  if(repeated.has(r.date)){
+   d.append(make('small','','同日第 '+seq+' 筆'))
+  }
 
-  l.append(
-   d,
-   make('span',
-   'match-amount '+color(score),
-   amount(score))
-  );
+  l.append(d,make('span','match-amount '+color(score),amount(score)));
 
   const grid=make('div','match-grid');
   const extra=make('div','match-extra');
 
   for(const p of data){
-   const item=line(
-    p.name,
-    amount(p.score),
-    color(p.score)
-   );
+   const item=line(p.name,amount(p.score),color(p.score));
 
-   if(p.name===name)
-   item.style.color='var(--gold)';
+   if(p.name===name)item.style.color='var(--gold)';
 
    grid.append(item)
   }
 
-  extra.append(
-   make('div','',
+  extra.append(make('div','',
    $('currentLocationName').textContent+
    ' · '+data.length+' 人 · '+
-   num(r.jiangCount)+' 將 · 東錢 $'+
-   fmt(r.dongQian))
-  );
+   num(r.jiangCount)+' 將 · 東錢 $'+fmt(r.dongQian)
+  ));
 
-  if(highlight(r))
-  extra.append(
-   make('div','','🏆 '+highlight(r))
-  );
+  if(highlight(r))extra.append(make('div','','🏆 '+highlight(r)));
 
-  if(saveTime(r))
-  extra.append(
-   make('small','',
-   '最後儲存時間（台灣） '+saveTime(r))
-  );
+  if(saveTime(r)){
+   extra.append(make('small','','最後儲存時間（台灣） '+saveTime(r)))
+  }
 
   sw.onchange=()=>{
-   if(sw.checked&&
-   box.getBoundingClientRect().bottom>
-   list.getBoundingClientRect().bottom)
-   list.scrollTop+=
-   box.getBoundingClientRect().top-
-   list.getBoundingClientRect().top
+   if(sw.checked&&box.getBoundingClientRect().bottom>list.getBoundingClientRect().bottom){
+    list.scrollTop+=box.getBoundingClientRect().top-list.getBoundingClientRect().top
+   }
   };
 
   box.append(sw,l,grid,extra);
-
   list.append(box)
  }
 
@@ -2101,9 +1718,7 @@ $('closePlayerStatsBtn').onclick=closePlayerStats;
 for(const el of all('.overlay')){
  el.onclick=e=>{
   if(e.target===el){
-   if(el.id==='playerStatsModal')
-   closePlayerStats();
-
+   if(el.id==='playerStatsModal')closePlayerStats();
    else el.hidden=true
   }
  }
@@ -2112,21 +1727,18 @@ for(const el of all('.overlay')){
 document.onkeydown=e=>{
  if(e.key!=='Escape')return;
 
- const sw=document.querySelector(
-  '.match-switch:checked'
- );
+ const sw=document.querySelector('.match-switch:checked');
 
- if(sw)sw.checked=false;
-
- else{
+ if(sw){
+  sw.checked=false
+ }else{
   closePlayerStats();
-
   hide('locationModal',true);
   hide('importModal',true)
  }
 };
 
-/* 節日標記 */
+/* 節日 */
 
 function holiday(day){
  try{
@@ -2136,7 +1748,6 @@ function holiday(day){
   if(m===2&&d===14)return '情人節';
 
   const l=Lunar.fromDate(new Date(y,m-1,d));
-
   const a=l.getMonth();
   const b=l.getDay();
 
@@ -2145,8 +1756,7 @@ function holiday(day){
    '1-15':'元宵',
    '5-5':'端午',
    '8-15':'中秋'
-  }[a+'-'+b]||
-  ({1:'初一',15:'十五'}[b]||'')
+  }[a+'-'+b]||({1:'初一',15:'十五'}[b]||'')
  }catch{
   return ''
  }
@@ -2155,22 +1765,15 @@ function holiday(day){
 /* 歷史紀錄與統計 */
 
 function historyStats(){
- const prefix=val('filterMonth')||
- (val('filterYear')==='ALL'?
- '':val('filterYear'));
+ const prefix=val('filterMonth')||(val('filterYear')==='ALL'?'':val('filterYear'));
 
- shown=prefix?
- records.filter(r=>
- r.date.startsWith(prefix+'-')):
- records;
+ shown=prefix
+  ?records.filter(r=>r.date.startsWith(prefix+'-'))
+  :records;
 
- const checked=new Set(
-  all('.batch-checkbox:checked')
-  .map(e=>e.value)
- );
+ const checked=new Set(all('.batch-checkbox:checked').map(e=>e.value));
 
  const list=clear($('historyList'));
-
  const months=new Map();
  const annual=new Map();
  const locs=new Map();
@@ -2179,8 +1782,7 @@ function historyStats(){
  let dong=0;
  let best=null;
 
- if(!shown.length)
- list.append(make('p','muted',emptyText()));
+ if(!shown.length)list.append(make('p','muted',emptyText()));
 
  for(const r of shown){
   const item=make('div','history-item');
@@ -2215,9 +1817,7 @@ function historyStats(){
    for(const p of people(r)){
     const node=make('div','',p.name+' ');
 
-    node.append(
-     make('b',color(p.score),amount(p.score))
-    );
+    node.append(make('b',color(p.score),amount(p.score)));
 
     scores.append(node)
    }
@@ -2234,10 +1834,7 @@ function historyStats(){
    locs.set(loc,(locs.get(loc)||0)+s)
   }
 
-  if(highlight(r))
-  info.append(
-   make('div','muted','🏆 '+highlight(r))
-  );
+  if(highlight(r))info.append(make('div','muted','🏆 '+highlight(r)));
 
   item.append(info);
 
@@ -2256,6 +1853,7 @@ function historyStats(){
 
   const y=r.date.slice(0,4);
   const k=r.date.slice(0,7);
+
   const m=months.get(k)||[0,0];
 
   m[0]+=group?j:1;
@@ -2263,101 +1861,76 @@ function historyStats(){
 
   months.set(k,m);
 
-  annual.set(
-   y,
-   (annual.get(y)||0)+(group?j:s)
-  );
+  annual.set(y,(annual.get(y)||0)+(group?j:s));
 
   total+=group?j:s;
   dong+=fee;
 
-  if(r.highlight&&
-  num(r.highlight.tai)>
-  num(best&&best.highlight.tai))
-  best=r
+  if(r.highlight&&num(r.highlight.tai)>num(best&&best.highlight.tai)){
+   best=r
+  }
  }
 
  if(group){
   set('statsRange',prefix||'全部年份');
-
   set('grandTotalJiang',fmt(total));
-
   set('grandTotalDong','$'+fmt(dong));
-
-  set('maxTaiRecord',
-  best?highlight(best):'尚無紀錄');
+  set('maxTaiRecord',best?highlight(best):'尚無紀錄');
 
   const body=clear($('monthlyStatsBody'));
 
   for(const [k,[j,fee]] of months){
    const row=body.insertRow();
 
-   for(const text of [
-    k,fmt(j),'$'+fmt(fee)
-   ])
-   row.insertCell().textContent=text
+   for(const text of [k,fmt(j),'$'+fmt(fee)]){
+    row.insertCell().textContent=text
+   }
   }
 
   const foot=clear($('yearlyStatsFoot'));
 
   if(!val('filterMonth')){
-   for(const [y,n] of annual)
-   foot.append(
-    make('div','',y+' 年共 '+fmt(n)+' 將')
-   )
+   for(const [y,n] of annual){
+    foot.append(make('div','',y+' 年共 '+fmt(n)+' 將'))
+   }
   }
 
   foot.hidden=!foot.children.length
  }else{
-  set('personalScoreTitle',
-  prefix?'區間總損益':'生涯總損益');
-
-  set('personalTotalScore',
-  amount(total,true));
+  set('personalScoreTitle',prefix?'區間總損益':'生涯總損益');
+  set('personalTotalScore',amount(total,true));
 
   $('personalTotalScore').className=color(total);
 
   set('personalTotalCount',shown.length);
 
   const loc=clear($('personalLocationStats'));
-
   const wrap=clear($('personalYearlyContainer'));
 
-  if(!shown.length)
-  loc.textContent=wrap.textContent=emptyText();
+  if(!shown.length)loc.textContent=wrap.textContent=emptyText();
 
-  for(const [k,n] of [...locs]
-  .sort((a,b)=>b[1]-a[1]))
-  loc.append(
-   line(k,amount(n,true),color(n))
-  );
+  for(const [k,n] of [...locs].sort((a,b)=>b[1]-a[1])){
+   loc.append(line(k,amount(n,true),color(n)))
+  }
 
   for(const [y,n] of annual){
    const d=make('details');
    const h=make('summary');
 
-   h.append(
-    line(y+' 年',amount(n,true),color(n))
-   );
+   h.append(line(y+' 年',amount(n,true),color(n)));
 
    d.append(h);
 
-   for(const [k,[count,x]] of months)
-   if(k.startsWith(y))
-   d.append(
-    line(
-     k.slice(5)+' 月 · '+count+' 場',
-     amount(x,true),
-     color(x)
-    )
-   );
+   for(const [k,[count,x]] of months){
+    if(k.startsWith(y)){
+     d.append(line(k.slice(5)+' 月 · '+count+' 場',amount(x,true),color(x)))
+    }
+   }
 
    wrap.append(d)
   }
  }
 }
-
-/* 年月篩選 */
 
 function handleMonthFilter(){
  $('filterYear').value='ALL';
@@ -2379,17 +1952,15 @@ $('filterYear').onchange=()=>{
 
 $('clearFilters').onclick=()=>{
  $('filterMonth').value='';
-
  handleMonthFilter()
 };
 
-/* 批次管理 */
+/* 刪除及批次管理 */
 
 function toggleBatchMode(){
  batch=!batch;
 
  hide('bottomNav',batch);
-
  hide('batchToolbar',!batch);
 
  historyStats()
@@ -2397,46 +1968,34 @@ function toggleBatchMode(){
 
 function toggleSelectAll(){
  const boxes=all('.batch-checkbox');
-
  const v=!boxes.every(e=>e.checked);
 
  boxes.forEach(e=>e.checked=v)
 }
 
 function deleteRecord(id){
- if((group&&!pin())||
- !confirm('確定永久刪除此筆紀錄？'))
- return;
+ if((group&&!pin())||!confirm('確定永久刪除此筆紀錄？'))return;
 
  const ref=recordsRef;
 
  return attempt(async()=>{
   await ref.child(id).remove();
 
-  if(ref===recordsRef&&id===editing)
-  reset()
+  if(ref===recordsRef&&id===editing)reset()
  })
 }
 
 async function deleteBatch(){
- const ids=all('.batch-checkbox:checked')
- .map(e=>e.value);
+ const ids=all('.batch-checkbox:checked').map(e=>e.value);
 
- if(!ids.length)
- return alert('請先勾選紀錄');
+ if(!ids.length)return alert('請先勾選紀錄');
 
- if((group&&!pin())||
- !confirm('確定刪除 '+ids.length+' 筆紀錄？'))
- return;
+ if((group&&!pin())||!confirm('確定刪除 '+ids.length+' 筆紀錄？'))return;
 
  const ref=recordsRef;
 
  try{
-  await ref.update(
-   Object.fromEntries(
-    ids.map(id=>[id,null])
-   )
-  );
+  await ref.update(Object.fromEntries(ids.map(id=>[id,null])));
 
   if(ref!==recordsRef)return;
 
@@ -2448,23 +2007,16 @@ async function deleteBatch(){
  }
 }
 
-$('batch').onclick=
-$('exit').onclick=toggleBatchMode;
-
+$('batch').onclick=$('exit').onclick=toggleBatchMode;
 $('all').onclick=toggleSelectAll;
-
 $('remove').onclick=deleteBatch;
 
-/* 備份與匯出 */
+/* 匯出及備份 */
 
 function download(data,type,name){
- if(status!=='ready')
- return alert('請等戰績讀取完成');
+ if(status!=='ready')return alert('請等戰績讀取完成');
 
- const url=URL.createObjectURL(
-  new Blob([data],{type})
- );
-
+ const url=URL.createObjectURL(new Blob([data],{type}));
  const a=make('a');
 
  a.href=url;
@@ -2473,7 +2025,6 @@ function download(data,type,name){
  document.body.append(a);
 
  a.click();
-
  a.remove();
 
  setTimeout(()=>URL.revokeObjectURL(url),30000)
@@ -2486,70 +2037,52 @@ $('backup').onclick=()=>download(
 );
 
 $('excel').onclick=()=>{
- const a=[group?
- ['日期','將數','東錢','玩家','金額']:
- ['日期','地點','金額','備註']];
+ const a=[group
+  ?['日期','將數','東錢','玩家','金額']
+  :['日期','地點','金額','備註']
+ ];
 
  for(const r of records){
   if(group){
-   for(const p of people(r))
-   a.push([
-    r.date,
-    num(r.jiangCount),
-    num(r.dongQian),
-    p.name,
-    p.score
-   ])
+   for(const p of people(r)){
+    a.push([r.date,num(r.jiangCount),num(r.dongQian),p.name,p.score])
+   }
   }else{
-   a.push([
-    r.date,
-    r.location,
-    r.score,
-    r.note||''
-   ])
+   a.push([r.date,r.location,r.score,r.note||''])
   }
  }
 
- const cell=x=>
- '"'+String(x??'').replace(/"/g,'""')+'"';
+ const cell=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
 
  download(
-  '\uFEFF'+
-  a.map(r=>r.map(cell).join(',')).join('\r\n'),
+  '\uFEFF'+a.map(r=>r.map(cell).join(',')).join('\r\n'),
   'text/csv;charset=utf-8',
   '麻將_'+todayTW()+'.csv'
  )
 };
 
-/* 私人戰績匯入 */
-
 $('import').onclick=()=>{
- if(group)
- return alert('請先切換到私人金庫');
+ if(group)return alert('請先切換到私人金庫');
 
  hide('importModal',false)
 };
 
-$('closeImport').onclick=()=>
-hide('importModal',true);
+$('closeImport').onclick=()=>hide('importModal',true);
 
 $('importBtn').onclick=()=>attempt(async()=>{
  if(group||!recordsRef)return;
 
  const data=JSON.parse(val('importJsonArea'));
-
  const updates={};
 
- if(!Array.isArray(data)||!data.length)
- throw Error('請貼上私人戰績 JSON 陣列');
+ if(!Array.isArray(data)||!data.length){
+  throw Error('請貼上私人戰績 JSON 陣列')
+ }
 
  for(const x of data){
-  if(!x||
-  !/^\d{4}-\d{2}-\d{2}$/.test(x.date)||
-  x.score==null||
-  x.score===''||
-  !Number.isFinite(+x.score))
-  throw Error('請檢查日期與金額');
+  if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||x.score==null||x.score===''||!Number.isFinite(+x.score)){
+   throw Error('請檢查日期與金額')
+  }
 
   const r={
    date:x.date,
@@ -2559,15 +2092,12 @@ $('importBtn').onclick=()=>attempt(async()=>{
    timestamp:Date.now()
   };
 
-  if(x.highlight&&x.highlight.hand)
-  r.highlight=x.highlight;
+  if(x.highlight&&x.highlight.hand)r.highlight=x.highlight;
 
   updates[recordsRef.push().key]=r
  }
 
- if(!confirm(
-  '確認新增 '+data.length+' 筆私人戰績？'
- ))return;
+ if(!confirm('確認新增 '+data.length+' 筆私人戰績？'))return;
 
  await recordsRef.update(updates);
 
@@ -2578,14 +2108,16 @@ $('importBtn').onclick=()=>attempt(async()=>{
  alert('匯入成功')
 });
 
-for(let i=0;i<=5;i++)
-$('melds').add(new Option(i+' 組',i));
+/* 原本 Firebase 設定 */
 
-/* 原本的 Firebase 雲端設定 */
+for(let i=0;i<=5;i++){
+ $('melds').add(new Option(i+' 組',i))
+}
 
 function startApp(){
- if('scrollRestoration' in history)
- history.scrollRestoration='manual';
+ if('scrollRestoration' in history){
+  history.scrollRestoration='manual'
+ }
 
  try{
   firebase.initializeApp({
@@ -2603,9 +2135,7 @@ function startApp(){
   status='error';
 
   reset();
-
   goPage('rank');
-
   render();
 
   set('statusText','無法連線');
@@ -2620,16 +2150,14 @@ function startApp(){
  let saved=[];
 
  try{
-  saved=['id','name','type'].map(
-   k=>localStorage.getItem('mj_last_loc_'+k)
-  )
+  saved=['id','name','type'].map(k=>localStorage.getItem('mj_last_loc_'+k))
  }catch{}
 
- if(saved[0]&&saved[1]&&
- ['personal','group'].includes(saved[2]))
- initLocation(...saved);
-
- else initLocation('default','蕙儀家','group');
+ if(saved[0]&&saved[1]&&['personal','group'].includes(saved[2])){
+  initLocation(...saved)
+ }else{
+  initLocation('default','蕙儀家','group')
+ }
 
  db.ref('locations_meta').on('value',s=>{
   books=s.val()||{};
@@ -2647,45 +2175,28 @@ function startApp(){
   $('dot').classList.toggle('on',on)
  });
 
- document.addEventListener(
-  'visibilitychange',refreshCalendar
- );
-
- window.addEventListener(
-  'pageshow',refreshCalendar
- );
-
- window.addEventListener(
-  'focus',refreshCalendar
- );
+ document.addEventListener('visibilitychange',refreshCalendar);
+ window.addEventListener('pageshow',refreshCalendar);
+ window.addEventListener('focus',refreshCalendar);
 
  setInterval(refreshCalendar,60000)
 }
 
-/* ====================================
-   V3.8 台灣麻將聽牌計算核心
-   ==================================== */
+/* 台灣十六張麻將聽牌計算 */
 
 function splitHand(counts,visit){
  const a=counts.slice();
-
  const n=a.reduce((s,x)=>s+x,0);
-
  const groups=[];
 
- if(a.length!==34||
- n<2||
- n>17||
- n%3!==2||
- a.some(x=>
- !Number.isInteger(x)||x<0||x>4))
- return false;
+ if(a.length!==34||n<2||n>17||n%3!==2||a.some(x=>!Number.isInteger(x)||x<0||x>4)){
+  return false
+ }
 
  function search(i,eye){
   while(i<34&&!a[i])i++;
 
-  if(i===34)
-  return eye&&visit(groups);
+  if(i===34)return eye&&visit(groups);
 
   function take(g){
    for(const t of g)a[t]--;
@@ -2701,18 +2212,13 @@ function splitHand(counts,visit){
    return stop
   }
 
-  if(!eye&&a[i]>=2&&take([i,i]))
-  return true;
+  if(!eye&&a[i]>=2&&take([i,i]))return true;
 
-  if(a[i]>=3&&take([i,i,i]))
-  return true;
+  if(a[i]>=3&&take([i,i,i]))return true;
 
-  if(i<27&&
-  i%9<7&&
-  a[i+1]&&
-  a[i+2]&&
-  take([i,i+1,i+2]))
-  return true;
+  if(i<27&&i%9<7&&a[i+1]&&a[i+2]&&take([i,i+1,i+2])){
+   return true
+  }
 
   return false
  }
@@ -2724,13 +2230,9 @@ function win(a){
  return splitHand(a,()=>true)
 }
 
-/* 找出所有合法拆法 */
-
 function ways(hand,drop,tile){
  const a=Array(34).fill(0);
-
  const out=[];
-
  const keys=new Set();
 
  for(const t of hand)a[t]++;
@@ -2741,25 +2243,17 @@ function ways(hand,drop,tile){
 
  splitHand(a,groups=>{
   groups.forEach((g,i)=>{
-   if(tile<0?
-   i!==0:!g.includes(tile))
-   return;
+   if(tile<0?i!==0:!g.includes(tile))return;
 
    const rest=groups
-   .filter((_,j)=>i!==j)
-   .sort((x,y)=>
-    x[0]-y[0]||
-    x.length-y.length||
-    x[1]-y[1]
-   );
+    .filter((_,j)=>i!==j)
+    .sort((x,y)=>x[0]-y[0]||x.length-y.length||x[1]-y[1]);
 
    const result=[g,...rest];
-
    const key=JSON.stringify(result);
 
    if(!keys.has(key)){
     keys.add(key);
-
     out.push(result)
    }
   });
@@ -2767,19 +2261,13 @@ function ways(hand,drop,tile){
   return false
  });
 
- const priority=g=>({
-  兩面:2,
-  中洞:1
- }[waitType(g[0],tile)]||0);
+ const priority=g=>({兩面:2,中洞:1}[waitType(g[0],tile)]||0);
 
- return tile<0?
- out:
- out.sort((x,y)=>priority(y)-priority(x))
+ return tile<0?out:out.sort((x,y)=>priority(y)-priority(x))
 }
 
 function kind(g){
- return g.length===2?'將眼':
- g[0]===g[1]?'刻子':'順子'
+ return g.length===2?'將眼':g[0]===g[1]?'刻子':'順子'
 }
 
 function waitType(g,t){
@@ -2789,14 +2277,12 @@ function waitType(g,t){
 
  if(g[1]===t)return '中洞';
 
- if((g[0]%9===0&&t===g[2])||
- (g[2]%9===8&&t===g[0]))
- return '邊張';
+ if((g[0]%9===0&&t===g[2])||(g[2]%9===8&&t===g[0])){
+  return '邊張'
+ }
 
  return '兩面'
 }
-
-/* 分析捨牌及聽牌 */
 
 function analyse(hand,known=[]){
  const a=Array(34).fill(0);
@@ -2804,26 +2290,21 @@ function analyse(hand,known=[]){
  const rows=[];
 
  for(const t of hand.concat(known)){
-  if(!Number.isInteger(t)||
-  t<0||
-  t>33||
-  ++seen[t]>4)
-  throw Error('同一張牌最多四張')
+  if(!Number.isInteger(t)||t<0||t>33||++seen[t]>4){
+   throw Error('同一張牌最多四張')
+  }
  }
 
  for(const t of hand)a[t]++;
 
  const n=hand.length;
 
- if(n>17||n%3===0)
- return {won:false,rows};
+ if(n>17||n%3===0)return {won:false,rows};
 
  const drawn=n%3===2;
-
  const won=drawn&&win(a);
 
- for(const drop of drawn?
- new Set(hand):[-1]){
+ for(const drop of drawn?new Set(hand):[-1]){
   if(drop>=0)a[drop]--;
 
   const waits=[];
@@ -2839,7 +2320,6 @@ function analyse(hand,known=[]){
 
    if(win(a)){
     waits.push({tile,left});
-
     total+=left
    }
 
@@ -2848,25 +2328,18 @@ function analyse(hand,known=[]){
 
   if(drop>=0)a[drop]++;
 
-  if(total)
-  rows.push({drop,waits,total})
+  if(total)rows.push({drop,waits,total})
  }
 
- rows.sort((x,y)=>
- y.total-x.total||
- y.waits.length-x.waits.length||
- x.drop-y.drop);
+ rows.sort((x,y)=>y.total-x.total||y.waits.length-x.waits.length||x.drop-y.drop);
 
  return {won,rows}
 }
 
-/* ====================================
-   麻將牌面 SVG 繪製
-   ==================================== */
+/* 麻將牌面圖案 */
 
 function face(i){
  const n=i%9+1;
-
  const b=i>=18;
 
  const B='#233e89';
@@ -2876,32 +2349,18 @@ function face(i){
 
  let s='';
 
- const word=(t,y,z,c)=>
- `<text x="18" y="${y}" font-size="${z}" fill="${c}" stroke="${c}" stroke-width=".55">${t}</text>`;
+ const word=(t,y,z,c)=>`<text x="18" y="${y}" font-size="${z}" fill="${c}" stroke="${c}" stroke-width=".55">${t}</text>`;
 
  if(i<9){
-  s=word(
-   '一二三四五六七八九'[i],
-   20,21,B
-  )+word('萬',44,23,R)
- }
-
- else if(i===33){
+  s=word('一二三四五六七八九'[i],20,21,B)+word('萬',44,23,R)
+ }else if(i===33){
   s=`<g fill="none" stroke="${B}">
-  <rect x="4" y="5" width="28" height="40" rx="3" stroke-width="2.6"/>
-  <path d="M7 8H29V42H7ZM7 13h5V8m17 5h-5V8M7 37h5v5m17-5h-5v5"/>
+   <rect x="4" y="5" width="28" height="40" rx="3" stroke-width="2.6"/>
+   <path d="M7 8H29V42H7ZM7 13h5V8m17 5h-5V8M7 37h5v5m17-5h-5v5"/>
   </g>`
- }
-
- else if(i>=27){
-  s=word(
-   '東南西北中發'[i-27],
-   35,30,
-   i===31?R:i===32?G:B
-  )
- }
-
- else if(i===18){
+ }else if(i>=27){
+  s=word('東南西北中發'[i-27],35,30,i===31?R:i===32?G:B)
+ }else if(i===18){
   s=`<path fill="${R}" d="M12 9 6 2Q14 2 15 8L15 1Q21 4 18 9M9 11 2 14H11Z"/>
   <path fill="${G}" d="M17 32C1 23 15 19 9 13Q8 6 16 7C23 8 21 15 23 16Q34 17 27 26L32 44 20 31Z"/>
   <circle cx="14" cy="11" r="2" fill="${W}"/>
@@ -2910,19 +2369,14 @@ function face(i){
   <path fill="${B}" stroke="${W}" d="M29 16Q11 16 16 30Q24 32 29 16Z"/>
   <path fill="none" stroke="${R}" stroke-width="1.8" d="M4 36h26m-15 0 2-6m5 6-2-6m2-4 5 20"/>
   <path d="M19 26 25 20M22 26l3-3" stroke="#e3bf68" fill="none"/>`
- }
-
- else{
-  const pip=(r,c)=>
-  `<circle r="${r}" fill="${c}"/>
-  <circle r="${r*.66}" fill="none" stroke="${W}" stroke-width=".84"/>
-  <circle r="${r*.26}" fill="${W}"/>`;
+ }else{
+  const pip=(r,c)=>`<circle r="${r}" fill="${c}"/><circle r="${r*.66}" fill="none" stroke="${W}" stroke-width=".84"/><circle r="${r*.26}" fill="${W}"/>`;
 
   if(n===1){
    s=`<g transform="translate(18 25)">
-   ${pip(15,G)}
-   <circle r="12.3" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="1 2.85"/>
-   ${pip(9,R)}
+    ${pip(15,G)}
+    <circle r="12.3" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="1 2.85"/>
+    ${pip(9,R)}
    </g>`
   }else{
    const cells=[
@@ -2953,49 +2407,39 @@ function face(i){
 
    for(let j=0;j<n;j++){
     const q=+cells[j]-1;
-
     const c={B,R,G}[colors[j]];
 
-    let x=18+(q%3-1)*
-    (n<7&&n!==3?8:10.5);
-
-    let y=25+
-    (Math.floor(q/3)-1)*
-    (n===6?14:13);
-
+    let x=18+(q%3-1)*(n<7&&n!==3?8:10.5);
+    let y=25+(Math.floor(q/3)-1)*(n===6?14:13);
     let a=0;
 
     if(n===7&&!b){
      x=[7,14,21,10,26,10,26][j];
-
      y=[7,13,19,30,30,42,42][j]
     }
 
     if(n===8){
-     x=b?6+(j%4)*8:
-     11+(j%2)*14;
+     x=b?6+(j%4)*8:11+(j%2)*14;
+     y=b?14+Math.floor(j/4)*22:8.5+Math.floor(j/2)*11;
 
-     y=b?
-     14+Math.floor(j/4)*22:
-     8.5+Math.floor(j/2)*11;
-
-     if(b&&j%4>0&&j%4<3)
-     a=(j<4?1:-1)*
-     (j%4===1?-18:18)
+     if(b&&j%4>0&&j%4<3){
+      a=(j<4?1:-1)*(j%4===1?-18:18)
+     }
     }
 
-    const k=n===2?1.55:
-    n===8&&b?0.91:
-    n===5&&b?1.14:
-    n===7&&!b?0.95:
-    n<=5?1.29:1;
+    const k=n===2
+     ?1.55
+     :n===8&&b
+     ?0.91
+     :n===5&&b
+     ?1.14
+     :n===7&&!b
+     ?0.95
+     :n<=5
+     ?1.29
+     :1;
 
-    s+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">
-    ${b?
-    `<path fill="${c}" d="M-3-6h6v1.5H2V-1h1v2H2v3.5h1V6h-6V4.5h1V1h-1v-2h1v-3.5h-1Z"/>
-    <path stroke="${W}" d="M0-4.5V-1M0 1V4.5"/>`:
-    pip(n===6?5.7:4.85,c)}
-    </g>`
+    s+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${b?`<path fill="${c}" d="M-3-6h6v1.5H2V-1h1v2H2v3.5h1V6h-6V4.5h1V1h-1v-2h1v-3.5h-1Z"/><path stroke="${W}" d="M0-4.5V-1M0 1V4.5"/>`:pip(n===6?5.7:4.85,c)}</g>`
    }
   }
  }
@@ -3003,23 +2447,14 @@ function face(i){
  return `<svg viewBox="0 0 36 50" aria-hidden="true" font-family="Kaiti TC,STKaiti,Songti TC,Noto Serif CJK TC,serif" font-weight="bold" text-anchor="middle">${s}</svg>`
 }
 
-/* ====================================
-   V3.8 橫式聽牌計算機
-   ==================================== */
+/* 聽牌計算機操作及拆牌顯示 */
 
 function initCalculator(){
- const label=i=>i<27?
- '一二三四五六七八九'[i%9]+
- '萬筒條'[Math.floor(i/9)]:
- [
-  '東風','南風','西風','北風',
-  '紅中','發財','白板'
- ][i-27];
+ const label=i=>i<27
+  ?'一二三四五六七八九'[i%9]+'萬筒條'[Math.floor(i/9)]
+  :['東風','南風','西風','北風','紅中','發財','白板'][i-27];
 
- const faces=Array.from(
-  {length:34},
-  (_,i)=>face(i)
- );
+ const faces=Array.from({length:34},(_,i)=>face(i));
 
  let hand=[];
  let seen=[];
@@ -3028,28 +2463,18 @@ function initCalculator(){
  let opened=null;
 
  const max=()=>17-3*m;
-
  const current=()=>other?seen:hand;
 
  function tile(i,action=''){
-  const e=make(
-   action?'button':'span',
-   'tile'
-  );
+  const e=make(action?'button':'span','tile');
 
   e.title=label(i);
-
-  e.setAttribute(
-   'aria-label',
-   action+label(i)
-  );
+  e.setAttribute('aria-label',action+label(i));
 
   e.innerHTML=faces[i];
 
   return e
  }
-
- /* 建立麻將按鍵 */
 
  const keys=faces.map((_,i)=>{
   const key=tile(i,'加入');
@@ -3071,37 +2496,24 @@ function initCalculator(){
 
  const back=btn('⌫',()=>{
   current().pop();
-
   paint()
  });
 
  back.id='undoTile';
-
- back.setAttribute(
-  'aria-label',
-  '退回最後一張'
- );
+ back.setAttribute('aria-label','退回最後一張');
 
  $('keypad').append(back);
 
- /* 顯示捨牌及聽牌 */
-
  function advice(drop,targets){
   const box=make('section','advice');
-
   const bar=make('div','answer');
 
   const solved=targets[0]===-1;
 
   const waits=make('div','waits');
-
   const panel=make('div','explain');
 
-  const more=btn('詳情',()=>{
-   if(panel.hidden)open(0);
-
-   else close()
-  },'more');
+  const more=btn('詳情',()=>panel.hidden?open(0):close(),'more');
 
   let selected=0;
   let alternatives=[];
@@ -3115,20 +2527,12 @@ function initCalculator(){
    bar.append(d)
   }
 
-  bar.append(
-   make('b','',solved?'已可胡牌':'聽'),
-   waits,
-   more
-  );
+  bar.append(make('b','',solved?'已可胡牌':'聽'),waits,more);
 
-  const picks=solved?[]:
-  targets.map((t,i)=>{
+  const picks=solved?[]:targets.map((t,i)=>{
    const b=btn('',()=>open(i));
 
-   b.setAttribute(
-    'aria-label',
-    '查看'+label(t)+'的組合'
-   );
+   b.setAttribute('aria-label','查看'+label(t)+'的組合');
 
    b.dataset.wait=t;
 
@@ -3141,11 +2545,7 @@ function initCalculator(){
 
   panel.hidden=true;
 
-  more.setAttribute(
-   'aria-expanded','false'
-  );
-
-  /* 收合詳情 */
+  more.setAttribute('aria-expanded','false');
 
   function close(){
    panel.hidden=true;
@@ -3154,118 +2554,67 @@ function initCalculator(){
 
    more.textContent='詳情';
 
-   more.setAttribute(
-    'aria-expanded','false'
-   );
+   more.setAttribute('aria-expanded','false');
 
-   picks.forEach(b=>
-   b.setAttribute(
-    'aria-pressed','false'
-   ));
+   picks.forEach(b=>b.setAttribute('aria-pressed','false'));
 
    opened=null
   }
 
-  /* 展開指定聽牌 */
-
   function open(i){
-   if(opened&&opened!==close)
-   opened();
+   if(opened&&opened!==close)opened();
 
    opened=close;
 
    selected=i;
-
    way=0;
 
-   if(!alternatives.length)
-   alternatives=targets.map(
-    t=>ways(hand,drop,t)
-   );
+   if(!alternatives.length){
+    alternatives=targets.map(t=>ways(hand,drop,t))
+   }
 
    panel.hidden=false;
 
    more.textContent='收合';
 
-   more.setAttribute(
-    'aria-expanded','true'
-   );
+   more.setAttribute('aria-expanded','true');
 
    draw()
   }
-
-  /* V3.8 橫式整理牌組 */
 
   function draw(){
    clear(panel);
 
    const t=targets[selected];
-
    const choices=alternatives[selected];
-
    const groups=choices[way];
-
    const focus=groups[0];
 
-   picks.forEach((b,i)=>
-   b.setAttribute(
-    'aria-pressed',
-    String(i===selected)
-   ));
+   picks.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(i===selected))
+   });
 
    const strip=make('div','strip');
-
-   const caption=make(
-    'div','between caption'
-   );
-
+   const caption=make('div','between caption');
    const info=make('div');
 
-   /*
-   將已完成的牌組放前面
-   將眼獨立成組
-   最後一組固定為等待的牌組
-   */
+   const order=solved?groups.slice():groups.slice(1);
 
-   const order=solved?
-   groups.slice():
-   groups.slice(1);
+   order.sort((a,b)=>b.length-a.length||a[0]-b[0]);
 
-   order.sort((a,b)=>
-    b.length-a.length||
-    a[0]-b[0]
-   );
+   if(!solved)order.push(focus);
 
-   if(!solved)
-   order.push(focus);
-
-   /*
-   找出真正等待的牌
-   中洞標記中間
-   兩面標記左邊或右邊
-   單吊標記將眼
-   */
-
-   const mark=solved?
-   -1:focus.lastIndexOf(t);
+   const mark=solved?-1:focus.lastIndexOf(t);
 
    const descriptions=[];
 
    for(const g of order){
-    const pack=make(
-     'div',
-     g.length===2?'pack eye':'pack'
-    );
+    const pack=make('div',g.length===2?'pack eye':'pack');
 
-    const pending=
-    g===focus&&!solved;
+    const pending=g===focus&&!solved;
 
     descriptions.push(
-     kind(g)+' '+
-     g.map((v,j)=>
-      (pending&&j===mark?'等':'')+
-      label(v)
-     ).join('、')
+     kind(g)+' '+g.map((v,j)=>(pending&&j===mark?'等':'')+label(v)).join('、')
     );
 
     g.forEach((v,j)=>{
@@ -3274,10 +2623,7 @@ function initCalculator(){
      if(pending&&j===mark){
       e.classList.add('incoming');
 
-      e.setAttribute(
-       'aria-label',
-       '等待'+label(v)
-      )
+      e.setAttribute('aria-label','等待'+label(v))
      }
 
      pack.append(e)
@@ -3287,64 +2633,41 @@ function initCalculator(){
    }
 
    strip.setAttribute('role','img');
-
-   strip.setAttribute(
-    'aria-label',
-    descriptions.join('，')
-   );
-
-   /* 精簡聽牌說明 */
+   strip.setAttribute('aria-label',descriptions.join('，'));
 
    if(solved){
-    info.append(
-     make('b','','已胡牌'),
-     '完整牌組'
-    )
+    info.append(make('b','','已胡牌'),'完整牌組')
    }else{
     const type=waitType(focus,t);
 
-    const held=focus
-    .filter((_,i)=>i!==mark)
-    .map(label);
+    const held=focus.filter((_,i)=>i!==mark).map(label);
 
-    const note=
-    type==='單吊'?
-    '再來'+label(t)+'作將眼':
-    type==='雙碰'?
-    '補'+label(t)+'成刻子':
-    held.join('、')+' 等'+label(t);
+    const note=type==='單吊'
+     ?'再來'+label(t)+'作將眼'
+     :type==='雙碰'
+     ?'補'+label(t)+'成刻子'
+     :held.join('、')+' 等'+label(t);
 
-    info.append(
-     make('b','',type),
-     note
-    )
+    info.append(make('b','',type),note)
    }
 
    caption.append(info);
 
-   /* 切換其他合法拆法 */
-
    if(choices.length>1){
-    caption.append(
-     btn('換個拆法 ↻',()=>{
-      way=(way+1)%choices.length;
-
-      draw()
-     },'nextWay')
-    )
+    caption.append(btn('換個拆法 ↻',()=>{
+     way=(way+1)%choices.length;
+     draw()
+    },'nextWay'))
    }
 
    panel.append(strip,caption);
 
    const r=box.getBoundingClientRect();
+   const end=$('bottomNav').getBoundingClientRect().top;
 
-   const end=$('bottomNav')
-   .getBoundingClientRect().top;
-
-   if(r.bottom>end-10||r.top<0)
-   box.scrollIntoView({
-    block:'start'
-   })
+   if(r.bottom>end-10||r.top<0){
+    box.scrollIntoView({block:'start'})
+   }
   }
 
   box.append(bar,panel);
@@ -3352,11 +2675,8 @@ function initCalculator(){
   $('calcResult').append(box)
  }
 
- /* 計算目前聽牌 */
-
  function showResult(){
   const out=clear($('calcResult'));
-
   const n=hand.length;
 
   opened=null;
@@ -3367,110 +2687,80 @@ function initCalculator(){
 
   if(result.won){
    advice(-1,[-1]);
-
    return
   }
 
   if(!result.rows.length){
-   const dead=seen.length&&
-   analyse(hand).rows.length;
+   const dead=seen.length&&analyse(hand).rows.length;
 
-   out.append(
-    make('div','muted',
-    dead?'可胡的牌都已出現':
-    n===max()?
-    '捨一張後仍未聽牌':
-    '目前還沒聽牌')
-   );
+   out.append(make('div','muted',
+    dead
+     ?'可胡的牌都已出現'
+     :n===max()
+     ?'捨一張後仍未聽牌'
+     :'目前還沒聽牌'
+   ));
 
    return
   }
 
-  for(const r of result.rows)
-  advice(
-   r.drop,
-   r.waits.map(w=>w.tile)
-  )
+  for(const r of result.rows){
+   advice(r.drop,r.waits.map(w=>w.tile))
+  }
  }
-
- /* 更新手牌及已見牌 */
 
  function paint(){
   const list=current();
-
   const rack=$(other?'known':'hand');
 
   clear($('hand'));
-
   clear($('known'));
 
-  set('clearHand',
-  other?'清已見':
-  seen.length?'清手牌':'清空');
+  set('clearHand',other?'清已見':seen.length?'清手牌':'清空');
 
-  $('ownMode').setAttribute(
-   'aria-pressed',
-   String(!other)
-  );
+  $('ownMode').setAttribute('aria-pressed',String(!other));
+  $('seenMode').setAttribute('aria-pressed',String(other));
 
-  $('seenMode').setAttribute(
-   'aria-pressed',
-   String(other)
-  );
-
-  set('calcCount',
-  hand.length+'/'+max());
-
+  set('calcCount',hand.length+'/'+max());
   set('seenCount',seen.length);
 
   hide('hand',other);
-
   hide('known',!other);
 
   $('melds').value=m;
 
-  $('clearHand').disabled=
-  back.disabled=!list.length;
+  $('clearHand').disabled=back.disabled=!list.length;
 
-  set('tileTip',
-  other?
-  '只登記手牌以外的牌，請勿重複計入。':
-  m?
-  '吃碰槓的牌請放到「已見」。':
-  '點手牌可移除，退格可撤回上一張。');
-
-  /* 手牌自動排序 */
+  set('tileTip',other
+   ?'只登記手牌以外的牌，請勿重複計入。'
+   :m
+   ?'吃碰槓的牌請放到「已見」。'
+   :'點手牌可移除，退格可撤回上一張。'
+  );
 
   list.map((v,j)=>({v,j}))
-  .sort((a,b)=>a.v-b.v)
-  .forEach(({v,j})=>{
-   const t=tile(v,'移除');
+   .sort((a,b)=>a.v-b.v)
+   .forEach(({v,j})=>{
+    const t=tile(v,'移除');
 
-   t.dataset.remove=j;
+    t.dataset.remove=j;
 
-   t.onclick=()=>{
-    list.splice(j,1);
+    t.onclick=()=>{
+     list.splice(j,1);
+     paint()
+    };
 
-    paint()
-   };
-
-   rack.append(t)
-  });
+    rack.append(t)
+   });
 
   const counts=Array(34).fill(0);
 
-  for(const v of hand.concat(seen))
-  counts[v]++;
+  for(const v of hand.concat(seen))counts[v]++;
 
   keys.forEach((key,i)=>{
-   key.disabled=
-   counts[i]>=4||
-   (!other&&hand.length>=max());
+   key.disabled=counts[i]>=4||(!other&&hand.length>=max());
 
-   key.classList.toggle(
-    'used',
-    counts[i]===4
-   )
+   key.classList.toggle('used',counts[i]===4)
   });
 
   showResult()
@@ -3478,61 +2768,41 @@ function initCalculator(){
 
  $('ownMode').onclick=()=>{
   other=false;
-
   paint()
  };
 
  $('seenMode').onclick=()=>{
   other=true;
-
   paint()
  };
 
  $('clearHand').onclick=()=>{
   current().length=0;
-
   paint()
  };
 
- /* 範例牌 */
-
  $('sampleHand').onclick=()=>{
-  if((hand.length||seen.length)&&
-  !confirm('以範例牌取代手牌與已見牌？'))
-  return;
+  if((hand.length||seen.length)&&!confirm('以範例牌取代手牌與已見牌？'))return;
 
-  hand=[
-   0,1,1,2,3,4,
-   9,10,11,
-   18,19,20,
-   27,27,27,
-   31,31
-  ];
+  hand=[0,1,1,2,3,4,9,10,11,18,19,20,27,27,27,31,31];
 
   seen=[];
-
   m=0;
-
   other=false;
 
   paint()
  };
-
- /* 吃碰槓 */
 
  $('melds').onchange=()=>{
   const value=Number(val('melds'));
 
   if(hand.length>17-3*value){
    $('melds').value=m;
-
    alert('請先移除已吃碰槓的牌。');
-
    return
   }
 
   m=value;
-
   other=false;
 
   paint()
@@ -3541,10 +2811,7 @@ function initCalculator(){
  paint()
 }
 
-/* 啟動網站 */
-
 initCalculator();
-
 startApp();
 
 })();
