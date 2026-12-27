@@ -2,1707 +2,1719 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>🀄 雀神記帳本 V3.2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<title>🀄 雀神記帳本 V3.3</title>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.2.37/lunar.js"></script>
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
 *{
-box-sizing:border-box;
--webkit-tap-highlight-color:transparent
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
 }
-
 :root{
---wood-dark:#3e2723;
---wood-light:#5d4037;
---paper-bg:#faf8f5;
---text-main:#4e342e;
---text-light:#8d6e63;
---bronze-gradient:linear-gradient(135deg,#bcaaa4 0%,#8d6e63 100%);
---gold-accent:#d4af37;
---win-color:#c0392b;
---lose-color:#27ae60
+ --wood-dark:#3e2723;
+ --wood-light:#5d4037;
+ --paper-bg:#faf8f5;
+ --text-main:#4e342e;
+ --text-light:#8d6e63;
+ --bronze-gradient:linear-gradient(135deg,#bcaaa4 0%,#8d6e63 100%);
+ --gold-accent:#d4af37;
+ --win-color:#c0392b;
+ --lose-color:#187845;
 }
-
 body{
-font-family:'Noto Sans TC',sans-serif;
-color:var(--text-main);
-margin:0;
-padding:12px;
-padding-bottom:90px;
-min-height:100vh;
-background-color:var(--wood-dark);
-background-image:
-radial-gradient(circle at center,rgba(255,255,255,.1) 0%,rgba(0,0,0,.3) 100%),
-url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%235d4037' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23a)' opacity='0.4'/%3E%3C/svg%3E");
-background-blend-mode:soft-light;
-background-attachment:fixed
+ font-family:'Noto Sans TC',sans-serif;
+ color:var(--text-main);
+ margin:0;
+ padding:12px;
+ padding-bottom:90px;
+ min-height:100vh;
+ background-color:var(--wood-dark);
+ background-image:
+ radial-gradient(circle at center,rgba(255,255,255,.1) 0%,rgba(0,0,0,.3) 100%),
+ url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%235d4037' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23a)' opacity='0.4'/%3E%3C/svg%3E");
+ background-blend-mode:soft-light;
+ background-attachment:fixed;
 }
-
+button,input,select,textarea{
+ font-family:inherit;
+}
 button{
-cursor:pointer;
-font-family:inherit;
-touch-action:manipulation
+ cursor:pointer;
+ touch-action:manipulation;
+}
+button:active{
+ opacity:.82;
+}
+button:disabled{
+ opacity:.5;
+}
+.hidden,[hidden]{
+ display:none!important;
 }
 
-button:active{transform:scale(.98)}
-input,select,textarea{font-family:inherit;min-width:0}
-.hidden,[hidden]{display:none!important}
-
-/* 頁首 */
+/* 頂部 */
 .header-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:18px;
-padding:0 5px
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:18px;
+ padding:0 5px;
 }
-
 h1{
-margin:0;
-font-size:20px;
-color:white;
-text-shadow:0 2px 4px rgba(0,0,0,.5);
-letter-spacing:1px;
-display:flex;
-align-items:center;
-gap:6px
+ margin:0;
+ font-size:20px;
+ color:#fff;
+ text-shadow:0 2px 4px #0007;
+ letter-spacing:1px;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ white-space:nowrap;
 }
-
 h1 small{
-font-size:11px;
-color:#ffe3ab;
-border:1px solid #ffe3ab66;
-padding:3px 6px;
-border-radius:7px
+ font-size:11px;
+ font-weight:500;
+ color:#e2cbb8;
+ letter-spacing:0;
 }
-
 .location-badge{
-background:rgba(255,255,255,.15);
-color:white;
-padding:6px 14px;
-border-radius:20px;
-font-size:14px;
-font-weight:500;
-cursor:pointer;
-border:1px solid rgba(255,255,255,.2);
-display:flex;
-align-items:center;
-gap:6px;
-backdrop-filter:blur(5px);
-box-shadow:0 2px 5px rgba(0,0,0,.2)
+ background:#ffffff26;
+ color:#fff;
+ padding:7px 13px;
+ border-radius:20px;
+ font-size:14px;
+ font-weight:500;
+ cursor:pointer;
+ border:1px solid #ffffff33;
+ backdrop-filter:blur(5px);
+ box-shadow:0 2px 5px #0003;
+ max-width:47%;
+ overflow-wrap:anywhere;
 }
-
 #status{
-text-align:center;
-font-size:12px;
-color:rgba(255,255,255,.7);
-margin-bottom:15px
+ text-align:center;
+ font-size:12px;
+ color:#ffffffb3;
+ margin-bottom:15px;
 }
-
 .online-dot{
-height:8px;
-width:8px;
-background:#bbb;
-border-radius:50%;
-display:inline-block;
-margin-right:5px
+ height:8px;
+ width:8px;
+ background:#bbb;
+ border-radius:50%;
+ display:inline-block;
+ margin-right:5px;
 }
-
 .connected{
-background:#2ecc71;
-box-shadow:0 0 5px #2ecc71
+ background:#2ecc71;
+ box-shadow:0 0 5px #2ecc71;
 }
 
-/* 卡片 */
+/* 紙張卡片 */
 .card{
-background:var(--paper-bg);
-background-image:url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h64v64H0V0zm2 2h60v60H2V2z' fill='%23f0f0f0' fill-opacity='0.4'/%3E%3C/svg%3E");
-padding:20px;
-border-radius:18px;
-box-shadow:0 8px 20px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.1);
-margin-bottom:18px;
-width:100%;
-overflow:hidden
+ background:var(--paper-bg);
+ background-image:url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h64v64H0V0zm2 2h60v60H2V2z' fill='%23f0f0f0' fill-opacity='0.4'/%3E%3C/svg%3E");
+ padding:20px;
+ border-radius:18px;
+ box-shadow:0 8px 20px #0002,0 1px 3px #0001;
+ margin-bottom:18px;
+ width:100%;
+ overflow:hidden;
 }
-
 .card h3{
-margin:0 0 18px;
-border-bottom:1px solid rgba(141,110,99,.2);
-padding-bottom:12px;
-color:var(--text-main);
-font-size:18px;
-font-weight:700;
-display:flex;
-justify-content:space-between;
-align-items:center
+ margin:0 0 18px;
+ border-bottom:1px solid #8d6e6333;
+ padding-bottom:12px;
+ color:var(--text-main);
+ font-size:18px;
+ font-weight:700;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
 }
-
-/* 輸入區 */
-.input-style,.name-select,.personal-select,.mem-select,
-.score-input,.score-input-large,.import-textarea,.custom-name{
-background:white;
-border:1px solid #d7ccc8;
-box-shadow:inset 0 2px 4px rgba(0,0,0,.03);
-color:var(--text-main);
-border-radius:12px;
-transition:all .2s
+.field{
+ margin-bottom:15px;
+ min-width:0;
 }
-
-.input-style:focus,.name-select:focus,.score-input:focus,
-.custom-name:focus{
-border-color:var(--text-light);
-box-shadow:0 0 5px rgba(141,110,99,.2);
-outline:none
-}
-
-.input-style{
-width:100%;
-height:46px;
-padding:0 12px;
-font-size:16px;
-display:flex;
-align-items:center;
-justify-content:center
-}
-
-input[type="date"]{
--webkit-appearance:none;
-appearance:none;
-padding:0;
-text-align:center
-}
-
 .field-label{
-display:block;
-font-size:13px;
-color:var(--text-light);
-margin-bottom:6px;
-font-weight:600;
-margin-left:4px
+ display:block;
+ font-size:13px;
+ color:var(--text-light);
+ margin:0 0 6px 4px;
+ font-weight:600;
 }
-
+.input-style,.name-select,.personal-select,
+.mem-select,.score-input,.score-input-large,
+.import-textarea,.custom-name,.personal-custom{
+ background:#fff;
+ border:1px solid #d7ccc8;
+ box-shadow:inset 0 2px 4px #00000008;
+ color:var(--text-main);
+ border-radius:12px;
+ font-size:16px;
+ min-width:0;
+}
+.input-style:focus,.name-select:focus,
+.score-input:focus,.custom-name:focus,
+.personal-select:focus,.personal-custom:focus{
+ border-color:#8d6e63;
+ outline:none;
+ box-shadow:0 0 5px #8d6e6333;
+}
+.input-style,.custom-name,.personal-custom,
+.personal-select,.mem-select{
+ width:100%;
+ height:46px;
+ padding:0 12px;
+}
+input[type="date"]{
+ -webkit-appearance:none;
+ appearance:none;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:0;
+}
 .row-stats{
-display:flex;
-gap:12px;
-margin-bottom:20px
+ display:flex;
+ gap:12px;
+ margin-bottom:20px;
 }
-
-.col-half{flex:1;min-width:0}
-
-.group-mode label,.personal-mode label{
-color:var(--text-light);
-font-weight:600
+.col-half{
+ flex:1;
+ min-width:0;
 }
-
 .player-row{
-display:flex;
-gap:8px;
-margin-bottom:12px;
-align-items:center
+ display:flex;
+ gap:8px;
+ margin-bottom:12px;
+ align-items:center;
 }
-
-.name-wrapper{flex:1;min-width:0}
-
-.name-select,.custom-name{
-width:100%;
-height:46px;
-font-size:15px;
-padding:0 10px
+.name-wrapper{
+ flex:1;
+ min-width:0;
 }
-
+.name-select{
+ width:100%;
+ height:46px;
+ font-size:15px;
+ padding:0 8px;
+}
+.custom-name,.personal-custom{
+ display:none;
+}
 .score-input{
-width:85px;
-height:46px;
-text-align:center;
-font-weight:bold;
-font-size:18px;
-font-family:'Roboto Mono',monospace
+ width:85px;
+ height:46px;
+ text-align:center;
+ font-weight:bold;
+ font-size:18px;
+ font-family:'Roboto Mono',monospace;
 }
-
 .row-delete-btn{
-width:30px;
-height:46px;
-display:flex;
-align-items:center;
-justify-content:center;
-color:#bcaaa4;
-font-size:18px;
-cursor:pointer
+ width:28px;
+ height:46px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#bcaaa4;
+ font-size:18px;
+ cursor:pointer;
+ background:none;
+ border:0;
+ padding:0;
 }
-
-.row-delete-btn:hover{color:#e74c3c}
-
+.row-delete-btn:active{
+ color:#e74c3c;
+}
 .sign-btn{
-flex:0 0 42px;
-height:42px;
-border-radius:50%;
-border:none;
-font-size:24px;
-font-weight:bold;
-display:flex;
-align-items:center;
-justify-content:center;
-box-shadow:0 2px 5px rgba(0,0,0,.1)
+ flex:0 0 42px;
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ font-size:24px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 2px 5px #0001;
+ padding:0;
 }
-
 .btn-plus{
-background:white;
-color:var(--win-color);
-border:2px solid var(--win-color)
+ background:#fff;
+ color:var(--win-color);
+ border:2px solid var(--win-color);
 }
-
 .btn-minus{
-background:var(--lose-color);
-color:white;
-border:2px solid var(--lose-color)
+ background:#27ae60;
+ color:white;
+ border:2px solid #27ae60;
 }
 
 /* 快速發車 */
 .quick-scroll-wrapper{
-display:flex;
-overflow-x:auto;
-gap:10px;
-padding-bottom:10px;
-margin-bottom:15px;
-scrollbar-width:none
+ display:flex;
+ overflow-x:auto;
+ gap:10px;
+ padding-bottom:10px;
+ margin-bottom:15px;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
 }
-
-.quick-scroll-wrapper::-webkit-scrollbar{display:none}
-
+.quick-scroll-wrapper::-webkit-scrollbar{
+ display:none;
+}
 .squad-chip{
-flex:0 0 auto;
-background:white;
-color:var(--text-main);
-border:1px solid #d7ccc8;
-padding:10px 16px;
-border-radius:25px;
-font-size:13px;
-font-weight:700;
-white-space:nowrap;
-box-shadow:0 2px 5px rgba(0,0,0,.05)
+ flex:0 0 auto;
+ background:#fff;
+ color:var(--text-main);
+ border:1px solid #d7ccc8;
+ padding:10px 16px;
+ border-radius:25px;
+ font-size:13px;
+ font-weight:700;
+ white-space:nowrap;
+ box-shadow:0 2px 5px #0000000d;
 }
-
-.squad-chip:active,.squad-chip:hover{
-background:var(--bronze-gradient);
-color:white
+.squad-chip:active{
+ background:var(--bronze-gradient);
+ color:white;
 }
 
 /* 大牌紀錄 */
 .highlight-section{
-background:rgba(212,175,55,.05);
-border:1px solid rgba(212,175,55,.3);
-border-radius:12px;
-padding:15px;
-margin-top:15px
+ background:#d4af370d;
+ border:1px solid #d4af374d;
+ border-radius:12px;
+ padding:15px;
+ margin-top:15px;
 }
-
 .highlight-toggle{
-color:#ad8120;
-font-size:14px;
-font-weight:bold;
-cursor:pointer;
-display:flex;
-align-items:center;
-gap:5px;
-margin-top:10px
+ color:#a27c28;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:10px;
+ padding:8px 0;
 }
-
-.highlight-inputs{display:none;margin-top:12px}
-.mem-select{width:100%;height:46px;padding:0 12px}
-
-.input-row{margin-bottom:15px}
-
-.score-input-large{
-width:100%;
-height:56px;
-font-size:26px;
-text-align:center;
-font-weight:bold;
-font-family:'Roboto Mono',monospace;
-border-width:2px
+.highlight-inputs{
+ display:none;
+ margin-top:12px;
 }
-
-.personal-select{
-width:100%;
-height:46px;
-padding:0 12px;
-font-size:15px
+.highlight-section label{
+ display:block;
+ font-size:12px;
+ color:var(--text-light);
+ margin-bottom:5px;
 }
-
+.flex-row{
+ display:flex;
+ gap:10px;
+ align-items:center;
+}
+.flex-row>div{
+ flex:1;
+ min-width:0;
+}
+.mem-select{
+ font-size:14px;
+ padding:0 8px;
+}
+.personal-mode .input-row{
+ margin-bottom:15px;
+}
+.personal-mode label{
+ display:block;
+ margin-bottom:6px;
+ color:var(--text-light);
+ font-size:14px;
+ font-weight:600;
+}
 .personal-custom{
-width:100%;
-height:46px;
-padding:0 12px;
-border:1px solid #3498db;
-border-radius:12px;
-font-size:15px;
-display:none;
-margin-top:8px
+ margin-top:8px;
+}
+.score-input-large{
+ width:100%;
+ height:56px;
+ font-size:26px;
+ text-align:center;
+ font-weight:bold;
+ font-family:'Roboto Mono',monospace;
+ border-width:2px;
 }
 
-/* 功能按鈕 */
+/* 操作按鈕 */
 .action-btn{
-width:100%;
-padding:15px;
-background:var(--bronze-gradient);
-color:white;
-border:none;
-border-radius:12px;
-font-size:16px;
-font-weight:bold;
-margin-top:15px;
-box-shadow:0 4px 10px rgba(141,110,99,.3);
-text-shadow:0 1px 1px rgba(0,0,0,.2)
+ width:100%;
+ padding:15px;
+ background:var(--bronze-gradient);
+ color:white;
+ border:none;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:15px;
+ box-shadow:0 4px 10px #8d6e634d;
+ text-shadow:0 1px 1px #0002;
 }
-
-.action-btn:disabled{opacity:.55}
-
+.action-btn:active{
+ transform:scale(.98);
+}
 .add-player-btn{
-width:100%;
-padding:12px;
-background:white;
-color:var(--text-light);
-border:1px dashed #d7ccc8;
-border-radius:12px;
-font-size:14px;
-font-weight:600;
-margin-top:8px;
-margin-bottom:12px
+ width:100%;
+ padding:12px;
+ background:#fff;
+ color:var(--text-light);
+ border:1px dashed #d7ccc8;
+ border-radius:12px;
+ font-size:14px;
+ font-weight:600;
+ margin-top:8px;
+ margin-bottom:12px;
 }
-
 .cancel-btn{
-padding:10px 18px;
-background:#bcaaa4;
-color:white;
-border:none;
-border-radius:12px;
-font-size:14px;
-display:none
+ padding:10px 18px;
+ background:#bcaaa4;
+ color:white;
+ border:none;
+ border-radius:12px;
+ font-size:14px;
+ display:none;
 }
-
 .manage-btn{
-background:none;
-border:none;
-color:var(--text-light);
-font-size:13px;
-display:flex;
-align-items:center;
-gap:4px;
-padding:8px;
-border-radius:8px
+ background:none;
+ border:none;
+ color:var(--text-light);
+ font-size:13px;
+ display:flex;
+ align-items:center;
+ gap:4px;
+ padding:8px;
+ border-radius:8px;
 }
-
 .error-msg{
-background:#ffcdd2;
-color:#c62828;
-padding:12px;
-border-radius:12px;
-text-align:center;
-font-weight:bold;
-display:none;
-margin-top:15px;
-font-size:14px;
-border:1px solid #ef9a9a
+ background:#ffcdd2;
+ color:#c62828;
+ padding:12px;
+ border-radius:12px;
+ text-align:center;
+ font-weight:bold;
+ display:none;
+ margin-top:15px;
+ font-size:14px;
+ border:1px solid #ef9a9a;
+ overflow-wrap:anywhere;
 }
-
 .editing-mode{
-border:2px solid var(--gold-accent)!important;
-box-shadow:0 0 15px rgba(212,175,55,.3)!important
+ border:2px solid var(--gold-accent)!important;
+ box-shadow:0 0 15px #d4af374d!important;
+}
+.editing-mode .action-btn{
+ background:linear-gradient(135deg,#deb453,#a97824);
 }
 
 /* 年度英雄榜 */
-#statsTitle{margin-bottom:14px}
-
+#statsTitle{
+ margin-bottom:14px;
+}
 .period-note{
-color:#795b4c;
-font-size:13px;
-font-weight:500
+ color:#795b4c;
+ font-size:13px;
+ font-weight:500;
 }
-
 #rankingTabs{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:6px;
-padding:4px;
-border:1px solid #e4d6c6;
-border-radius:13px;
-background:#f1eae1
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px;
+ padding:4px;
+ border:1px solid #e4d6c6;
+ border-radius:13px;
+ background:#f1eae1;
 }
-
 #rankingTabs button{
-min-width:0;
-min-height:46px;
-margin:0;
-padding:7px 4px;
-border:1px solid transparent;
-border-radius:9px;
-background:transparent;
-color:#654a3d;
-font-size:15px;
-font-weight:700
+ min-width:0;
+ min-height:46px;
+ padding:7px 4px;
+ border:1px solid transparent;
+ border-radius:9px;
+ background:transparent;
+ color:#654a3d;
+ font-size:15px;
+ font-weight:700;
+ font-variant-numeric:tabular-nums;
 }
-
 #rankingTabs button[aria-pressed="true"]{
-background:linear-gradient(145deg,#70493a,#492e25);
-color:#fff7e1;
-border-color:#55372c;
-box-shadow:inset 0 1px 0 #ffffff26,0 2px 4px #492e2533
+ background:linear-gradient(145deg,#70493a,#492e25);
+ color:#fff7e1;
+ border-color:#55372c;
+ box-shadow:inset 0 1px 0 #ffffff26,0 2px 4px #492e2533;
 }
-
 #rankingSummary{
-margin:12px 2px 8px;
-font-size:13px;
-line-height:1.65;
-color:#795b4c;
-display:flex;
-flex-wrap:wrap;
-align-items:center;
-justify-content:space-between;
-gap:2px 10px
+ margin:12px 2px 8px;
+ font-size:13px;
+ line-height:1.65;
+ color:#795b4c;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:2px 10px;
 }
-
 #rankingSummary strong{
-font-size:14px;
-color:var(--text-main)
+ font-size:14px;
+ color:var(--text-main);
 }
-
 #groupStatsTable{
-width:100%;
-border-collapse:collapse;
-table-layout:fixed
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
 }
-
 #groupStatsTable th{
-background:#ede4d9;
-border-bottom:1px solid #dfd0be;
-color:#674c3e;
-padding:9px 10px;
-font-size:13px;
-font-weight:600;
-text-align:center
+ background:#ede4d9;
+ border-bottom:1px solid #dfd0be;
+ color:#674c3e;
+ padding:10px;
+ font-size:13px;
+ font-weight:600;
 }
-
 #groupStatsTable th:first-child{
-border-radius:9px 0 0;
-width:60px
+ border-radius:9px 0 0;
+ width:60px;
 }
-
-#groupStatsTable th:nth-child(2){text-align:left}
-
+#groupStatsTable th:nth-child(2){
+ text-align:left;
+}
 #groupStatsTable th:last-child{
-text-align:right;
-border-radius:0 9px 0 0;
-width:40%
+ text-align:right;
+ border-radius:0 9px 0 0;
+ width:40%;
 }
-
 #groupStatsTable td{
-padding:12px 6px;
-border-bottom:1px solid rgba(141,110,99,.1);
-vertical-align:middle;
-cursor:pointer;
-overflow-wrap:anywhere
+ padding:13px 6px;
+ border-bottom:1px solid #8d6e631a;
+ vertical-align:middle;
+ cursor:pointer;
+ overflow-wrap:anywhere;
 }
-
-#groupStatsTable td:nth-child(1){text-align:center}
-
+#groupStatsTable td:first-child{
+ text-align:center;
+}
 #groupStatsTable td:nth-child(2){
-text-align:left;
-padding-left:10px;
-font-size:16px;
-font-weight:700
+ text-align:left;
+ padding-left:10px;
+ font-size:16px;
+ font-weight:500;
 }
-
 #groupStatsTable td:nth-child(3){
-text-align:right;
-padding-right:10px;
-font-family:'Roboto Mono',monospace;
-font-size:18px;
-font-weight:700
+ text-align:right;
+ padding-right:10px;
+ font-family:'Roboto Mono',monospace;
+ font-size:18px;
+ font-weight:700;
 }
-
 #groupStatsTable tr.rank-leader{
-background:linear-gradient(90deg,#f5e9c9,#faf5e9)
+ background:linear-gradient(90deg,#f5e9c9,#faf5e9);
 }
-
 #groupStatsTable tr.rank-leader td:first-child{
-box-shadow:inset 3px 0 #c5993f
+ box-shadow:inset 3px 0 #c5993f;
 }
-
 .rank-player{
-font:inherit;
-background:none;
-text-align:left;
-border:0;
-padding:0;
-color:inherit
+ font:inherit;
+ background:none;
+ text-align:left;
+ border:0;
+ padding:0;
+ color:inherit;
 }
-
 #groupStatsTable .rank-empty{
-padding:25px 0;
-font-size:14px;
-color:#80675b;
-cursor:default
+ padding:25px 0;
+ font-size:14px;
+ color:#80675b;
+ cursor:default;
+ text-align:center;
 }
-
-.win-text{color:var(--win-color);font-weight:bold}
-.lose-text{color:#187845;font-weight:bold}
-.zero-text{color:#777;font-weight:bold}
-
 .rank-badge{
-display:inline-block;
-width:24px;
-height:24px;
-line-height:24px;
-border-radius:50%;
-font-size:14px;
-font-weight:bold;
-text-align:center
+ display:inline-block;
+ text-align:center;
+ font-weight:bold;
 }
-
-.rank-1{font-size:24px}
-.rank-2{font-size:20px}
-.rank-3{font-size:18px}
-
+.rank-1{
+ font-size:24px;
+ text-shadow:0 2px 4px #d4af3766;
+}
+.rank-2{
+ font-size:21px;
+}
+.rank-3{
+ font-size:19px;
+}
 .rank-other{
-background:#e7dcd3;
-font-size:12px;
-color:#715142;
-width:20px;
-height:20px;
-line-height:20px
+ background:#e7dcd3;
+ color:#715142;
+ font-size:12px;
+ width:23px;
+ height:23px;
+ line-height:23px;
+ border-radius:50%;
 }
-
-.rank-badge.rank-boss{
-width:auto;
-height:auto;
-background:white;
-color:#865e18;
-border:1px solid #c19b53;
-font-size:11px;
-padding:0 4px;
-border-radius:12px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-white-space:nowrap
+.rank-boss{
+ font-size:11px;
+ padding:3px 4px;
+ border-radius:12px;
+ border:1px solid #c19b53;
+ background:#fff;
+ color:#865e18;
+ white-space:nowrap;
 }
-
 .ranking-help{
-margin:12px 0 0;
-color:#846557;
-font-size:12px;
-line-height:1.7;
-text-align:center
+ margin:12px 0 0;
+ color:#846557;
+ font-size:12px;
+ text-align:center;
+}
+.win-text{
+ color:var(--win-color);
+ font-weight:bold;
+}
+.lose-text{
+ color:var(--lose-color);
+ font-weight:bold;
+}
+.zero-text{
+ color:#777;
+ font-weight:bold;
 }
 
-/* =======================================
-   V3.2 全新牌友戰績視窗
-   ======================================= */
+/* V3.3 簡潔版選手戰績視窗 */
 #playerStatsModal{
-position:fixed;
-inset:0;
-z-index:5000;
-display:none;
-align-items:center;
-justify-content:center;
-background:#27150fbb;
-backdrop-filter:blur(3px);
--webkit-backdrop-filter:blur(3px)
+ position:fixed;
+ top:0;
+ right:0;
+ bottom:0;
+ left:0;
+ z-index:5000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ background:#27150fbb;
+ backdrop-filter:blur(3px);
 }
-
 .player-stats-card{
-width:94%;
-max-width:460px;
-max-height:86vh;
-max-height:86dvh;
-background:#faf8f5;
-border-radius:18px;
-overflow:hidden;
-display:flex;
-flex-direction:column;
-box-shadow:0 20px 50px #16090066
+ width:94%;
+ max-width:460px;
+ max-height:86vh;
+ max-height:86dvh;
+ background:#faf8f5;
+ border-radius:18px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ box-shadow:0 20px 50px #16090066;
 }
-
-.player-stats-header,#gameHint,#playerStatsTotal{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-padding:8px 14px;
-flex:none
+.player-stats-header,#playerStatsTotal{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ padding:8px 14px;
+ flex:none;
 }
-
 .player-stats-header{
-background:#493025;
-color:#fff8e8;
-font-weight:700
+ background:#493025;
+ color:#fff8e8;
+ font-size:17px;
+ font-weight:700;
 }
-
 #playerStatsTitle{
-overflow-wrap:anywhere;
-font-size:16px
+ overflow-wrap:anywhere;
 }
-
 #closePlayerStatsBtn{
-font-size:20px;
-color:white;
-border:0;
-background:none;
-width:44px;
-height:44px;
-flex:none
+ font-size:20px;
+ color:white;
+ border:0;
+ background:none;
+ width:44px;
+ height:44px;
+ flex:none;
+ padding:0;
 }
-
-#gameHint{
-font-size:12px;
-background:#eee4d7;
-color:#684c39
-}
-
-#allMatches{
-background:#fffaf3;
-border:1px solid #cfba9d;
-border-radius:8px;
-min-height:40px;
-white-space:nowrap;
-color:#63452f;
-padding:6px 10px;
-font-weight:600
-}
-
 #playerStatsTotal{
-padding:15px;
-background:white;
-font-weight:bold;
-border-top:1px solid #dfd4c4
+ padding:15px 16px;
+ background:white;
+ font-weight:bold;
+ border-top:1px solid #dfd4c4;
 }
-
 #playerStatsList{
-overflow-y:auto;
-min-height:0;
-overscroll-behavior:contain;
-padding:10px;
--webkit-overflow-scrolling:touch
+ overflow-y:auto;
+ min-height:0;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
 }
-
-/* 每場獨立卡片 */
 .match{
-position:relative;
-background:white;
-border-radius:12px;
-border:1px solid #e6dac9;
-margin-bottom:10px;
-overflow:hidden
+ position:relative;
+ border-bottom:1px solid #e8dfd5;
 }
-
-/* 使用原生勾選控制開關 */
+.match:last-child{
+ border-bottom:0;
+}
 .match-switch{
-position:absolute;
-width:1px;
-height:1px;
-opacity:0;
-left:0;
-top:0;
-margin:0
+ position:absolute;
+ width:1px;
+ height:1px;
+ opacity:0;
+ left:0;
+ top:0;
+ margin:0;
 }
-
 .match-label{
-display:flex;
-align-items:center;
-gap:7px;
-cursor:pointer;
-touch-action:manipulation;
-padding:12px 10px;
-min-height:58px;
-background:#faf5ed;
-border-bottom:1px solid #eee1cf;
--webkit-user-select:none;
-user-select:none
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ cursor:pointer;
+ touch-action:manipulation;
+ padding:12px 16px;
+ min-height:52px;
+ color:#76594b;
+ font-size:15px;
+ font-weight:500;
+ font-variant-numeric:tabular-nums;
+ overflow-wrap:anywhere;
+ -webkit-user-select:none;
+ user-select:none;
 }
-
 .match-label:active{
-background:#f3e2bd
+ background:#eee5d9;
 }
-
 .match-switch:focus-visible+.match-label{
-outline:2px solid #b68638;
-outline-offset:-2px
+ outline:2px solid #b68638;
+ outline-offset:-2px;
 }
-
-.match-date{
-flex:1;
-font-size:14px;
-font-weight:bold;
-overflow-wrap:anywhere;
-color:#52362b
-}
-
 .match-date small{
-display:block;
-font-size:11px;
-color:#83624e;
-font-weight:400;
-margin-top:4px
+ font-size:11px;
+ color:#856955;
+ display:block;
+ margin-top:2px;
 }
-
 .match-amount{
-font:bold 15px 'Roboto Mono',monospace;
-overflow-wrap:anywhere;
-max-width:34%
+ font:bold 16px 'Roboto Mono',monospace;
+ max-width:55%;
+ text-align:right;
 }
 
-/* 真實文字按鈕 */
-.match-control{
-background:#69432e;
-color:#fff7e4;
-font-size:12px;
-border-radius:7px;
-padding:8px;
-white-space:nowrap;
-font-weight:600;
-flex:none
+/* 所有單場明細預設收合 */
+.match-grid,.match-extra{
+ display:none;
 }
 
-/* 預設直接顯示所有人輸贏 */
-.match-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:7px 12px;
-padding:10px
-}
-
-.match-person{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:4px;
-overflow-wrap:anywhere;
-font-size:13px
-}
-
-.match-person b{
-font-family:'Roboto Mono',monospace
-}
-
-.match-person.chosen{
-font-weight:700;
-color:#805518
-}
-
-/* 詳細資料預設收合 */
-.match-extra,.less{
-display:none
-}
-
-/* 展開後的詳細資料 */
-.match-switch:checked~.match-extra{
-display:block;
-padding:12px;
-border-top:1px solid #eadbc4;
-background:#fffaf1;
-font-size:14px;
-line-height:1.9;
-overflow-wrap:anywhere
-}
-
-.match-switch:checked~.match-grid{
-grid-template-columns:1fr;
-gap:0;
-padding:0
-}
-
-.match-switch:checked~.match-grid .match-person{
-padding:11px 14px;
-font-size:16px;
-border-bottom:1px solid #f2e9dc
-}
-
-.match-switch:checked~.match-grid .chosen{
-background:#fff1c9;
-box-shadow:inset 3px 0 #bd9139
-}
-
+/* 點擊日期或金額後才展開 */
 .match-switch:checked+.match-label{
-background:#f3e2bd
+ color:#50382c;
+ background:#efe7dc;
+}
+.match-switch:checked~.match-grid{
+ display:grid;
+ gap:8px;
+ padding:13px 16px;
+ background:#fff;
+}
+.match-person{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.match-person b{
+ font-family:'Roboto Mono',monospace;
+}
+.match-person.chosen{
+ color:#865918;
+ font-weight:700;
+}
+.match-switch:checked~.match-extra{
+ display:block;
+ background:white;
+ padding:0 16px 13px;
+ color:#795b4c;
+ font-size:13px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
 }
 
-.match-switch:checked+.match-label .more{
-display:none
-}
-
-.match-switch:checked+.match-label .less{
-display:inline
-}
-
-/* 統計資料 */
+/* 統計數據 */
 .dashboard-grid{
-display:flex;
-gap:12px;
-margin-bottom:10px
+ display:flex;
+ gap:12px;
+ margin-bottom:10px;
 }
-
 .dash-box{
-flex:1;
-min-width:0;
-padding:15px 10px;
-border-radius:12px;
-text-align:center;
-box-shadow:0 2px 5px rgba(0,0,0,.05);
-border:1px solid rgba(0,0,0,.05)
+ flex:1;
+ min-width:0;
+ padding:15px 6px;
+ border-radius:12px;
+ text-align:center;
+ box-shadow:0 2px 5px #0000000d;
+ border:1px solid #0000000d;
 }
-
 .dash-label{
-font-size:12px;
-color:var(--text-light);
-margin-bottom:4px;
-font-weight:600
+ font-size:12px;
+ color:var(--text-light);
+ margin-bottom:4px;
+ font-weight:600;
 }
-
 .dash-value{
-font-size:20px;
-font-weight:800;
-font-family:'Roboto Mono',monospace;
-overflow-wrap:anywhere
+ font-size:20px;
+ font-weight:800;
+ font-family:'Roboto Mono',monospace;
+ overflow-wrap:anywhere;
 }
-
-#monthlyStatsBody td{
-padding:10px 5px;
-text-align:center;
-border-bottom:1px solid #eee4da
+.max-tai-box{
+ margin-top:15px;
+ padding:12px;
+ background:#fff;
+ border:1px dashed var(--gold-accent);
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ font-size:13px;
+ color:var(--text-light);
 }
-
+#maxTaiRecord{
+ font-weight:bold;
+ color:#d35400;
+ font-size:14px;
+}
 .monthly-table{
-width:100%;
-margin-top:18px;
-border-collapse:collapse
+ width:100%;
+ margin-top:18px;
+ border-collapse:collapse;
 }
-
 .monthly-table th{
-background:#ede4d9;
-padding:10px;
-font-size:13px;
-color:var(--text-light);
-border-bottom:2px solid #dfd0be
+ background:#ede4d9;
+ padding:10px;
+ font-size:13px;
+ color:#674c3e;
+ border-bottom:1px solid #dfd0be;
+}
+#monthlyStatsBody td{
+ padding:11px 5px;
+ text-align:center;
+ border-bottom:1px solid #eee4da;
+ font-size:14px;
+}
+#yearlyStatsFoot{
+ text-align:center;
+ margin-top:15px;
+ font-weight:bold;
+ color:var(--text-light);
+ font-size:13px;
+ line-height:1.8;
 }
 
 /* 歷史紀錄 */
 .history-item{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 0;
-border-bottom:1px solid rgba(141,110,99,.1)
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:15px 0;
+ border-bottom:1px solid #8d6e631a;
 }
-
+.history-content{
+ flex:1;
+ min-width:0;
+ overflow-wrap:anywhere;
+}
 .history-header{
-margin-bottom:6px;
-display:flex;
-align-items:center;
-gap:8px;
-flex-wrap:wrap
+ margin-bottom:6px;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ flex-wrap:wrap;
 }
-
 .history-date{
-font-size:15px;
-color:var(--text-main);
-font-weight:600
+ font-size:15px;
+ color:var(--text-main);
+ font-weight:600;
 }
-
 .history-tag{
-font-size:11px;
-padding:2px 6px;
-border-radius:6px;
-display:inline-block;
-white-space:nowrap
+ font-size:11px;
+ padding:2px 6px;
+ border-radius:6px;
+ display:inline-block;
 }
-
 .tag-holiday{
-background:#ffcdd2;
-color:#c62828;
-font-weight:bold
+ background:#ffcdd2;
+ color:#c62828;
+ font-weight:bold;
 }
-
-.tag-lunar{background:#bbdefb;color:#1565c0}
-.tag-info{background:#d7ccc8;color:#5d4037}
-
+.tag-lunar{
+ background:#bbdefb;
+ color:#1565c0;
+}
+.tag-info{
+ background:#d7ccc8;
+ color:#5d4037;
+}
 .tag-highlight{
-background:var(--bronze-gradient);
-color:white;
-font-weight:bold
+ background:var(--bronze-gradient);
+ color:white;
+ font-weight:bold;
 }
-
 .history-scores{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:5px 15px;
-margin-top:8px;
-font-size:13px;
-color:var(--text-light)
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px 12px;
+ margin-top:8px;
+ font-size:13px;
+ color:var(--text-light);
+ overflow-wrap:anywhere;
 }
-
-.history-content,.history-scores{
-overflow-wrap:anywhere;
-min-width:0
+.history-actions{
+ flex:none;
+ white-space:nowrap;
 }
-
-.history-actions{flex:none;white-space:nowrap}
-#historyHeader,#historyHeader>div{flex-wrap:wrap;gap:8px}
-
 .edit-btn,.delete-btn{
-color:white;
-border:none;
-padding:6px 12px;
-border-radius:8px;
-font-size:13px
+ color:white;
+ border:none;
+ padding:7px 11px;
+ border-radius:8px;
+ font-size:13px;
 }
-
-.edit-btn{background:var(--gold-accent)}
-.delete-btn{background:#ef9a9a;margin-left:8px}
-
+.edit-btn{
+ background:#c8a23a;
+}
+.delete-btn{
+ background:#e89a96;
+ margin-left:7px;
+}
+#historyHeader{
+ flex-wrap:wrap;
+}
+.history-filters{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+.history-filters select,.history-filters input{
+ border:1px solid #d7ccc8;
+ background:#fff;
+ padding:6px 8px;
+ border-radius:10px;
+ font-size:13px;
+ outline:none;
+ color:var(--text-main);
+ min-width:0;
+ max-width:100%;
+}
+.history-tools{
+ display:flex;
+ justify-content:flex-end;
+ margin-bottom:15px;
+ gap:8px;
+ flex-wrap:wrap;
+}
 .backup-btn{
-background:transparent;
-border:1px solid var(--text-light);
-color:var(--text-light);
-border-radius:20px;
-padding:5px 10px;
-font-size:12px
+ background:transparent;
+ border:1px solid var(--text-light);
+ color:var(--text-light);
+ border-radius:20px;
+ padding:6px 10px;
+ font-size:12px;
+}
+.backup-btn.danger{
+ color:#d64c42;
+ border-color:#d64c42;
+}
+.backup-btn.excel{
+ color:#3498db;
+ border-color:#3498db;
 }
 
-/* 帳本管理 */
+/* 地點及帳本 */
 .location-menu{
-display:none;
-position:fixed;
-inset:0;
-background:rgba(62,39,35,.6);
-z-index:1000;
-justify-content:center;
-align-items:center;
-backdrop-filter:blur(3px)
+ display:none;
+ position:fixed;
+ top:0;
+ left:0;
+ right:0;
+ bottom:0;
+ background:#3e272399;
+ z-index:1000;
+ justify-content:center;
+ align-items:center;
+ backdrop-filter:blur(3px);
 }
-
 .location-card{
-background:var(--paper-bg);
-width:85%;
-max-width:340px;
-padding:25px;
-border-radius:16px;
-max-height:80vh;
-overflow-y:auto;
-box-shadow:0 10px 30px rgba(0,0,0,.3)
+ background:var(--paper-bg);
+ width:88%;
+ max-width:360px;
+ padding:23px;
+ border-radius:16px;
+ max-height:80vh;
+ overflow-y:auto;
+ box-shadow:0 10px 30px #0004;
 }
-
+.location-card h3{
+ margin-top:0;
+ border-bottom:1px solid #8d6e6333;
+ padding-bottom:12px;
+}
 .location-group-title{
-font-size:12px;
-color:var(--text-light);
-margin:15px 0 8px;
-font-weight:bold
+ font-size:12px;
+ color:var(--text-light);
+ margin-top:15px;
+ margin-bottom:8px;
+ font-weight:bold;
 }
-
 .location-item{
-padding:14px;
-margin-bottom:10px;
-border-radius:10px;
-background:white;
-border:1px solid #d7ccc8;
-display:flex;
-justify-content:space-between;
-align-items:center;
-cursor:pointer
+ margin-bottom:10px;
+ border-radius:10px;
+ background:#fff;
+ border:1px solid #d7ccc8;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ cursor:pointer;
 }
-
 .loc-name-area{
-flex:1;
-color:var(--text-main);
-font-weight:500
+ flex:1;
+ padding:14px;
+ color:var(--text-main);
+ font-weight:500;
+ overflow-wrap:anywhere;
 }
-
 .loc-delete{
-padding:8px 12px;
-color:#bcaaa4;
-font-size:18px;
-cursor:pointer;
-border-left:1px solid #eee;
-margin-left:10px
+ padding:10px 14px;
+ color:#bcaaa4;
+ font-size:18px;
+ cursor:pointer;
+ border-left:1px solid #eee;
 }
-
 .location-add{
-margin-top:20px;
-text-align:center;
-padding:12px;
-border:1px dashed var(--gold-accent);
-border-radius:12px;
-color:#aa8022;
-cursor:pointer;
-font-size:14px;
-font-weight:600;
-background:rgba(212,175,55,.05)
+ margin-top:20px;
+ text-align:center;
+ padding:12px;
+ border:1px dashed var(--gold-accent);
+ border-radius:12px;
+ color:#9a7420;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:600;
+ background:#d4af370d;
 }
-
 .manage-area{
-margin-top:15px;
-border-top:1px dashed rgba(141,110,99,.3);
-padding-top:15px;
-display:none
+ margin-top:15px;
+ border-top:1px dashed #8d6e634d;
+ padding-top:15px;
+ display:none;
 }
-
 .player-tag{
-background:white;
-border:1px solid #d7ccc8;
-border-radius:20px;
-padding:6px 12px;
-font-size:13px;
-color:var(--text-main);
-display:flex;
-align-items:center;
-gap:8px
+ background:#fff;
+ border:1px solid #d7ccc8;
+ border-radius:20px;
+ padding:6px 12px;
+ font-size:13px;
+ color:var(--text-main);
+ display:flex;
+ align-items:center;
+ gap:8px;
+ box-shadow:0 2px 3px #0000000d;
+ overflow-wrap:anywhere;
 }
-
 .player-delete{
-color:#e74c3c;
-cursor:pointer;
-font-weight:bold;
-font-size:16px
+ color:#e74c3c;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:16px;
 }
-
+.player-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:12px;
+}
 .import-textarea{
-width:100%;
-height:150px;
-padding:12px;
-font-size:12px;
-font-family:monospace;
-resize:none
+ width:100%;
+ height:150px;
+ padding:12px;
+ font-size:12px;
+ font-family:monospace;
+ resize:none;
 }
 
 /* 批次刪除 */
 .batch-checkbox{
-width:22px;
-height:22px;
-margin-right:12px;
-accent-color:#e74c3c;
-cursor:pointer
+ width:22px;
+ height:22px;
+ flex:none;
+ margin-right:8px;
+ accent-color:#e74c3c;
+ cursor:pointer;
 }
-
 .batch-toolbar{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:var(--paper-bg);
-padding:15px;
-padding-bottom:max(15px,env(safe-area-inset-bottom));
-border-top:1px solid rgba(141,110,99,.2);
-box-shadow:0 -5px 15px rgba(0,0,0,.1);
-display:flex;
-gap:12px;
-z-index:900
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:var(--paper-bg);
+ padding:15px;
+ padding-bottom:calc(15px + env(safe-area-inset-bottom));
+ border-top:1px solid #8d6e6333;
+ box-shadow:0 -5px 15px #0001;
+ display:flex;
+ gap:12px;
+ z-index:900;
 }
-
 .batch-action-btn{
-flex:1;
-padding:14px;
-border-radius:10px;
-border:none;
-font-weight:bold;
-font-size:15px;
-color:white
+ flex:1;
+ padding:14px 5px;
+ border-radius:10px;
+ border:none;
+ font-weight:bold;
+ font-size:15px;
+ color:white;
 }
 
-/* 私人年度統計 */
+/* 私人金庫年度及月份 */
 .year-card{
-background:white;
-border-radius:14px;
-margin-bottom:12px;
-box-shadow:0 2px 8px rgba(0,0,0,.08);
-overflow:hidden;
-position:relative
+ background:#fff;
+ border-radius:14px;
+ margin-bottom:12px;
+ box-shadow:0 2px 8px #0001;
+ overflow:hidden;
+ position:relative;
 }
-
-.year-card::before{
-content:'';
-position:absolute;
-left:0;
-top:0;
-bottom:0;
-width:6px;
-z-index:1
+.year-card:before{
+ content:'';
+ position:absolute;
+ left:0;
+ top:0;
+ bottom:0;
+ width:6px;
+ z-index:1;
 }
-
-.year-card.win::before{background:var(--win-color)}
-.year-card.lose::before{background:var(--lose-color)}
-
+.year-card.win:before{
+ background:var(--win-color);
+}
+.year-card.lose:before{
+ background:var(--lose-color);
+}
 .year-header{
-padding:16px 20px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-cursor:pointer;
-background:white;
-border-bottom:1px solid #f0f0f0
+ padding:16px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ cursor:pointer;
+ background:#fff;
+ border-bottom:1px solid #f0f0f0;
 }
-
 .year-title{
-font-size:17px;
-font-weight:700;
-display:flex;
-align-items:center;
-gap:10px
+ font-size:17px;
+ font-weight:700;
+ color:var(--text-main);
+ display:flex;
+ align-items:center;
+ gap:10px;
 }
-
 .year-arrow{
-font-size:12px;
-color:var(--text-light);
-transition:transform .3s
+ font-size:12px;
+ color:var(--text-light);
+ transition:transform .3s;
 }
-
-.year-expanded .year-arrow{transform:rotate(180deg)}
-
+.year-expanded .year-arrow{
+ transform:rotate(180deg);
+}
 .year-score{
-font-size:17px;
-font-weight:800;
-font-family:'Roboto Mono',monospace
+ font-size:17px;
+ font-weight:800;
+ font-family:'Roboto Mono',monospace;
 }
-
-.month-list{display:none;background:white}
-
+.month-list{
+ display:none;
+ background:#fff;
+}
 .month-item{
-display:grid;
-grid-template-columns:1fr 70px 100px;
-align-items:center;
-padding:14px 20px;
-border-bottom:1px solid #f9f9f9;
-font-size:15px
+ display:grid;
+ grid-template-columns:1fr 65px 110px;
+ align-items:center;
+ padding:14px 18px;
+ border-bottom:1px solid #f7f4f0;
+ font-size:15px;
 }
-
-.month-name{font-weight:500}
-
+.month-name{
+ color:var(--text-main);
+ font-weight:500;
+}
 .month-count{
-color:var(--text-light);
-font-size:13px;
-text-align:center;
-background:#f0f2f5;
-padding:3px 8px;
-border-radius:12px
+ color:var(--text-light);
+ font-size:13px;
+ text-align:center;
+ background:#f0f2f5;
+ padding:3px 8px;
+ border-radius:12px;
 }
-
 .month-score{
-font-weight:700;
-text-align:right;
-font-family:'Roboto Mono',monospace
+ font-weight:700;
+ text-align:right;
+ font-family:'Roboto Mono',monospace;
 }
-
 .loc-stat-item{
-display:flex;
-justify-content:space-between;
-padding:14px 15px;
-border-bottom:1px solid rgba(141,110,99,.1);
-font-size:15px;
-align-items:center
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:14px 15px;
+ border-bottom:1px solid #8d6e631a;
+ font-size:15px;
+ align-items:center;
+ overflow-wrap:anywhere;
+}
+.loc-stat-item:last-child{
+ border-bottom:none;
+}
+.personal-location-box{
+ margin-top:18px;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #d7ccc8;
+ border-radius:12px;
+ background:white;
+}
+.personal-location-box h4{
+ margin:0;
+ padding:12px 18px;
+ background:#f0f2f5;
+ border-bottom:1px solid #d7ccc8;
+ font-size:14px;
+ color:var(--text-light);
 }
 
 @media(min-width:780px){
-body{max-width:760px;margin:0 auto}
+ body{
+  max-width:760px;
+  margin:0 auto;
+ }
 }
-
 @media(max-width:380px){
-.card{padding:14px}
-.player-row{gap:5px}
-.score-input{width:73px}
-.name-select{padding:0 4px}
-#groupStatsTable td:nth-child(3){font-size:16px;padding-right:6px}
-.history-scores{gap:4px 8px}
-.match-label{padding:11px 8px;gap:5px}
-.match-date{font-size:13px}
-.match-control{font-size:11px;padding:7px}
-.match-amount{font-size:14px}
-.match-grid{gap:7px 8px}
-.match-person{font-size:12px}
+ .card{
+  padding:14px;
+ }
+ h1{
+  font-size:17px;
+  gap:3px;
+ }
+ h1 small{
+  font-size:10px;
+ }
+ .location-badge{
+  padding:6px 9px;
+  font-size:13px;
+ }
+ .player-row{
+  gap:5px;
+ }
+ .score-input{
+  width:73px;
+ }
+ .name-select{
+  padding:0 4px;
+  font-size:14px;
+ }
+ .row-delete-btn{
+  width:23px;
+ }
+ #groupStatsTable td:nth-child(3){
+  font-size:16px;
+  padding-right:6px;
+ }
+ .history-scores{
+  gap:4px 8px;
+ }
+ .edit-btn,.delete-btn{
+  padding:7px 9px;
+ }
+ .match-label{
+  padding:12px 14px;
+ }
+ .dash-value{
+  font-size:18px;
+ }
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="header-nav">
-<h1>🀄 雀神記帳本 <small>V3.2</small></h1>
-
-<div class="location-badge" onclick="showLocationMenu()">
-<span id="currentLocationName">📍 蕙儀家</span>
-</div>
+ <h1>🀄 雀神記帳本 <small>V3.3</small></h1>
+ <div class="location-badge" onclick="showLocationMenu()">
+  <span id="currentLocationName">📍 蕙儀家</span>
+ </div>
 </div>
 
 <div id="status">
-<span class="online-dot" id="dot"></span>
-<span id="statusText">連線中...</span>
+ <span class="online-dot" id="dot"></span>
+ <span id="statusText">連線中...</span>
 </div>
 
-<!-- V3.2 全新牌友戰績視窗 -->
-<div id="playerStatsModal" role="dialog" aria-modal="true" aria-labelledby="playerStatsTitle" onclick="if(event.target===this) closePlayerStats()">
+<!-- V3.3 簡潔版戰績明細 -->
+<div id="playerStatsModal"
+ role="dialog"
+ aria-modal="true"
+ aria-labelledby="playerStatsTitle"
+ onclick="if(event.target.id==='playerStatsModal') closePlayerStats()">
 
-<div class="player-stats-card">
+ <div class="player-stats-card">
+  <div class="player-stats-header">
+   <span id="playerStatsTitle"></span>
+   <button type="button"
+    id="closePlayerStatsBtn"
+    aria-label="關閉明細"
+    onclick="closePlayerStats()">✕</button>
+  </div>
 
-<div class="player-stats-header">
-<span id="playerStatsTitle"></span>
-<button type="button" id="closePlayerStatsBtn" onclick="closePlayerStats()" aria-label="關閉明細">✕</button>
+  <div id="playerStatsList"></div>
+
+  <div id="playerStatsTotal"></div>
+ </div>
 </div>
 
-<div id="gameHint">
-<span>全桌輸贏 · 點日期看明細</span>
-<button type="button" id="allMatches">全部展開</button>
+<!-- 切換帳本 -->
+<div id="locationModal" class="location-menu"
+ onclick="closeLocationMenu(event)">
+ <div class="location-card">
+  <h3>切換帳本</h3>
+
+  <div class="location-group-title">🏠 公開戰場 (無需密碼)</div>
+  <div id="publicLocationList"></div>
+
+  <div class="location-group-title">🔒 私人金庫 (需密碼)</div>
+  <div id="privateLocationList"></div>
+
+  <div class="location-add" onclick="createNewLocation('personal')">
+   ➕ 新增私人金庫
+  </div>
+ </div>
 </div>
 
-<div id="playerStatsList"></div>
-
-<div id="playerStatsTotal"></div>
-
-</div>
-</div>
-
-<!-- 帳本選單 -->
-<div id="locationModal" class="location-menu" onclick="closeLocationMenu(event)">
-
-<div class="location-card">
-
-<h3 style="margin-top:0;border-bottom:1px solid #e8ddd4;padding-bottom:12px">切換帳本</h3>
-
-<div class="location-group-title">🏠 公開戰場 (無需密碼)</div>
-<div id="publicLocationList"></div>
-
-<div class="location-group-title">🔒 私人金庫 (需密碼)</div>
-<div id="privateLocationList"></div>
-
-<div class="location-add" onclick="createNewLocation('personal')">
-➕ 新增私人金庫
-</div>
-
-</div>
-</div>
-
-<!-- 匯入資料 -->
-<div id="importModal" class="location-menu" onclick="if(event.target===this)this.style.display='none'">
-
-<div class="location-card">
-
-<h3 style="margin-top:0">📥 匯入歷史紀錄</h3>
-
-<p style="font-size:13px;color:var(--text-light)">
-請將 JSON 文字貼在下方
-</p>
-
-<textarea id="importJsonArea" class="import-textarea" placeholder='[{"date":"2024-01-01",...}]'></textarea>
-
-<button class="action-btn" onclick="processImport()">確認匯入</button>
-
-</div>
+<!-- 匯入 -->
+<div id="importModal" class="location-menu"
+ onclick="if(event.target.id==='importModal')this.style.display='none'">
+ <div class="location-card">
+  <h3>📥 匯入歷史紀錄</h3>
+  <p class="period-note">請將 JSON 文字貼在下方</p>
+  <textarea id="importJsonArea"
+   class="import-textarea"
+   placeholder='[{"date":"2026-01-01","score":500}]'></textarea>
+  <button class="action-btn" onclick="processImport()">確認匯入</button>
+ </div>
 </div>
 
 <!-- 新增戰績 -->
 <div class="card" id="inputCard">
+ <h3 id="inputTitle">✏️ 新增戰績</h3>
 
-<h3 id="inputTitle">✏️ 新增戰績</h3>
+ <div class="field">
+  <label class="field-label" for="dateInput">日期</label>
+  <input type="date" id="dateInput" class="input-style">
+ </div>
 
-<div style="margin-bottom:15px">
-<label class="field-label">日期</label>
-<input type="date" id="dateInput" class="input-style">
-</div>
+ <div id="groupInputArea" class="group-mode">
 
-<div id="groupInputArea" class="group-mode">
+  <div style="margin-bottom:18px">
+   <label class="field-label" style="color:#a27c28">
+    ⚡ 快速發車 (點擊自動帶入)
+   </label>
+   <div id="quickSquadArea" class="quick-scroll-wrapper"></div>
+  </div>
 
-<div style="margin-bottom:18px">
-<label class="field-label" style="color:#b48a28">⚡ 快速發車 (點擊自動帶入)</label>
-<div id="quickSquadArea" class="quick-scroll-wrapper"></div>
-</div>
+  <div class="row-stats">
+   <div class="col-half">
+    <label class="field-label" for="jiangInput">將數</label>
+    <input type="number" id="jiangInput"
+     class="input-style" placeholder="0"
+     value="1" inputmode="numeric">
+   </div>
+   <div class="col-half">
+    <label class="field-label" for="dongInput">東錢</label>
+    <input type="number" id="dongInput"
+     class="input-style" placeholder="0"
+     value="0" inputmode="numeric">
+   </div>
+  </div>
 
-<div class="row-stats">
+  <div id="playersArea"></div>
 
-<div class="col-half">
-<label class="field-label">將數</label>
-<input type="number" id="jiangInput" class="input-style" placeholder="0" value="1" inputmode="numeric">
-</div>
+  <button class="add-player-btn" onclick="addPlayerRow()">
+   ➕ 新增選手
+  </button>
 
-<div class="col-half">
-<label class="field-label">東錢</label>
-<input type="number" id="dongInput" class="input-style" placeholder="0" value="0" inputmode="numeric">
-</div>
+  <div class="highlight-toggle" onclick="toggleHighlightInputs()">
+   ✨ 紀錄本場大牌 (選填) ▼
+  </div>
 
-</div>
+  <div id="highlightInputs" class="highlight-inputs">
+   <div class="highlight-section">
+    <div class="flex-row">
+     <div>
+      <label>贏家</label>
+      <select id="hlWinnerSelect" class="mem-select"></select>
+     </div>
+     <div>
+      <label>台數</label>
+      <select id="hlTaiSelect" class="mem-select"></select>
+     </div>
+    </div>
 
-<div id="playersArea"></div>
+    <div style="margin-top:10px">
+     <label>牌型</label>
+     <select id="hlHandSelect" class="mem-select"></select>
+    </div>
+   </div>
+  </div>
+ </div>
 
-<button class="add-player-btn" onclick="addPlayerRow()">➕ 新增選手</button>
+ <!-- 私人記帳 -->
+ <div id="personalInputArea" class="personal-mode hidden">
 
-<div class="highlight-toggle" onclick="toggleHighlightInputs()">
-✨ 紀錄本場大牌 (選填) ▼
-</div>
+  <div class="input-row">
+   <label>地點 / 局名</label>
+   <div class="flex-row">
+    <select id="personalLocSelect"
+     class="personal-select"
+     onchange="handlePersonalSelect('Loc')"
+     style="flex:1">
+     <option value="">請選擇地點...</option>
+    </select>
 
-<div id="highlightInputs" class="highlight-inputs">
+    <button class="manage-btn"
+     onclick="toggleLocManager()"
+     style="border:1px solid #d7ccc8;padding:8px 12px">
+     ⚙️
+    </button>
+   </div>
 
-<div class="highlight-section">
+   <input type="text"
+    id="personalLocCustom"
+    class="personal-custom"
+    placeholder="輸入新地點名稱">
 
-<div style="display:flex;gap:10px">
+   <div id="manageLocArea" class="manage-area">
+    <div class="period-note">常用地點管理 (點擊 ✕ 刪除)</div>
+    <div id="manageLocList" class="player-list"></div>
+   </div>
+  </div>
 
-<div style="flex:1;min-width:0">
-<label style="font-size:12px">贏家</label>
-<select id="hlWinnerSelect" class="mem-select"></select>
-</div>
+  <div class="input-row">
+   <label>打的大小 (底/台)</label>
+   <select id="personalStakeSelect"
+    class="personal-select"
+    onchange="handlePersonalSelect('Stake')">
+    <option value="">請選擇大小...</option>
+   </select>
 
-<div style="flex:1;min-width:0">
-<label style="font-size:12px">台數</label>
-<select id="hlTaiSelect" class="mem-select"></select>
-</div>
+   <input type="text"
+    id="personalStakeCustom"
+    class="personal-custom"
+    placeholder="輸入大小 (例如 300/100)">
+  </div>
 
-</div>
+  <div class="input-row">
+   <label>當日輸贏金額 (贏+ / 輸-)</label>
+   <div class="flex-row">
+    <button class="sign-btn btn-plus"
+     onclick="togglePersonalSign(this)"
+     id="personalSignBtn">+</button>
 
-<div style="margin-top:10px">
-<label style="font-size:12px">牌型</label>
-<select id="hlHandSelect" class="mem-select"></select>
-</div>
+    <input type="number"
+     id="personalScoreInput"
+     class="score-input-large"
+     placeholder="0"
+     inputmode="numeric">
+   </div>
+  </div>
 
-</div>
-</div>
-</div>
+  <div class="highlight-section">
+   <label style="color:#a27c28;font-weight:bold">
+    ✨ 難忘回憶 (選填)
+   </label>
+   <div class="flex-row">
+    <select id="pHandSelect" class="mem-select" style="flex:2"></select>
+    <select id="pTaiSelect" class="mem-select" style="flex:1"></select>
+   </div>
+  </div>
+ </div>
 
-<!-- 私人金庫 -->
-<div id="personalInputArea" class="personal-mode hidden">
+ <p id="errorMsg" class="error-msg"></p>
 
-<div class="input-row">
+ <button class="action-btn" id="saveBtn" onclick="saveData()">
+  儲存紀錄
+ </button>
 
-<label>地點 / 局名</label>
+ <div id="groupManageControls"
+  style="display:flex;justify-content:space-between;margin-top:18px;align-items:center">
 
-<div style="display:flex;gap:8px;align-items:center">
+  <button class="manage-btn" onclick="togglePlayerManager()">
+   ⚙️ 管理選手
+  </button>
 
-<select id="personalLocSelect" class="personal-select" onchange="handlePersonalSelect('Loc')" style="flex:1">
-<option value="" disabled selected>請選擇地點...</option>
-</select>
+  <button class="cancel-btn" id="cancelBtn" onclick="cancelEdit()">
+   取消修改
+  </button>
+ </div>
 
-<button class="manage-btn" onclick="toggleLocManager()" style="border:1px solid #d7ccc8;padding:8px 12px">⚙️</button>
+ <div id="personalCancelControls"
+  class="hidden"
+  style="text-align:right;margin-top:18px">
+  <button class="cancel-btn"
+   id="cancelBtnPersonal"
+   onclick="cancelEdit()">取消修改</button>
+ </div>
 
-</div>
-
-<input type="text" id="personalLocCustom" class="personal-custom" placeholder="輸入新地點名稱">
-
-<div id="manageLocArea" class="manage-area" style="background:white;padding:12px;border-radius:10px;border:1px solid #d7ccc8">
-
-<div style="font-size:12px;color:var(--text-light);margin-bottom:10px">
-常用地點管理 (點擊✕刪除)
-</div>
-
-<div id="manageLocList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-
-</div>
-</div>
-
-<div class="input-row">
-
-<label>打的大小 (底/台)</label>
-
-<select id="personalStakeSelect" class="personal-select" onchange="handlePersonalSelect('Stake')">
-<option value="" disabled selected>請選擇大小...</option>
-</select>
-
-<input type="text" id="personalStakeCustom" class="personal-custom" placeholder="輸入大小 (例如: 300/100)">
-
-</div>
-
-<div class="input-row">
-
-<label>當日輸贏金額 (贏+ / 輸-)</label>
-
-<div style="display:flex;gap:12px;align-items:center">
-
-<button class="sign-btn btn-plus" onclick="togglePersonalSign(this)" id="personalSignBtn">+</button>
-
-<input type="number" id="personalScoreInput" class="score-input-large" placeholder="0" inputmode="numeric">
-
-</div>
-</div>
-
-<div class="highlight-section">
-
-<label style="color:#b48a28;font-weight:bold">
-✨ 難忘回憶 (選填)
-</label>
-
-<div style="display:flex;gap:10px;margin-top:10px">
-
-<select id="pHandSelect" class="mem-select" style="flex:2"></select>
-<select id="pTaiSelect" class="mem-select" style="flex:1"></select>
-
-</div>
-
-</div>
-</div>
-
-<p id="errorMsg" class="error-msg"></p>
-
-<button class="action-btn" id="saveBtn" onclick="saveData()">儲存紀錄</button>
-
-<div id="groupManageControls" style="display:flex;justify-content:space-between;margin-top:18px;align-items:center">
-
-<button class="manage-btn" onclick="togglePlayerManager()">⚙️ 管理選手</button>
-
-<button class="cancel-btn" id="cancelBtn" onclick="cancelEdit()">取消修改</button>
-
-</div>
-
-<div id="personalCancelControls" class="hidden" style="text-align:right;margin-top:18px">
-
-<button class="cancel-btn" id="cancelBtnPersonal" onclick="cancelEdit()">取消修改</button>
-
-</div>
-
-<div id="manageArea" class="manage-area">
-
-<div style="font-size:12px;color:var(--text-light);margin-bottom:10px;text-align:center">
-點擊 ✕ 可刪除選手 (需密碼驗證)
-</div>
-
-<div id="manageList" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div>
-
-</div>
+ <div id="manageArea" class="manage-area">
+  <div class="period-note" style="text-align:center">
+   點擊 ✕ 可刪除選手 (需密碼驗證)
+  </div>
+  <div id="manageList"
+   class="player-list"
+   style="justify-content:center"></div>
+ </div>
 </div>
 
 <!-- 英雄榜 -->
 <div class="card" id="statsCard">
 
-<h3 id="statsTitle">🏆 英雄榜</h3>
+ <h3 id="statsTitle">🏆 英雄榜</h3>
 
-<div id="rankingControls">
+ <div id="rankingControls">
+  <div id="rankingTabs"
+   role="group"
+   aria-label="英雄榜年份"
+   data-periods="ALL,2026,2027">
 
-<div id="rankingTabs" role="group" aria-label="英雄榜年份" data-periods="ALL,2026,2027">
+   <button type="button"
+    data-period="ALL"
+    aria-pressed="false"
+    aria-controls="groupStatsTable">總榜</button>
 
-<button type="button" data-period="ALL" aria-pressed="false">總榜</button>
-<button type="button" data-period="2026" aria-pressed="false">2026</button>
-<button type="button" data-period="2027" aria-pressed="false">2027</button>
+   <button type="button"
+    data-period="2026"
+    aria-pressed="false"
+    aria-controls="groupStatsTable">2026</button>
 
+   <button type="button"
+    data-period="2027"
+    aria-pressed="false"
+    aria-controls="groupStatsTable">2027</button>
+  </div>
+
+  <div id="rankingSummary" aria-live="polite"></div>
+ </div>
+
+ <table id="groupStatsTable">
+  <thead>
+   <tr>
+    <th>名次</th>
+    <th>姓名</th>
+    <th>累積輸贏</th>
+   </tr>
+  </thead>
+  <tbody id="summaryBody">
+   <tr><td colspan="3">載入中...</td></tr>
+  </tbody>
+ </table>
+
+ <p id="rankingHint" class="ranking-help" hidden>
+  點牌友姓名，再點日期或金額查看單場明細
+ </p>
+
+ <!-- 私人金庫統計 -->
+ <div id="personalStatsView" class="hidden">
+  <div class="dashboard-grid">
+   <div class="dash-box" style="background:#fff8e1;border-color:#ffe0b2">
+    <div class="dash-label">生涯總損益</div>
+    <div class="dash-value" id="personalTotalScore">$0</div>
+   </div>
+
+   <div class="dash-box" style="background:#e8f5e9;border-color:#c8e6c9">
+    <div class="dash-label">總場次</div>
+    <div class="dash-value"
+     id="personalTotalCount"
+     style="color:#2e7d32">0</div>
+   </div>
+  </div>
+
+  <div class="personal-location-box">
+   <h4>📍 各地戰況</h4>
+   <div id="personalLocationStats"></div>
+  </div>
+ </div>
 </div>
 
-<div id="rankingSummary" aria-live="polite"></div>
-
-</div>
-
-<table id="groupStatsTable">
-
-<thead>
-<tr>
-<th>名次</th>
-<th>姓名</th>
-<th>累積輸贏</th>
-</tr>
-</thead>
-
-<tbody id="summaryBody">
-<tr><td colspan="3">載入中...</td></tr>
-</tbody>
-
-</table>
-
-<p id="rankingHint" class="ranking-help" hidden>
-點擊牌友姓名，查看每場所有人的輸贏及詳細紀錄
-</p>
-
-<!-- 私人戰績統計 -->
-<div id="personalStatsView" class="hidden">
-
-<div class="dashboard-grid">
-
-<div class="dash-box" style="background:#fff8e1;border-color:#ffe0b2">
-<div class="dash-label">生涯總損益</div>
-<div class="dash-value" id="personalTotalScore">$0</div>
-</div>
-
-<div class="dash-box" style="background:#e8f5e9;border-color:#c8e6c9">
-<div class="dash-label">總場次</div>
-<div class="dash-value" id="personalTotalCount" style="color:#2e7d32">0</div>
-</div>
-
-</div>
-
-<div class="card" style="margin-top:18px;padding:0;border:1px solid #d7ccc8;box-shadow:none;background:white">
-
-<h4 style="margin:0;padding:12px 18px;background:#f0f2f5;border-bottom:1px solid #d7ccc8;font-size:14px;color:var(--text-light)">
-📍 各地戰況
-</h4>
-
-<div id="personalLocationStats"></div>
-
-</div>
-</div>
-</div>
-
-<!-- 統計數據 -->
+<!-- 群組統計 -->
 <div class="card" id="groupDetailStats">
+ <h3>
+  📊 統計數據
+  <small id="statsRange" class="period-note"></small>
+ </h3>
 
-<h3>📊 統計數據<small id="statsRange" class="period-note"></small></h3>
+ <div class="dashboard-grid">
+  <div class="dash-box" style="background:#e8f5e9">
+   <div class="dash-label">總將數</div>
+   <div class="dash-value"
+    style="color:#2e7d32"
+    id="grandTotalJiang">0</div>
+  </div>
 
-<div class="dashboard-grid">
+  <div class="dash-box" style="background:#fff8e1">
+   <div class="dash-label">總東錢</div>
+   <div class="dash-value"
+    style="color:#ef6c00"
+    id="grandTotalDong">$0</div>
+  </div>
+ </div>
 
-<div class="dash-box" style="background:#e8f5e9">
-<div class="dash-label">總將數</div>
-<div class="dash-value" style="color:#2e7d32" id="grandTotalJiang">0</div>
+ <div class="max-tai-box">
+  <span>🔥 單場最大台</span>
+  <span id="maxTaiRecord">無紀錄</span>
+ </div>
+
+ <table class="monthly-table">
+  <thead>
+   <tr>
+    <th>月份</th>
+    <th>將數</th>
+    <th>東錢</th>
+   </tr>
+  </thead>
+  <tbody id="monthlyStatsBody">
+   <tr><td colspan="3">計算中...</td></tr>
+  </tbody>
+ </table>
+
+ <div id="yearlyStatsFoot"></div>
 </div>
 
-<div class="dash-box" style="background:#fff8e1">
-<div class="dash-label">總東錢</div>
-<div class="dash-value" style="color:#ef6c00" id="grandTotalDong">$0</div>
-</div>
-
-</div>
-
-<div style="margin-top:15px;padding:12px;background:white;border:1px dashed var(--gold-accent);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px">
-
-<span style="font-size:13px;color:var(--text-light)">🔥 單場最大台：</span>
-
-<span id="maxTaiRecord" style="font-weight:bold;color:#d35400;font-size:14px">無紀錄</span>
-
-</div>
-
-<table class="monthly-table">
-
-<thead>
-<tr>
-<th>月份</th>
-<th>將數</th>
-<th>東錢</th>
-</tr>
-</thead>
-
-<tbody id="monthlyStatsBody">
-<tr><td colspan="3">計算中...</td></tr>
-</tbody>
-
-</table>
-
-<div id="yearlyStatsFoot" style="text-align:center;margin-top:15px;font-weight:bold;color:var(--text-light);font-size:13px"></div>
-
-</div>
-
-<div class="card hidden" id="personalMonthlyStats" style="background:transparent;box-shadow:none;padding:0">
-<div id="personalYearlyContainer"></div>
+<!-- 私人年度月份統計 -->
+<div class="card hidden"
+ id="personalMonthlyStats"
+ style="background:transparent;box-shadow:none;padding:0;border:none">
+ <div id="personalYearlyContainer"></div>
 </div>
 
 <!-- 歷史紀錄 -->
 <div class="card">
+ <h3 id="historyHeader">
+  <span>📜 紀錄</span>
+  <div class="history-filters">
+   <select id="filterYear"
+    aria-label="紀錄與統計年份"
+    onchange="handleYearFilter()">
+    <option value="ALL">全部年份</option>
+   </select>
 
-<h3 id="historyHeader">
-<span>📜 紀錄</span>
+   <input type="month"
+    id="filterMonth"
+    aria-label="紀錄與統計月份"
+    onchange="handleMonthFilter()">
+  </div>
+ </h3>
 
-<div style="display:flex;gap:8px;align-items:center">
+ <div class="history-tools">
+  <button class="backup-btn danger" onclick="toggleBatchMode()">
+   🗑️ 批次刪除
+  </button>
+  <button class="backup-btn" onclick="showImportModal()">
+   📥 匯入
+  </button>
+  <button class="backup-btn" onclick="backupData()">
+   💾 備份
+  </button>
+  <button class="backup-btn excel" onclick="exportCSV()">
+   📥 Excel
+  </button>
+ </div>
 
-<select id="filterYear" aria-label="紀錄年份" style="border:1px solid #d7ccc8;background:white;padding:6px 10px;border-radius:10px;font-size:13px" onchange="handleYearFilter()">
-<option value="ALL">全部年份</option>
-</select>
-
-<input type="month" id="filterMonth" aria-label="紀錄月份" style="border:1px solid #d7ccc8;background:white;padding:4px 10px;border-radius:10px;font-size:13px" onchange="handleMonthFilter()">
-
-</div>
-</h3>
-
-<div style="display:flex;justify-content:flex-end;margin-bottom:15px;gap:10px;flex-wrap:wrap">
-
-<button class="backup-btn" onclick="toggleBatchMode()" style="color:#e74c3c;border-color:#e74c3c">🗑️ 批次刪除</button>
-
-<button class="backup-btn" onclick="showImportModal()">📥 匯入</button>
-
-<button class="backup-btn" onclick="backupData()">💾 備份</button>
-
-<button class="backup-btn" onclick="exportCSV()" style="color:#3498db;border-color:#3498db">📥 Excel</button>
-
-</div>
-
-<div id="historyList"></div>
-
+ <div id="historyList"></div>
 </div>
 
 <div id="batchToolbar" class="batch-toolbar hidden">
+ <button class="batch-action-btn"
+  style="background:#2ecc71"
+  onclick="toggleSelectAll()">✅ 全選</button>
 
-<button class="batch-action-btn" style="background:#2ecc71" onclick="toggleSelectAll()">✅ 全選</button>
+ <button class="batch-action-btn"
+  style="background:#e74c3c"
+  onclick="deleteBatch()">🗑️ 刪除</button>
 
-<button class="batch-action-btn" style="background:#e74c3c" onclick="deleteBatch()">🗑️ 刪除</button>
-
-<button class="batch-action-btn" style="background:#bcaaa4" onclick="toggleBatchMode()">❌ 取消</button>
-
+ <button class="batch-action-btn"
+  style="background:#bcaaa4"
+  onclick="toggleBatchMode()">❌ 取消</button>
 </div>
-
-<!-- 原本的 Firebase 與農曆套件 -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.2.37/lunar.js"></script>
 
 <script>
 (()=>{
 'use strict';
 
-/* 原始 Firebase 設定 */
+/* 原本的 Firebase 資料庫 */
 const firebaseConfig={
-    apiKey:"AIzaSyBuqMMuRwgysCZrSJagYmZLd2OOciJC1Rc",
-    authDomain:"mahjong-app-d6267.firebaseapp.com",
-    projectId:"mahjong-app-d6267",
-    storageBucket:"mahjong-app-d6267.firebasestorage.app",
-    messagingSenderId:"1083238926870",
-    appId:"1:1083238926870:web:f1ffe3b5eadf959bcd8337",
-    measurementId:"G-H7T8N8YCG1"
+ apiKey:"AIzaSyBuqMMuRwgysCZrSJagYmZLd2OOciJC1Rc",
+ authDomain:"mahjong-app-d6267.firebaseapp.com",
+ projectId:"mahjong-app-d6267",
+ storageBucket:"mahjong-app-d6267.firebasestorage.app",
+ messagingSenderId:"1083238926870",
+ appId:"1:1083238926870:web:f1ffe3b5eadf959bcd8337",
+ measurementId:"G-H7T8N8YCG1"
 };
 
 const $=id=>document.getElementById(id);
 
-function make(tag,className,text){
-    const el=document.createElement(tag);
-    if(className)el.className=className;
-    if(text!==undefined)el.textContent=text;
-    return el;
-}
-
-function setContents(el,...nodes){
-    el.textContent='';
-    el.append(...nodes);
-}
-
-/* 台灣時間 */
 const twDateFormatter=new Intl.DateTimeFormat('en-CA',{
-    timeZone:'Asia/Taipei',
-    year:'numeric',
-    month:'2-digit',
-    day:'2-digit'
-});
-
-const saveClockTW=new Intl.DateTimeFormat('en-GB',{
-    timeZone:'Asia/Taipei',
-    hour:'2-digit',
-    minute:'2-digit',
-    hourCycle:'h23'
+ timeZone:'Asia/Taipei',
+ year:'numeric',
+ month:'2-digit',
+ day:'2-digit'
 });
 
 function todayTW(){
-    const parts=Object.fromEntries(
-        twDateFormatter.formatToParts(new Date()).map(p=>[p.type,p.value])
-    );
-    return [parts.year,parts.month,parts.day].join('-');
+ const parts=Object.fromEntries(
+  twDateFormatter.formatToParts(new Date()).map(p=>[p.type,p.value])
+ );
+ return [parts.year,parts.month,parts.day].join('-');
 }
 
-function saveTime(rec){
-    const ms=Number(rec.timestamp);
-    const time=new Date(ms);
-
-    if(!(ms>0)||!Number.isFinite(time.getTime()))return '';
-
-    const parts=Object.fromEntries(
-        twDateFormatter.formatToParts(time).map(p=>[p.type,p.value])
-    );
-
-    const day=[parts.year,parts.month,parts.day].join('-');
-
-    return (day===rec.date?'':day+' ')+saveClockTW.format(time);
+function setContents(element,...nodes){
+ element.textContent='';
+ element.append(...nodes);
 }
 
-/* 帳本基本設定 */
+function make(tag,className,text){
+ const el=document.createElement(tag);
+ if(className)el.className=className;
+ if(text!==undefined)el.textContent=text;
+ return el;
+}
+
 let db;
 let currentLocId='default';
 let currentLocType='group';
-let recordsRef,playersRef,settingsRef;
 
+let recordsRef,playersRef,settingsRef;
 let localRecords=[];
 let displayRecords=[];
 let currentEditId=null;
@@ -1711,3012 +1723,2507 @@ let publicLocationNames=['蕙儀家'];
 let publicLocationsMeta={};
 let myLocations=[];
 let myStakes=['50/20','100/20'];
-
 let isBatchMode=false;
-let locationVersion=0;
-let recordsStatus='loading';
 
-/* 年度英雄榜 */
+/* 英雄榜獨立年份 */
 let rankingPeriod=todayTW().slice(0,4);
 let rankingRecords=[];
 let calendarDayTW=todayTW();
 
-/* V3.2 全新明細設定 */
-let modalName=null;
-let oldOverflow='';
-let rowSerial=0;
+let locationVersion=0;
+let recordsStatus='loading';
 
-const SAFETY_PASSWORD="8888";
+const SAFETY_PASSWORD='8888';
 
 const DEFAULT_PLAYERS=[
-    "宥辰","夏瑋","蕙儀","H","盛安","一中"
+ '宥辰','夏瑋','蕙儀','H','盛安','一中'
 ];
 
 const PRESET_SQUADS=[
-    {
-        name:"夏瑋 / 宥辰 / 蕙儀 / 盛安",
-        players:["夏瑋","宥辰","蕙儀","盛安"]
-    },
-    {
-        name:"夏瑋 / 宥辰 / 蕙儀 / H",
-        players:["夏瑋","宥辰","蕙儀","H"]
-    },
-    {
-        name:"夏瑋 / 蕙儀 / H / 一中",
-        players:["夏瑋","蕙儀","H","一中"]
-    }
+ {
+  name:'夏瑋 / 宥辰 / 蕙儀 / 盛安',
+  players:['夏瑋','宥辰','蕙儀','盛安']
+ },
+ {
+  name:'夏瑋 / 宥辰 / 蕙儀 / H',
+  players:['夏瑋','宥辰','蕙儀','H']
+ },
+ {
+  name:'夏瑋 / 蕙儀 / H / 一中',
+  players:['夏瑋','蕙儀','H','一中']
+ }
 ];
 
 const HAND_TYPES=[
-    "平胡","碰碰胡","混一色","清一色",
-    "三暗刻","四暗刻","五暗刻","門清自摸",
-    "全求人","大三元","小三元","大四喜",
-    "小四喜","字一色","七搶一","八仙過海",
-    "天胡","地胡","人胡","流局"
+ '平胡','碰碰胡','混一色','清一色',
+ '三暗刻','四暗刻','五暗刻','門清自摸',
+ '全求人','大三元','小三元','大四喜',
+ '小四喜','字一色','七搶一','八仙過海',
+ '天胡','地胡','人胡','流局'
 ];
 
 let allPlayers=[...DEFAULT_PLAYERS];
 
-/* 數值格式 */
-function asNumber(value){
-    const n=Number(value);
-    return Number.isFinite(n)?n:0;
-}
-
-function formattedScore(n,currency=false){
-    return (n>0?'+':n<0?'-':'')+
-        (currency?'$':'')+
-        Math.abs(n).toLocaleString('zh-TW');
-}
-
-function scoreColor(n){
-    return n>0?'win-text':n<0?'lose-text':'zero-text';
-}
-
-/* 支援舊戰績陣列及物件格式 */
-function playersIn(rec){
-    if(!rec||!rec.details)return [];
-
-    return Object.values(rec.details).filter(
-        p=>p&&p.name
-    );
-}
-
-function checkPassword(){
-    return prompt('請輸入安全密碼：')===SAFETY_PASSWORD;
-}
-
-function showError(msg){
-    const el=$('errorMsg');
-    el.textContent=msg;
-    el.style.display=msg?'block':'none';
-}
-
-/* 初始化牌型 */
 function initSelectOptions(){
+ for(const id of ['hlHandSelect','pHandSelect']){
+  setContents($(id),new Option('選擇牌型 (選填)',''));
+  HAND_TYPES.forEach(hand=>{
+   $(id).add(new Option(hand,hand));
+  });
+ }
 
-    for(const id of ['hlHandSelect','pHandSelect']){
-
-        setContents($(id),new Option('選擇牌型 (選填)',''));
-
-        HAND_TYPES.forEach(hand=>{
-            $(id).add(new Option(hand,hand));
-        });
-    }
-
-    for(const id of ['hlTaiSelect','pTaiSelect']){
-
-        setContents($(id),new Option('台數 (選填)',''));
-
-        for(let i=1;i<=30;i++){
-            $(id).add(new Option(i+'台',i));
-        }
-    }
+ for(const id of ['hlTaiSelect','pTaiSelect']){
+  setContents($(id),new Option('台數 (選填)',''));
+  for(let i=1;i<=30;i++){
+   $(id).add(new Option(i+'台',i));
+  }
+ }
 }
 
-/* 快速發車 */
 function initQuickSquads(){
+ const container=$('quickSquadArea');
+ container.textContent='';
 
-    const container=$('quickSquadArea');
-
-    container.textContent='';
-
-    PRESET_SQUADS.forEach((squad,index)=>{
-
-        const btn=make('button','squad-chip',squad.name);
-
-        btn.type='button';
-
-        btn.onclick=()=>applyQuickSquad(index);
-
-        container.appendChild(btn);
-    });
+ PRESET_SQUADS.forEach((squad,index)=>{
+  const btn=make('button','squad-chip',squad.name);
+  btn.type='button';
+  btn.onclick=()=>applyQuickSquad(index);
+  container.appendChild(btn);
+ });
 }
 
 function applyQuickSquad(index){
+ const container=$('playersArea');
+ container.textContent='';
 
-    const container=$('playersArea');
+ PRESET_SQUADS[index].players.forEach(name=>{
+  addPlayerRow(name);
+ });
 
-    container.textContent='';
+ while(container.children.length<4){
+  addPlayerRow();
+ }
 
-    PRESET_SQUADS[index].players.forEach(name=>{
-        addPlayerRow(name);
-    });
-
-    while(container.children.length<4){
-        addPlayerRow();
-    }
-
-    refreshHighlightWinners();
+ refreshHighlightWinners();
 }
 
-/* ==========================================
-   帳本切換及初始化
-   ========================================== */
+/* 切換帳本 */
 function initLocation(id,name,type){
+ if(recordsRef)recordsRef.off();
+ if(playersRef)playersRef.off();
+ if(settingsRef)settingsRef.off();
 
-    if(recordsRef)recordsRef.off();
-    if(playersRef)playersRef.off();
-    if(settingsRef)settingsRef.off();
+ const version=++locationVersion;
 
-    const version=++locationVersion;
+ currentLocId=id;
+ currentLocType=type;
 
-    currentLocId=id;
-    currentLocType=type;
+ $('currentLocationName').textContent='📍 '+name;
 
-    $('currentLocationName').textContent='📍 '+name;
+ const prefix=id==='default'?'':'locations/'+id+'/';
 
-    /* 完整沿用原本資料庫路徑 */
-    const prefix=id==='default'?'':'locations/'+id+'/';
+ recordsRef=db.ref(prefix+'records');
 
-    recordsRef=db.ref(prefix+'records');
+ const group=type==='group';
 
-    const group=type==='group';
+ playersRef=group?db.ref(prefix+'players'):null;
+ settingsRef=group?null:db.ref(prefix+'settings');
 
-    playersRef=group?db.ref(prefix+'players'):null;
+ closePlayerStats();
 
-    settingsRef=group?null:db.ref(prefix+'settings');
+ localRecords=[];
+ displayRecords=[];
+ rankingRecords=[];
+ rankingPeriod=todayTW().slice(0,4);
+ recordsStatus='loading';
 
-    closePlayerStats();
+ $('filterYear').value='ALL';
+ $('filterMonth').value='';
 
-    localRecords=[];
-    displayRecords=[];
-    rankingRecords=[];
+ isBatchMode=false;
+ $('batchToolbar').classList.add('hidden');
 
-    /* 每次進入預設台灣當年度 */
-    rankingPeriod=todayTW().slice(0,4);
+ allPlayers=[...DEFAULT_PLAYERS];
+ myLocations=[];
+ myStakes=['50/20','100/20'];
 
-    recordsStatus='loading';
+ for(const key of [
+  'groupInputArea',
+  'groupStatsTable',
+  'groupDetailStats',
+  'rankingControls'
+ ]){
+  $(key).classList.toggle('hidden',!group);
+ }
 
-    $('filterYear').value='ALL';
-    $('filterMonth').value='';
+ for(const key of [
+  'personalInputArea',
+  'personalStatsView',
+  'personalMonthlyStats',
+  'personalCancelControls'
+ ]){
+  $(key).classList.toggle('hidden',group);
+ }
 
-    isBatchMode=false;
+ $('groupManageControls').style.display=group?'flex':'none';
+ $('rankingHint').hidden=true;
 
-    $('batchToolbar').classList.add('hidden');
+ $('statsTitle').textContent=group?'🏆 英雄榜':'💰 我的金庫';
 
-    allPlayers=[...DEFAULT_PLAYERS];
-    myLocations=[];
-    myStakes=['50/20','100/20'];
+ if(!group)updatePersonalSelects();
 
-    for(const id of [
-        'groupInputArea',
-        'groupStatsTable',
-        'groupDetailStats',
-        'rankingControls'
-    ]){
-        $(id).classList.toggle('hidden',!group);
-    }
+ cancelEdit();
+ updateYearFilter();
+ render();
 
-    for(const id of [
-        'personalInputArea',
-        'personalStatsView',
-        'personalMonthlyStats',
-        'personalCancelControls'
-    ]){
-        $(id).classList.toggle('hidden',group);
-    }
-
-    $('groupManageControls').style.display=group?'flex':'none';
-
-    $('rankingHint').hidden=true;
-
-    $('statsTitle').textContent=group?'🏆 英雄榜':'💰 我的金庫';
-
-    if(!group)updatePersonalSelects();
-
-    cancelEdit();
-    updateYearFilter();
-    render();
-
-    if(group){
-        setupGroupListeners(version);
-    }else{
-        setupPersonalListeners(version);
-    }
+ if(group){
+  setupGroupListeners(version);
+ }else{
+  setupPersonalListeners(version);
+ }
 }
 
-/* 群組選手監聽 */
 function setupGroupListeners(version){
+ playersRef.on('value',snap=>{
+  if(version!==locationVersion)return;
 
-    playersRef.on('value',snap=>{
+  const data=snap.val();
 
-        if(version!==locationVersion)return;
+  if(data){
+   const cloudPlayers=Object.keys(data);
 
-        const data=snap.val();
+   allPlayers=[
+    ...DEFAULT_PLAYERS.filter(p=>cloudPlayers.includes(p)),
+    ...cloudPlayers.filter(p=>!DEFAULT_PLAYERS.includes(p))
+   ];
+  }else{
+   allPlayers=[...DEFAULT_PLAYERS];
 
-        if(data){
+   playersRef.update(
+    Object.fromEntries(DEFAULT_PLAYERS.map(p=>[p,true]))
+   ).catch(()=>{
+    if(version===locationVersion){
+     showError('無法建立預設牌友，請檢查寫入權限。');
+    }
+   });
+  }
 
-            const cloudPlayers=Object.keys(data);
+  updateAllPlayerSelects();
+  renderManageList();
 
-            allPlayers=[
-                ...DEFAULT_PLAYERS.filter(p=>cloudPlayers.includes(p)),
-                ...cloudPlayers.filter(p=>!DEFAULT_PLAYERS.includes(p))
-            ];
+ },()=>{
+  if(version===locationVersion){
+   showError('無法讀取牌友名單。');
+  }
+ });
 
-        }else{
-
-            allPlayers=[...DEFAULT_PLAYERS];
-
-            playersRef.update(
-                Object.fromEntries(DEFAULT_PLAYERS.map(p=>[p,true]))
-            ).catch(()=>{
-
-                if(version===locationVersion){
-                    showError('無法建立預設牌友，請檢查寫入權限。');
-                }
-            });
-        }
-
-        updateAllPlayerSelects();
-        renderManageList();
-
-    },()=>{
-
-        if(version===locationVersion){
-            showError('無法讀取牌友名單。');
-        }
-    });
-
-    listenToRecords(version);
+ listenToRecords(version);
 }
 
-/* 私人金庫監聽 */
 function setupPersonalListeners(version){
+ listenToRecords(version);
 
-    listenToRecords(version);
+ settingsRef.on('value',snap=>{
+  if(version!==locationVersion)return;
 
-    settingsRef.on('value',snap=>{
+  const data=snap.val()||{};
 
-        if(version!==locationVersion)return;
+  myLocations=Object.keys(data.myLocations||{});
 
-        const data=snap.val()||{};
+  const stakes=new Set(['50/20','100/20']);
 
-        myLocations=Object.keys(data.myLocations||{});
+  function readStakes(node,path=''){
+   for(const [k,v] of Object.entries(node||{})){
+    const key=path+k;
+    if(v&&typeof v==='object'){
+     readStakes(v,key+'/');
+    }else if(v){
+     stakes.add(key);
+    }
+   }
+  }
 
-        const stakes=new Set(['50/20','100/20']);
+  readStakes(data.myStakes);
+  myStakes=[...stakes];
 
-        function readStakes(obj,prefix=''){
-
-            for(const [key,value] of Object.entries(obj||{})){
-
-                const path=prefix?prefix+'/'+key:key;
-
-                if(value&&typeof value==='object'){
-                    readStakes(value,path);
-                }else{
-                    stakes.add(path);
-                }
-            }
-        }
-
-        readStakes(data.myStakes);
-
-        myStakes=[...stakes];
-
-        updatePersonalSelects();
-        renderManageLocList();
-    });
+  updatePersonalSelects();
+  renderManageLocList();
+ });
 }
 
 function updatePersonalSelects(){
+ const locSelect=$('personalLocSelect');
+ const stakeSelect=$('personalStakeSelect');
 
-    const locSelect=$('personalLocSelect');
-    const stakeSelect=$('personalStakeSelect');
+ const oldLoc=locSelect.value;
+ const oldStake=stakeSelect.value;
 
-    const oldLoc=locSelect.value;
-    const oldStake=stakeSelect.value;
+ setContents(locSelect,new Option('請選擇地點...',''));
+ locSelect.options[0].disabled=true;
 
-    setContents(locSelect,new Option('請選擇地點...',''));
+ for(const loc of new Set([...publicLocationNames,...myLocations])){
+  const icon=publicLocationNames.includes(loc)?'🏠 ':'📍 ';
+  locSelect.add(new Option(icon+loc,loc));
+ }
 
-    locSelect.options[0].disabled=true;
+ locSelect.add(new Option('✏️ 自訂地點...','CUSTOM'));
 
-    for(const loc of new Set([...publicLocationNames,...myLocations])){
+ setContents(stakeSelect,new Option('請選擇大小...',''));
+ stakeSelect.options[0].disabled=true;
 
-        locSelect.add(
-            new Option(
-                (publicLocationNames.includes(loc)?'🏠 ':'📍 ')+loc,
-                loc
-            )
-        );
-    }
+ myStakes.forEach(s=>{
+  stakeSelect.add(new Option(s,s));
+ });
 
-    locSelect.add(new Option('✏️ 自訂地點...','CUSTOM'));
+ stakeSelect.add(new Option('✏️ 自訂大小...','CUSTOM'));
 
-    setContents(stakeSelect,new Option('請選擇大小...',''));
+ locSelect.value=oldLoc;
+ stakeSelect.value=oldStake;
 
-    stakeSelect.options[0].disabled=true;
-
-    myStakes.forEach(s=>{
-        stakeSelect.add(new Option(s,s));
-    });
-
-    stakeSelect.add(new Option('✏️ 自訂大小...','CUSTOM'));
-
-    locSelect.value=oldLoc;
-    stakeSelect.value=oldStake;
-
-    if(locSelect.selectedIndex<0)locSelect.value='';
-    if(stakeSelect.selectedIndex<0)stakeSelect.value='';
+ if(locSelect.selectedIndex<0)locSelect.value='';
+ if(stakeSelect.selectedIndex<0)stakeSelect.value='';
 }
 
 function handlePersonalSelect(type){
+ const select=$('personal'+type+'Select');
+ const input=$('personal'+type+'Custom');
 
-    const select=$('personal'+type+'Select');
-    const input=$('personal'+type+'Custom');
+ const custom=select.value==='CUSTOM';
 
-    const custom=select.value==='CUSTOM';
+ select.style.display=custom?'none':'block';
+ input.style.display=custom?'block':'none';
 
-    select.style.display=custom?'none':'block';
-    input.style.display=custom?'block':'none';
-
-    if(custom){
-        input.value='';
-        input.focus();
-    }
+ if(custom){
+  input.value='';
+  input.focus();
+ }
 }
 
-/* 監聽所有歷史戰績 */
+/* 讀取既有戰績 */
 function listenToRecords(version){
+ recordsRef.on('value',snapshot=>{
+  if(version!==locationVersion)return;
 
-    recordsRef.on('value',snapshot=>{
+  const data=snapshot.val()||{};
 
-        if(version!==locationVersion)return;
+  localRecords=Object.entries(data)
+   .filter(([,rec])=>rec&&typeof rec.date==='string')
+   .map(([id,rec])=>({...rec,id}))
+   .sort((a,b)=>
+    b.date.localeCompare(a.date)||
+    (Number(b.timestamp)||0)-(Number(a.timestamp)||0)
+   );
 
-        const data=snapshot.val()||{};
+  recordsStatus='ready';
 
-        localRecords=Object.entries(data)
-            .filter(([,rec])=>rec&&typeof rec.date==='string')
-            .map(([id,rec])=>({...rec,id}))
-            .sort((a,b)=>
-                b.date.localeCompare(a.date)||
-                asNumber(b.timestamp)-asNumber(a.timestamp)
-            );
+  updateYearFilter();
+  render();
 
-        recordsStatus='ready';
+ },()=>{
+  if(version!==locationVersion)return;
 
-        updateYearFilter();
-        render();
+  recordsStatus='error';
+  localRecords=[];
 
-    },()=>{
+  updateYearFilter();
+  render();
 
-        if(version!==locationVersion)return;
-
-        recordsStatus='error';
-
-        localRecords=[];
-
-        updateYearFilter();
-        render();
-
-        showError('無法讀取戰績，請檢查 Firebase 連線與讀取權限。');
-    });
+  showError('無法讀取戰績，請檢查 Firebase 連線與讀取權限。');
+ });
 }
 
-/* 取得歷史年份 */
 function recordYears(){
+ const years=new Set();
 
-    const years=new Set();
+ for(const rec of localRecords){
+  if(/^\d{4}-/.test(rec.date)){
+   years.add(rec.date.slice(0,4));
+  }
+ }
 
-    for(const rec of localRecords){
-
-        if(/^[0-9]{4}-/.test(rec.date)){
-            years.add(rec.date.slice(0,4));
-        }
-    }
-
-    return years;
+ return years;
 }
 
 function updateYearFilter(){
+ const select=$('filterYear');
+ const previous=select.value;
+ const years=recordYears();
 
-    const select=$('filterYear');
+ setContents(select,new Option('全部年份','ALL'));
 
-    const previous=select.value;
+ [...years].sort().reverse().forEach(y=>{
+  select.add(new Option(y+'年',y));
+ });
 
-    const years=recordYears();
-
-    setContents(select,new Option('全部年份','ALL'));
-
-    [...years].sort().reverse().forEach(y=>{
-        select.add(new Option(y+'年',y));
-    });
-
-    select.value=years.has(previous)?previous:'ALL';
+ select.value=years.has(previous)?previous:'ALL';
 }
 
 function handleYearFilter(){
-    $('filterMonth').value='';
-    renderHistoryAndStats();
+ $('filterMonth').value='';
+ renderHistoryAndStats();
 }
 
 function handleMonthFilter(){
-    $('filterYear').value='ALL';
-    renderHistoryAndStats();
+ $('filterYear').value='ALL';
+ renderHistoryAndStats();
 }
 
-/* 選手姓名 */
+/* 大牌紀錄 */
 function chosenPlayerName(row){
+ const select=row.querySelector('.name-select');
 
-    const select=row.querySelector('.name-select');
+ if(select.style.display==='none'){
+  return row.querySelector('.custom-name').value.trim();
+ }
 
-    if(select.style.display==='none'){
-        return row.querySelector('.custom-name').value.trim();
-    }
-
-    return select.value==='ADD_NEW'?'':select.value;
+ return select.value==='ADD_NEW'?'':select.value;
 }
 
-/* 大牌贏家 */
 function refreshHighlightWinners(){
+ const winner=$('hlWinnerSelect');
+ const selected=winner.value;
 
-    const winner=$('hlWinnerSelect');
+ const names=new Set(
+  Array.from(
+   document.querySelectorAll('#playersArea .player-row'),
+   chosenPlayerName
+  )
+ );
 
-    const selected=winner.value;
+ setContents(winner,new Option('請選擇贏家',''));
 
-    const names=new Set(
-        Array.from(
-            document.querySelectorAll('#playersArea .player-row'),
-            chosenPlayerName
-        )
-    );
+ for(const name of names){
+  if(name)winner.add(new Option(name,name));
+ }
 
-    setContents(winner,new Option('請選擇贏家',''));
-
-    for(const name of names){
-        if(name)winner.add(new Option(name,name));
-    }
-
-    if(names.has(selected)){
-        winner.value=selected;
-    }
+ if(names.has(selected))winner.value=selected;
 }
 
 function toggleHighlightInputs(){
+ const area=$('highlightInputs');
 
-    const area=$('highlightInputs');
+ area.style.display=area.style.display==='block'?'none':'block';
 
-    area.style.display=area.style.display==='block'?'none':'block';
-
-    if(area.style.display==='block'){
-        refreshHighlightWinners();
-    }
+ if(area.style.display==='block'){
+  refreshHighlightWinners();
+ }
 }
 
+/* 管理地點 */
 function toggleLocManager(){
-
-    const area=$('manageLocArea');
-
-    area.style.display=area.style.display==='block'?'none':'block';
+ const area=$('manageLocArea');
+ area.style.display=area.style.display==='block'?'none':'block';
 }
 
 function makeManagementTag(label,onDelete){
+ const tag=make('div','player-tag',label+' ');
+ const remove=make('span','player-delete','✕');
 
-    const tag=make('div','player-tag',label+' ');
+ remove.onclick=onDelete;
+ tag.append(remove);
 
-    const remove=make('span','player-delete','✕');
-
-    remove.onclick=onDelete;
-
-    tag.append(remove);
-
-    return tag;
+ return tag;
 }
 
 function renderManageLocList(){
+ const list=$('manageLocList');
+ list.textContent='';
 
-    const list=$('manageLocList');
+ Object.entries(publicLocationsMeta).forEach(([key,loc])=>{
+  if(key==='default')return;
 
-    list.textContent='';
+  const tag=makeManagementTag(
+   '🏠 '+loc.name,
+   ()=>deleteLocation(key,loc.name,loc.password)
+  );
 
-    Object.entries(publicLocationsMeta).forEach(([key,loc])=>{
+  tag.style.borderColor='#d4af37';
+  list.append(tag);
+ });
 
-        if(key==='default')return;
-
-        const tag=makeManagementTag(
-            '🏠 '+loc.name,
-            ()=>deleteLocation(key,loc.name,loc.password)
-        );
-
-        tag.style.borderColor='#d4af37';
-
-        list.append(tag);
-    });
-
-    myLocations.forEach(name=>{
-
-        list.append(
-            makeManagementTag('📍 '+name,()=>deleteCustomLocation(name))
-        );
-    });
+ myLocations.forEach(name=>{
+  list.append(
+   makeManagementTag('📍 '+name,()=>deleteCustomLocation(name))
+  );
+ });
 }
 
 function deleteCustomLocation(name){
-
-    if(confirm('確定要從選單移除「'+name+'」嗎？')){
-        settingsRef.child('myLocations/'+name).remove();
-    }
+ if(confirm('確定要從選單移除「'+name+'」嗎？')){
+  settingsRef.child('myLocations/'+name).remove()
+   .catch(err=>alert('移除失敗：'+err.message));
+ }
 }
 
-/* ==========================================
-   帳本選單
-   ========================================== */
 function showLocationMenu(){
-
-    $('locationModal').style.display='flex';
-
-    renderLocationList();
+ if(!db)return;
+ $('locationModal').style.display='flex';
+ renderLocationList();
 }
 
 function closeLocationMenu(e){
-
-    if(e.target.id==='locationModal'){
-        $('locationModal').style.display='none';
-    }
+ if(e.target.id==='locationModal'){
+  $('locationModal').style.display='none';
+ }
 }
 
 function makeBookItem(key,loc){
+ const type=loc.type||'group';
+ const isDefault=key==='default';
 
-    const type=loc.type||'group';
+ const item=make('div','location-item');
 
-    const isDefault=key==='default';
+ const nameArea=make(
+  'div',
+  'loc-name-area',
+  (type==='group'?'🏠 ':'🔒 ')+loc.name+
+  (isDefault?' (預設)':'')+
+  (currentLocId===key?' ✅':'')
+ );
 
-    const item=make('div','location-item');
+ nameArea.onclick=()=>{
+  verifyAndSwitch(key,loc.name,loc.password,type);
+ };
 
-    const nameArea=make('div','loc-name-area');
+ item.append(nameArea);
 
-    nameArea.textContent=
-        (type==='group'?'🏠 ':'🔒 ')+
-        loc.name+
-        (isDefault?' (預設)':'')+
-        (currentLocId===key?' ✅':'');
+ if(!isDefault){
+  const remove=make('div','loc-delete','✕');
 
-    nameArea.onclick=()=>{
-        verifyAndSwitch(key,loc.name,loc.password,type);
-    };
+  remove.onclick=()=>{
+   deleteLocation(key,loc.name,loc.password);
+  };
 
-    item.append(nameArea);
+  item.append(remove);
+ }
 
-    if(!isDefault){
-
-        const remove=make('div','loc-delete','✕');
-
-        remove.onclick=()=>{
-            deleteLocation(key,loc.name,loc.password);
-        };
-
-        item.append(remove);
-    }
-
-    return item;
+ return item;
 }
 
 function renderLocationList(){
+ const publicList=$('publicLocationList');
+ const privateList=$('privateLocationList');
 
-    const publicList=$('publicLocationList');
+ setContents(
+  publicList,
+  makeBookItem('default',{name:'蕙儀家',type:'group'})
+ );
 
-    const privateList=$('privateLocationList');
+ privateList.textContent='';
 
-    setContents(
-        publicList,
-        makeBookItem('default',{name:'蕙儀家',type:'group'})
-    );
+ db.ref('locations_meta').once('value',snap=>{
+  const data=snap.val()||{};
 
-    privateList.textContent='';
+  publicLocationNames=['蕙儀家'];
+  publicLocationsMeta=Object.create(null);
 
-    if(!db)return;
+  setContents(
+   publicList,
+   makeBookItem('default',{name:'蕙儀家',type:'group'})
+  );
 
-    db.ref('locations_meta').once('value',snap=>{
+  privateList.textContent='';
 
-        const data=snap.val()||{};
+  Object.entries(data).forEach(([key,loc])=>{
+   if(key==='default'||!loc)return;
 
-        publicLocationNames=['蕙儀家'];
+   if((loc.type||'group')==='group'){
+    publicLocationNames.push(loc.name);
+    publicLocationsMeta[key]=loc;
 
-        publicLocationsMeta=Object.create(null);
+    publicList.append(makeBookItem(key,loc));
+   }else{
+    privateList.append(makeBookItem(key,loc));
+   }
+  });
 
-        setContents(
-            publicList,
-            makeBookItem('default',{name:'蕙儀家',type:'group'})
-        );
+  if(!privateList.childElementCount){
+   privateList.append(
+    make('div','period-note','尚無私人金庫')
+   );
+  }
 
-        privateList.textContent='';
-
-        Object.entries(data).forEach(([key,loc])=>{
-
-            if(key==='default'||!loc)return;
-
-            if((loc.type||'group')==='group'){
-
-                publicLocationNames.push(loc.name);
-
-                publicLocationsMeta[key]=loc;
-
-                publicList.append(makeBookItem(key,loc));
-
-            }else{
-
-                privateList.append(makeBookItem(key,loc));
-            }
-        });
-
-        if(!privateList.childElementCount){
-
-            const empty=make('div','period-note','尚無私人金庫');
-
-            empty.style.cssText='padding:10px;text-align:center';
-
-            privateList.append(empty);
-        }
-
-        if(currentLocType==='personal'){
-
-            updatePersonalSelects();
-            renderManageLocList();
-        }
-    });
+  if(currentLocType==='personal'){
+   updatePersonalSelects();
+   renderManageLocList();
+  }
+ });
 }
 
 function createNewLocation(type){
+ const name=prompt(
+  type==='group'?'請輸入新戰場名稱':'請輸入新金庫名稱'
+ );
 
-    const name=prompt(
-        type==='group'?'請輸入新戰場名稱':'請輸入新金庫名稱'
-    );
+ if(!name||!name.trim())return;
 
-    if(!name)return;
+ const password=prompt('請設定進入與刪除密碼：');
 
-    const password=prompt('請設定進入與刪除密碼：');
+ if(!password)return;
 
-    if(!password)return;
+ const newId='loc_'+Date.now();
 
-    const newId='loc_'+Date.now();
-
-    db.ref('locations_meta/'+newId).set({
-        name,password,type
-    }).then(()=>{
-
-        alert('✅ 建立成功！');
-
-        renderLocationList();
-
-    }).catch(err=>{
-
-        alert('建立失敗：'+err.message);
-    });
+ db.ref('locations_meta/'+newId).set({
+  name:name.trim(),
+  password,
+  type
+ }).then(()=>{
+  alert('✅ 建立成功！');
+  renderLocationList();
+ }).catch(err=>{
+  alert('建立失敗：'+err.message);
+ });
 }
 
 function deleteLocation(id,name,password){
+ if(id==='default')return;
 
-    const input=prompt(
-        '⚠️ 確定要刪除「'+name+'」嗎？\n請輸入當初設定的密碼以確認：'
-    );
+ const input=prompt(
+  '⚠️ 確定要刪除「'+name+'」嗎？\n請輸入當初設定的密碼以確認：'
+ );
 
-    if(input===null)return;
+ if(input===null)return;
 
-    if(input!==password){
-        alert('❌ 密碼錯誤');
-        return;
-    }
+ if(input!==password){
+  alert('❌ 密碼錯誤');
+  return;
+ }
 
-    Promise.all([
-        db.ref('locations_meta/'+id).remove(),
-        db.ref('locations/'+id).remove()
-    ]).then(()=>{
+ Promise.all([
+  db.ref('locations_meta/'+id).remove(),
+  db.ref('locations/'+id).remove()
+ ]).then(()=>{
+  alert('🗑️ 已刪除');
 
-        alert('🗑️ 已刪除');
+  if(currentLocId===id){
+   switchLocation('default','蕙儀家','group');
+  }else{
+   renderLocationList();
+  }
 
-        if(currentLocId===id){
-
-            switchLocation('default','蕙儀家','group');
-
-        }else{
-
-            renderLocationList();
-        }
-
-    }).catch(err=>{
-
-        alert('刪除失敗：'+err.message);
-    });
+ }).catch(err=>{
+  alert('刪除失敗：'+err.message);
+ });
 }
 
 function verifyAndSwitch(id,name,password,type){
+ if(currentLocId===id){
+  $('locationModal').style.display='none';
+  return;
+ }
 
-    if(currentLocId===id){
+ if(type==='group'){
+  switchLocation(id,name,type);
+ }else{
+  const input=prompt('請輸入「'+name+'」的密碼：');
 
-        $('locationModal').style.display='none';
-        return;
-    }
+  if(input===null)return;
 
-    if(type==='group'){
-
-        switchLocation(id,name,type);
-
-    }else{
-
-        const input=prompt('請輸入「'+name+'」的密碼：');
-
-        if(input===null)return;
-
-        if(input===password){
-
-            switchLocation(id,name,type);
-
-        }else{
-
-            alert('❌ 密碼錯誤');
-        }
-    }
+  if(input===password){
+   switchLocation(id,name,type);
+  }else{
+   alert('❌ 密碼錯誤');
+  }
+ }
 }
 
 function switchLocation(id,name,type){
+ try{
+  localStorage.setItem('mj_last_loc_id',id);
+  localStorage.setItem('mj_last_loc_name',name);
+  localStorage.setItem('mj_last_loc_type',type);
+ }catch(e){}
 
-    try{
-
-        localStorage.setItem('mj_last_loc_id',id);
-        localStorage.setItem('mj_last_loc_name',name);
-        localStorage.setItem('mj_last_loc_type',type);
-
-    }catch(e){}
-
-    initLocation(id,name,type);
-
-    $('locationModal').style.display='none';
+ initLocation(id,name,type);
+ $('locationModal').style.display='none';
 }
 
-/* ==========================================
-   選手管理
-   ========================================== */
-
+/* 選手輸入區 */
 function initPlayerInputs(){
+ $('playersArea').textContent='';
 
-    $('playersArea').textContent='';
-
-    for(let i=0;i<4;i++){
-        addPlayerRow();
-    }
+ for(let i=0;i<4;i++){
+  addPlayerRow();
+ }
 }
 
 function fillPlayerOptions(select,selected){
+ const placeholder=new Option('請選擇選手...','',true,true);
+ placeholder.disabled=true;
 
-    const placeholder=new Option('請選擇選手...','',true,true);
+ setContents(select,placeholder);
 
-    placeholder.disabled=true;
+ allPlayers.forEach(name=>{
+  select.add(new Option(name,name));
+ });
 
-    setContents(select,placeholder);
+ const add=new Option('➕ 新增固定牌友...','ADD_NEW');
+ add.style.color='#a27c28';
 
-    allPlayers.forEach(name=>{
-        select.add(new Option(name,name));
-    });
+ const other=new Option('✏️ 單次自訂...','Other');
+ other.style.color='#e74c3c';
 
-    const add=new Option('➕ 新增固定牌友...','ADD_NEW');
+ select.add(add);
+ select.add(other);
 
-    add.style.color='#aa8022';
-
-    const other=new Option('✏️ 單次自訂...','Other');
-
-    other.style.color='#e74c3c';
-
-    select.add(add);
-    select.add(other);
-
-    select.value=selected||'';
+ select.value=selected||'';
 }
 
 function setScoreSign(btn,minus){
-
-    btn.textContent=minus?'-':'+';
-
-    btn.className=minus
-        ?'sign-btn btn-minus'
-        :'sign-btn btn-plus';
+ btn.textContent=minus?'-':'+';
+ btn.className=minus?'sign-btn btn-minus':'sign-btn btn-plus';
 }
 
 function addPlayerRow(name='',score=''){
+ const container=$('playersArea');
+ const row=make('div','player-row');
 
-    const container=$('playersArea');
+ row.innerHTML=`
+  <div class="name-wrapper">
+   <select class="name-select"
+    onchange="handleNameChange(this)"></select>
+   <input type="text"
+    class="custom-name"
+    placeholder="輸入名字">
+  </div>
 
-    const row=make('div','player-row');
+  <button class="sign-btn"
+   type="button"
+   onclick="toggleSign(this)"></button>
 
-    row.innerHTML=`
-        <div class="name-wrapper">
-            <select class="name-select" onchange="handleNameChange(this)"></select>
-            <input type="text" class="custom-name" placeholder="輸入名字" style="display:none">
-        </div>
-        <button class="sign-btn" type="button" onclick="toggleSign(this)"></button>
-        <input type="number" class="score-input" placeholder="0" inputmode="numeric">
-        <div class="row-delete-btn" onclick="removePlayerRow(this)">✕</div>
-    `;
+  <input type="number"
+   class="score-input"
+   placeholder="0"
+   inputmode="numeric">
 
-    const select=row.querySelector('.name-select');
+  <button type="button"
+   class="row-delete-btn"
+   onclick="removePlayerRow(this)">✕</button>
+ `;
 
-    const custom=row.querySelector('.custom-name');
+ const select=row.querySelector('.name-select');
+ const custom=row.querySelector('.custom-name');
 
-    const isCustom=name&&!allPlayers.includes(name);
+ const isCustom=name&&!allPlayers.includes(name);
 
-    fillPlayerOptions(select,isCustom?'Other':name);
+ fillPlayerOptions(select,isCustom?'Other':name);
 
-    if(isCustom){
+ if(isCustom){
+  select.style.display='none';
+  custom.style.display='block';
+  custom.value=name;
+ }
 
-        select.style.display='none';
+ custom.addEventListener('input',refreshHighlightWinners);
 
-        custom.style.display='block';
+ setScoreSign(row.querySelector('.sign-btn'),score<0);
 
-        custom.value=name;
-    }
+ row.querySelector('.score-input').value=
+  score===''||score==null?'':Math.abs(score);
 
-    custom.addEventListener('input',refreshHighlightWinners);
+ container.appendChild(row);
 
-    setScoreSign(
-        row.querySelector('.sign-btn'),
-        score<0
-    );
-
-    row.querySelector('.score-input').value=
-        score===''||score==null?'':Math.abs(score);
-
-    container.appendChild(row);
-
-    if($('highlightInputs').style.display==='block'){
-        refreshHighlightWinners();
-    }
+ if($('highlightInputs').style.display==='block'){
+  refreshHighlightWinners();
+ }
 }
 
 function removePlayerRow(btn){
-
-    btn.parentElement.remove();
-
-    refreshHighlightWinners();
+ btn.parentElement.remove();
+ refreshHighlightWinners();
 }
 
 function updateAllPlayerSelects(){
+ if(currentLocType!=='group')return;
 
-    if(currentLocType!=='group')return;
+ document.querySelectorAll('#playersArea .name-select')
+ .forEach(select=>{
+  const current=select.value;
 
-    document.querySelectorAll('#playersArea .name-select').forEach(select=>{
+  if(
+   current&&
+   current!=='Other'&&
+   current!=='ADD_NEW'&&
+   !allPlayers.includes(current)
+  ){
+   const custom=select.parentElement.querySelector('.custom-name');
 
-        const current=select.value;
+   custom.value=current;
+   custom.style.display='block';
+   select.style.display='none';
 
-        if(
-            current&&
-            current!=='Other'&&
-            current!=='ADD_NEW'&&
-            !allPlayers.includes(current)
-        ){
+   fillPlayerOptions(select,'Other');
+  }else{
+   fillPlayerOptions(select,current);
+  }
+ });
 
-            const custom=select.parentElement.querySelector('.custom-name');
-
-            custom.value=current;
-            custom.style.display='block';
-            select.style.display='none';
-
-            fillPlayerOptions(select,'Other');
-
-        }else{
-
-            fillPlayerOptions(select,current);
-        }
-    });
-
-    refreshHighlightWinners();
+ refreshHighlightWinners();
 }
 
 function togglePlayerManager(){
+ const area=$('manageArea');
 
-    const area=$('manageArea');
-
-    if(area.style.display==='block'){
-
-        area.style.display='none';
-
-    }else if(checkPassword()){
-
-        area.style.display='block';
-
-        renderManageList();
-
-    }else{
-
-        alert('❌ 密碼錯誤');
-    }
+ if(area.style.display==='block'){
+  area.style.display='none';
+ }else if(checkPassword()){
+  area.style.display='block';
+  renderManageList();
+ }else{
+  alert('❌ 密碼錯誤');
+ }
 }
 
 function renderManageList(){
+ const list=$('manageList');
+ list.textContent='';
 
-    const list=$('manageList');
-
-    list.textContent='';
-
-    allPlayers.forEach(name=>{
-
-        list.append(
-            makeManagementTag(name,()=>deletePlayerFromList(name))
-        );
-    });
+ allPlayers.forEach(name=>{
+  list.append(
+   makeManagementTag(name,()=>deletePlayerFromList(name))
+  );
+ });
 }
 
 function deletePlayerFromList(name){
-
-    if(confirm('確定要刪除「'+name+'」嗎？')){
-
-        playersRef.child(name).remove();
-    }
+ if(confirm('確定要刪除「'+name+'」嗎？')){
+  playersRef.child(name).remove()
+   .catch(err=>alert('刪除失敗：'+err.message));
+ }
 }
 
 function handleNameChange(select){
+ const custom=select.parentElement.querySelector('.custom-name');
+ const val=select.value;
 
-    const custom=select.parentElement.querySelector('.custom-name');
+ if(val==='Other'){
+  select.style.display='none';
+  custom.style.display='block';
+  custom.focus();
 
-    const val=select.value;
+ }else if(val==='ADD_NEW'){
+  const newName=(prompt('請輸入新牌友的名字：')||'').trim();
 
-    if(val==='Other'){
+  if(/[.#$\/\[\]]/.test(newName)){
+   select.value='';
+   showError('名字含有不能使用的符號');
+   return;
+  }
 
-        select.style.display='none';
-        custom.style.display='block';
-        custom.focus();
+  if(newName){
+   playersRef.child(newName).set(true).then(()=>{
+    if(select.isConnected&&select.value==='ADD_NEW'){
 
-    }else if(val==='ADD_NEW'){
+     if(!Array.from(select.options).some(opt=>opt.value===newName)){
+      select.add(new Option(newName,newName));
+     }
 
-        const newName=(prompt('請輸入新牌友的名字：')||'').trim();
-
-        if(newName){
-
-            if(/[.#$\/\[\]]/.test(newName)){
-
-                alert('名字含有不支援的特殊符號');
-
-                select.value='';
-
-                return;
-            }
-
-            playersRef.child(newName).set(true).then(()=>{
-
-                if(select.isConnected&&select.value==='ADD_NEW'){
-
-                    if(!Array.from(select.options).some(opt=>opt.value===newName)){
-                        select.add(new Option(newName,newName));
-                    }
-
-                    select.value=newName;
-
-                    refreshHighlightWinners();
-                }
-
-            }).catch(err=>{
-
-                select.value='';
-
-                showError('新增失敗：'+err.message);
-            });
-
-        }else{
-
-            select.value='';
-        }
-
-    }else{
-
-        custom.style.display='none';
-        select.style.display='block';
-        custom.value='';
+     select.value=newName;
+     refreshHighlightWinners();
     }
 
-    refreshHighlightWinners();
+   }).catch(err=>{
+    select.value='';
+    showError('新增失敗：'+err.message);
+   });
+
+  }else{
+   select.value='';
+  }
+
+ }else{
+  custom.style.display='none';
+  select.style.display='block';
+  custom.value='';
+ }
+
+ refreshHighlightWinners();
 }
 
 function toggleSign(btn){
-
-    setScoreSign(btn,btn.textContent.trim()==='+');
+ setScoreSign(btn,btn.textContent.trim()==='+');
 }
 
 function togglePersonalSign(btn){
-
-    toggleSign(btn);
+ toggleSign(btn);
 }
 
-/* 節日及農曆 */
+function checkPassword(){
+ return prompt('請輸入安全密碼：')===SAFETY_PASSWORD;
+}
+
+function showError(msg){
+ const el=$('errorMsg');
+ el.textContent=msg;
+ el.style.display=msg?'block':'none';
+}
+
+/* 節日標籤 */
 function getHolidayTag(dateStr){
+ try{
+  const [y,m,d]=dateStr.split('-').map(Number);
 
-    try{
+  if(m===2&&d===14){
+   return '<span class="history-tag tag-holiday">💘 情人節</span>';
+  }
 
-        const [y,m,d]=dateStr.split('-').map(Number);
+  if(m===1&&d===1){
+   return '<span class="history-tag tag-holiday">🎉 元旦</span>';
+  }
 
-        const holiday=text=>
-            '<span class="history-tag tag-holiday">'+text+'</span>';
+  const lunar=Lunar.fromDate(new Date(y,m-1,d));
+  const lMonth=lunar.getMonth();
+  const lDay=lunar.getDay();
 
-        const moon=text=>
-            '<span class="history-tag tag-lunar">'+text+'</span>';
+  if(lMonth===1&&lDay===1){
+   return '<span class="history-tag tag-holiday">🧧 春節</span>';
+  }
 
-        if(m===2&&d===14)return holiday('💘 情人節');
+  if(lMonth===1&&lDay===15){
+   return '<span class="history-tag tag-holiday">🏮 元宵</span>';
+  }
 
-        if(m===1&&d===1)return holiday('🎉 元旦');
+  if(lMonth===5&&lDay===5){
+   return '<span class="history-tag tag-holiday">🐉 端午</span>';
+  }
 
-        const lunar=Lunar.fromDate(new Date(y,m-1,d));
+  if(lMonth===8&&lDay===15){
+   return '<span class="history-tag tag-holiday">🥮 中秋</span>';
+  }
 
-        const lm=lunar.getMonth();
-        const ld=lunar.getDay();
+  if(lDay===1){
+   return '<span class="history-tag tag-lunar">🌑 初一</span>';
+  }
 
-        if(lm===1&&ld===1)return holiday('🧧 春節');
-        if(lm===1&&ld===15)return holiday('🏮 元宵');
-        if(lm===5&&ld===5)return holiday('🐉 端午');
-        if(lm===8&&ld===15)return holiday('🥮 中秋');
-        if(ld===1)return moon('🌑 初一');
-        if(ld===15)return moon('🌕 十五');
+  if(lDay===15){
+   return '<span class="history-tag tag-lunar">🌕 十五</span>';
+  }
 
-        return '';
+  return '';
 
-    }catch(e){
-
-        return '';
-    }
+ }catch(e){
+  return '';
+ }
 }
 
-/* ==========================================
-   儲存戰績
-   ========================================== */
-
+/* 儲存戰績 */
 function saveData(){
+ if(!recordsRef){
+  showError('尚未連線');
+  return;
+ }
 
-    if(!recordsRef){
+ if(currentEditId&&currentLocType==='group'&&!checkPassword()){
+  alert('❌ 密碼錯誤');
+  return;
+ }
+
+ const date=$('dateInput').value;
 
-        showError('目前尚未連接資料庫');
+ if(!date){
+  showError('⚠️ 請選擇日期');
+  return;
+ }
 
-        return;
-    }
+ const recordData={
+  date,
+  timestamp:Date.now()
+ };
+
+ if(currentLocType==='group'){
+
+  const jiangCount=parseInt($('jiangInput').value,10)||0;
+  const dongQian=parseInt($('dongInput').value,10)||0;
+
+  const rows=document.querySelectorAll('#playersArea .player-row');
+
+  const currentEntry=[];
+  let totalScore=0;
+  const namesCheck=new Set();
+
+  if(!rows.length){
+   showError('⚠️ 請新增選手');
+   return;
+  }
+
+  for(const row of rows){
+   const name=chosenPlayerName(row);
 
-    if(currentEditId&&currentLocType==='group'&&!checkPassword()){
-
-        alert('❌ 密碼錯誤');
-
-        return;
-    }
-
-    const date=$('dateInput').value;
-
-    if(!date){
-
-        showError('⚠️ 請選擇日期');
-
-        return;
-    }
-
-    const recordData={
-        date,
-        timestamp:Date.now()
-    };
-
-    if(currentLocType==='group'){
-
-        const jiangCount=parseInt($('jiangInput').value,10)||0;
-
-        const dongQian=parseInt($('dongInput').value,10)||0;
-
-        const rows=document.querySelectorAll('#playersArea .player-row');
-
-        const currentEntry=[];
-
-        let totalScore=0;
-
-        const namesCheck=new Set();
-
-        if(!rows.length){
-
-            showError('⚠️ 請新增選手');
-
-            return;
-        }
-
-        for(const row of rows){
-
-            const name=chosenPlayerName(row);
-
-            if(!name){
-
-                showError('⚠️ 請輸入或選擇選手');
-
-                return;
-            }
-
-            if(namesCheck.has(name)){
-
-                showError('⚠️ 名字重複：'+name);
-
-                return;
-            }
-
-            namesCheck.add(name);
-
-            const rawScore=parseInt(
-                row.querySelector('.score-input').value,
-                10
-            );
-
-            if(isNaN(rawScore)){
-
-                showError('⚠️ 請輸入金額');
-
-                return;
-            }
-
-            const sign=row.querySelector('.sign-btn').textContent.trim();
-
-            const finalScore=Math.abs(rawScore)*(sign==='+'?1:-1);
-
-            currentEntry.push({
-                name,
-                score:finalScore
-            });
-
-            totalScore+=finalScore;
-        }
-
-        if(totalScore+dongQian!==0){
-
-            showError(
-                '⚠️ 帳目不平！玩家總和('+totalScore+
-                ') + 東錢('+dongQian+
-                ') ≠ 0，差額 '+(totalScore+dongQian)
-            );
-
-            return;
-        }
-
-        const hlWinner=$('hlWinnerSelect').value;
-
-        const hlHand=$('hlHandSelect').value;
-
-        const hlTai=$('hlTaiSelect').value;
-
-        if(hlWinner&&hlHand&&namesCheck.has(hlWinner)){
-
-            recordData.highlight={
-                player:hlWinner,
-                hand:hlHand,
-                tai:parseInt(hlTai,10)||0
-            };
-        }
-
-        recordData.jiangCount=jiangCount;
-
-        recordData.dongQian=dongQian;
-
-        recordData.details=currentEntry;
-
-    }else{
-
-        const locSelect=$('personalLocSelect');
-
-        const locCustom=$('personalLocCustom');
-
-        const stakeSelect=$('personalStakeSelect');
-
-        const stakeCustom=$('personalStakeCustom');
-
-        const loc=locSelect.style.display!=='none'
-            ?locSelect.value
-            :locCustom.value.trim();
-
-        const stake=stakeSelect.style.display!=='none'
-            ?stakeSelect.value
-            :stakeCustom.value.trim();
-
-        if(!loc||loc==='CUSTOM'){
-
-            showError('⚠️ 請輸入地點');
-
-            return;
-        }
-
-        const score=parseInt($('personalScoreInput').value,10);
-
-        if(isNaN(score)){
-
-            showError('⚠️ 請輸入金額');
-
-            return;
-        }
-
-        const signBtn=$('personalSignBtn');
-
-        const finalScore=Math.abs(score)*
-            (signBtn.textContent.trim()==='+'?1:-1);
-
-        const pHand=$('pHandSelect').value;
-
-        const pTai=$('pTaiSelect').value;
-
-        if(pHand){
-
-            recordData.highlight={
-                hand:pHand,
-                tai:parseInt(pTai,10)||0
-            };
-        }
-
-        recordData.location=loc;
-
-        recordData.score=finalScore;
-
-        recordData.note=stake;
-
-        if(
-            locSelect.style.display==='none'&&
-            !myLocations.includes(loc)&&
-            !/[.#$\/\[\]]/.test(loc)
-        ){
-
-            settingsRef.child('myLocations/'+loc).set(true);
-        }
-
-        if(
-            stakeSelect.style.display==='none'&&
-            stake&&
-            !myStakes.includes(stake)&&
-            !/[.#$\[\]]/.test(stake)
-        ){
-
-            settingsRef.child('myStakes/'+stake).set(true);
-        }
-    }
-
-    const editId=currentEditId;
-
-    const target=recordsRef;
-
-    if(editId&&!recordData.highlight){
-
-        recordData.highlight=null;
-    }
-
-    const write=editId
-        ?target.child(editId).update(recordData)
-        :target.push(recordData);
-
-    write.then(()=>{
-
-        if(recordsRef!==target||currentEditId!==editId)return;
-
-        if(editId){
-
-            cancelEdit();
-
-        }else{
-
-            resetForm();
-        }
-
-        const saved=editId?'✅ 修改成功':'✅ 儲存成功';
-
-        alert(
-            currentLocType==='group'
-                ?saved+'，已計入 '+date.slice(0,4)+' 年度榜與總榜。'
-                :saved
-        );
-
-    }).catch(err=>{
-
-        showError('儲存失敗：'+err.message);
-    });
-}
-
-/* 恢復私人金庫輸入 */
-function restorePersonalInput(type,value){
-
-    const select=$('personal'+type+'Select');
-
-    const custom=$('personal'+type+'Custom');
-
-    const known=!value||
-        Array.from(select.options).some(opt=>opt.value===value);
-
-    select.value=known?(value||''):'CUSTOM';
-
-    select.style.display=known?'block':'none';
-
-    custom.style.display=known?'none':'block';
-
-    custom.value=known?'':value;
+   if(!name){
+    showError('⚠️ 請輸入或選擇選手');
+    return;
+   }
+
+   if(namesCheck.has(name)){
+    showError('⚠️ 名字重複：'+name);
+    return;
+   }
+
+   namesCheck.add(name);
+
+   const rawScore=parseInt(
+    row.querySelector('.score-input').value,10
+   );
+
+   if(isNaN(rawScore)){
+    showError('⚠️ 請輸入金額');
+    return;
+   }
+
+   const sign=row.querySelector('.sign-btn').textContent.trim();
+
+   const finalScore=Math.abs(rawScore)*(sign==='+'?1:-1);
+
+   currentEntry.push({
+    name,
+    score:finalScore
+   });
+
+   totalScore+=finalScore;
+  }
+
+  if(totalScore+dongQian!==0){
+   showError(
+    '⚠️ 帳目不平！玩家總和('+totalScore+
+    ') + 東錢('+dongQian+
+    ') ≠ 0，差額為 '+(totalScore+dongQian)
+   );
+   return;
+  }
+
+  const hlWinner=$('hlWinnerSelect').value;
+  const hlHand=$('hlHandSelect').value;
+  const hlTai=$('hlTaiSelect').value;
+
+  if(hlWinner&&hlHand&&namesCheck.has(hlWinner)){
+   recordData.highlight={
+    player:hlWinner,
+    hand:hlHand,
+    tai:parseInt(hlTai,10)||0
+   };
+  }
+
+  recordData.jiangCount=jiangCount;
+  recordData.dongQian=dongQian;
+  recordData.details=currentEntry;
+
+ }else{
+
+  const locSelect=$('personalLocSelect');
+  const locCustom=$('personalLocCustom');
+
+  const stakeSelect=$('personalStakeSelect');
+  const stakeCustom=$('personalStakeCustom');
+
+  const loc=locSelect.style.display!=='none'?
+   locSelect.value:locCustom.value.trim();
+
+  const stake=stakeSelect.style.display!=='none'?
+   stakeSelect.value:stakeCustom.value.trim();
+
+  if(!loc||loc==='CUSTOM'){
+   showError('⚠️ 請輸入地點');
+   return;
+  }
+
+  if(
+   /[.#$\/\[\]]/.test(loc)||
+   /[.#$\[\]]/.test(stake)||
+   /^\/|\/\/|\/$/.test(stake)
+  ){
+   showError('請檢查地點或底台的符號');
+   return;
+  }
+
+  const score=parseInt($('personalScoreInput').value,10);
+
+  if(isNaN(score)){
+   showError('⚠️ 請輸入金額');
+   return;
+  }
+
+  const signBtn=$('personalSignBtn');
+
+  const finalScore=Math.abs(score)*
+   (signBtn.textContent.trim()==='+'?1:-1);
+
+  const pHand=$('pHandSelect').value;
+  const pTai=$('pTaiSelect').value;
+
+  if(pHand){
+   recordData.highlight={
+    hand:pHand,
+    tai:parseInt(pTai,10)||0
+   };
+  }
+
+  recordData.location=loc;
+  recordData.score=finalScore;
+  recordData.note=stake;
+
+  if(locSelect.style.display==='none'&&!myLocations.includes(loc)){
+   settingsRef.child('myLocations/'+loc).set(true)
+    .catch(err=>showError('地點儲存失敗：'+err.message));
+  }
+
+  if(
+   stakeSelect.style.display==='none'&&
+   stake&&
+   !myStakes.includes(stake)
+  ){
+   settingsRef.child('myStakes/'+stake).set(true)
+    .catch(err=>showError('底台儲存失敗：'+err.message));
+  }
+ }
+
+ const editId=currentEditId;
+ const target=recordsRef;
+
+ if(editId&&!recordData.highlight){
+  recordData.highlight=null;
+ }
+
+ const write=editId?
+  target.child(editId).update(recordData):
+  target.push(recordData);
+
+ write.then(()=>{
+  if(recordsRef!==target||currentEditId!==editId)return;
+
+  if(editId){
+   cancelEdit();
+  }else{
+   resetForm();
+  }
+
+  const saved=editId?'✅ 修改成功':'✅ 儲存成功';
+
+  alert(
+   currentLocType==='group'?
+   saved+'，已計入 '+date.slice(0,4)+' 年度榜與總榜。':
+   saved
+  );
+
+ }).catch(err=>{
+  showError('儲存失敗：'+err.message);
+ });
 }
 
 /* 修改戰績 */
+function restorePersonalInput(type,value){
+ const select=$('personal'+type+'Select');
+ const custom=$('personal'+type+'Custom');
+
+ const known=!value||
+  Array.from(select.options).some(opt=>opt.value===value);
+
+ select.value=known?(value||''):'CUSTOM';
+
+ select.style.display=known?'block':'none';
+ custom.style.display=known?'none':'block';
+ custom.value=known?'':value;
+}
+
 function editRecord(id){
+ const record=localRecords.find(r=>r.id===id);
 
-    const record=localRecords.find(r=>r.id===id);
+ if(!record)return;
 
-    if(!record)return;
+ showError('');
 
-    showError('');
+ $('dateInput').value=record.date;
 
-    $('dateInput').value=record.date;
+ const highlight=record.highlight||{};
 
-    const highlight=record.highlight||{};
+ if(currentLocType==='group'){
 
-    if(currentLocType==='group'){
+  $('jiangInput').value=record.jiangCount||0;
+  $('dongInput').value=record.dongQian||0;
 
-        $('jiangInput').value=record.jiangCount||0;
+  $('playersArea').textContent='';
+  $('highlightInputs').style.display='none';
 
-        $('dongInput').value=record.dongQian||0;
+  playersIn(record).forEach(p=>{
+   addPlayerRow(p.name,p.score);
+  });
 
-        $('playersArea').textContent='';
+  refreshHighlightWinners();
 
-        $('highlightInputs').style.display='none';
+  $('hlWinnerSelect').value=highlight.player||'';
+  $('hlHandSelect').value=highlight.hand||'';
+  $('hlTaiSelect').value=highlight.tai||'';
 
-        playersIn(record).forEach(p=>{
+  $('highlightInputs').style.display=
+   record.highlight?'block':'none';
 
-            addPlayerRow(p.name,p.score);
-        });
+ }else{
 
-        refreshHighlightWinners();
+  restorePersonalInput('Loc',record.location);
+  restorePersonalInput('Stake',record.note||'');
 
-        $('hlWinnerSelect').value=highlight.player||'';
+  $('pHandSelect').value=highlight.hand||'';
+  $('pTaiSelect').value=highlight.tai||'';
 
-        $('hlHandSelect').value=highlight.hand||'';
+  $('personalScoreInput').value=Math.abs(record.score);
 
-        $('hlTaiSelect').value=highlight.tai||'';
+  setScoreSign($('personalSignBtn'),record.score<0);
+ }
 
-        $('highlightInputs').style.display=
-            record.highlight?'block':'none';
+ currentEditId=id;
 
-    }else{
+ $('inputCard').classList.add('editing-mode');
+ $('inputTitle').textContent='✏️ 修改中...';
+ $('saveBtn').textContent='確認修改';
+ $('cancelBtn').style.display='block';
 
-        restorePersonalInput('Loc',record.location);
+ if(currentLocType!=='group'){
+  $('cancelBtnPersonal').style.display='inline-block';
+ }
 
-        restorePersonalInput('Stake',record.note||'');
-
-        $('pHandSelect').value=highlight.hand||'';
-
-        $('pTaiSelect').value=highlight.tai||'';
-
-        $('personalScoreInput').value=Math.abs(record.score);
-
-        setScoreSign($('personalSignBtn'),record.score<0);
-    }
-
-    currentEditId=id;
-
-    $('inputCard').classList.add('editing-mode');
-
-    $('inputTitle').textContent='✏️ 修改中...';
-
-    $('saveBtn').textContent='確認修改';
-
-    $('cancelBtn').style.display='block';
-
-    if(currentLocType!=='group'){
-        $('cancelBtnPersonal').style.display='inline-block';
-    }
-
-    window.scrollTo({
-        top:0,
-        behavior:'smooth'
-    });
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
 }
 
 function deleteRecord(id){
+ if(currentLocType==='group'&&!checkPassword()){
+  alert('❌ 密碼錯誤');
+  return;
+ }
 
-    if(currentLocType==='group'&&!checkPassword()){
+ if(!confirm('⚠️ 確定要永久刪除此紀錄？'))return;
 
-        alert('❌ 密碼錯誤');
+ const target=recordsRef;
 
-        return;
-    }
-
-    if(!confirm('⚠️ 確定要永久刪除此紀錄？'))return;
-
-    recordsRef.child(id).remove().catch(err=>{
-
-        alert('刪除失敗：'+err.message);
-    });
-
-    if(currentEditId===id){
-        cancelEdit();
-    }
+ target.child(id).remove().then(()=>{
+  if(recordsRef===target&&currentEditId===id){
+   cancelEdit();
+  }
+ }).catch(err=>{
+  alert('刪除失敗：'+err.message);
+ });
 }
 
 function cancelEdit(){
+ currentEditId=null;
 
-    currentEditId=null;
+ $('inputCard').classList.remove('editing-mode');
+ $('inputTitle').textContent='✏️ 新增戰績';
+ $('saveBtn').textContent='儲存紀錄';
 
-    $('inputCard').classList.remove('editing-mode');
+ $('cancelBtn').style.display='none';
+ $('cancelBtnPersonal').style.display='none';
+ $('manageArea').style.display='none';
 
-    $('inputTitle').textContent='✏️ 新增戰績';
-
-    $('saveBtn').textContent='儲存紀錄';
-
-    $('cancelBtn').style.display='none';
-
-    $('cancelBtnPersonal').style.display='none';
-
-    $('manageArea').style.display='none';
-
-    resetForm();
+ resetForm();
 }
 
 function resetForm(){
+ $('dateInput').value=todayTW();
+ delete $('dateInput').dataset.manual;
 
-    $('dateInput').value=todayTW();
+ if(currentLocType==='group'){
 
-    delete $('dateInput').dataset.manual;
+  $('highlightInputs').style.display='none';
 
-    if(currentLocType==='group'){
+  setContents(
+   $('hlWinnerSelect'),
+   new Option('請選擇贏家','')
+  );
 
-        $('highlightInputs').style.display='none';
+  $('hlHandSelect').value='';
+  $('hlTaiSelect').value='';
 
-        setContents(
-            $('hlWinnerSelect'),
-            new Option('請選擇贏家','')
-        );
+  initPlayerInputs();
 
-        $('hlHandSelect').value='';
+  $('dongInput').value=0;
+  $('jiangInput').value=1;
 
-        $('hlTaiSelect').value='';
+ }else{
 
-        initPlayerInputs();
+  restorePersonalInput('Loc','');
+  restorePersonalInput('Stake','');
 
-        $('dongInput').value=0;
+  $('personalScoreInput').value='';
+  setScoreSign($('personalSignBtn'),false);
 
-        $('jiangInput').value=1;
+  $('pHandSelect').value='';
+  $('pTaiSelect').value='';
+  $('manageLocArea').style.display='none';
+ }
 
-    }else{
-
-        restorePersonalInput('Loc','');
-
-        restorePersonalInput('Stake','');
-
-        $('personalScoreInput').value='';
-
-        setScoreSign($('personalSignBtn'),false);
-
-        $('pHandSelect').value='';
-
-        $('pTaiSelect').value='';
-
-        $('manageLocArea').style.display='none';
-    }
-
-    showError('');
+ showError('');
 }
 
-/* ==========================================
-   年度英雄榜
-   ========================================== */
+/* 共用數字處理 */
+function asNumber(value){
+ const n=Number(value);
+ return Number.isFinite(n)?n:0;
+}
+
+function formattedScore(n,currency=false){
+ return (n>0?'+':n<0?'-':'')+
+  (currency?'$':'')+
+  Math.abs(n).toLocaleString('zh-TW');
+}
+
+function scoreColor(n){
+ return n>0?'win-text':n<0?'lose-text':'zero-text';
+}
+
+/* 支援舊版 Firebase 戰績格式 */
+function playersIn(rec){
+ return Object.values(rec.details||{})
+  .filter(p=>p&&p.name);
+}
 
 function rankingLabel(){
-
-    return rankingPeriod==='ALL'
-        ?'總榜'
-        :rankingPeriod+' 年度榜';
+ return rankingPeriod==='ALL'?
+  '總榜':rankingPeriod+' 年度榜';
 }
 
+/* 年度英雄榜 */
 function renderRanking(){
+ if(currentLocType!=='group')return;
 
-    if(currentLocType!=='group')return;
+ const years=recordYears();
 
-    const years=recordYears();
+ years.add(todayTW().slice(0,4));
 
-    years.add(todayTW().slice(0,4));
+ if(rankingPeriod!=='ALL'){
+  years.add(rankingPeriod);
+ }
 
-    if(rankingPeriod!=='ALL'){
-        years.add(rankingPeriod);
-    }
+ const periods=[
+  ...new Set([
+   'ALL',
+   '2026',
+   '2027',
+   ...[...years].sort().reverse()
+  ])
+ ];
 
-    const periods=[
-        ...new Set([
-            'ALL',
-            '2026',
-            '2027',
-            ...[...years].sort().reverse()
-        ])
-    ];
+ const tabs=$('rankingTabs');
 
-    const tabs=$('rankingTabs');
+ if(tabs.dataset.periods!==periods.join(',')){
+  tabs.dataset.periods=periods.join(',');
+  tabs.textContent='';
 
-    if(tabs.dataset.periods!==periods.join(',')){
+  for(const period of periods){
+   const btn=make(
+    'button',
+    '',
+    period==='ALL'?'總榜':period
+   );
 
-        tabs.dataset.periods=periods.join(',');
+   btn.type='button';
+   btn.dataset.period=period;
+   btn.setAttribute('aria-controls','groupStatsTable');
 
-        tabs.textContent='';
+   tabs.appendChild(btn);
+  }
+ }
 
-        for(const period of periods){
+ for(const btn of tabs.children){
+  btn.setAttribute(
+   'aria-pressed',
+   String(btn.dataset.period===rankingPeriod)
+  );
+ }
 
-            const btn=make(
-                'button',
-                '',
-                period==='ALL'?'總榜':period
-            );
+ rankingRecords=rankingPeriod==='ALL'?
+  localRecords:
+  localRecords.filter(rec=>
+   rec.date.startsWith(rankingPeriod+'-')
+  );
 
-            btn.type='button';
+ const totals=new Map();
 
-            btn.dataset.period=period;
+ for(const rec of rankingRecords){
+  for(const p of playersIn(rec)){
+   totals.set(
+    p.name,
+    (totals.get(p.name)||0)+asNumber(p.score)
+   );
+  }
+ }
 
-            tabs.appendChild(btn);
-        }
-    }
+ const sorted=[...totals].sort((a,b)=>b[1]-a[1]);
 
-    for(const btn of tabs.children){
+ const body=$('summaryBody');
+ body.textContent='';
 
-        btn.setAttribute(
-            'aria-pressed',
-            String(btn.dataset.period===rankingPeriod)
-        );
-    }
+ const title=rankingPeriod==='ALL'?
+  '全部年份':rankingLabel();
 
-    rankingRecords=rankingPeriod==='ALL'
-        ?localRecords
-        :localRecords.filter(rec=>
-            rec.date.startsWith(rankingPeriod+'-')
-        );
+ const count=recordsStatus==='ready'?
+  rankingRecords.length+' 場 · '+sorted.length+' 位牌友':'';
 
-    const totals=new Map();
+ setContents(
+  $('rankingSummary'),
+  make('strong','',title),
+  make('span','',count)
+ );
 
-    for(const rec of rankingRecords){
+ $('groupStatsTable').setAttribute(
+  'aria-label',
+  rankingLabel()+'累積輸贏'
+ );
 
-        for(const p of playersIn(rec)){
+ $('rankingHint').hidden=sorted.length===0;
 
-            totals.set(
-                p.name,
-                (totals.get(p.name)||0)+asNumber(p.score)
-            );
-        }
-    }
+ if(sorted.length===0){
+  const message=recordsStatus==='loading'?
+   '戰績載入中…':
+   recordsStatus==='error'?
+   '無法讀取戰績':
+   rankingPeriod==='ALL'?
+   '目前還沒有戰績':
+   rankingPeriod+' 年尚無戰績';
 
-    const sorted=[...totals].sort((a,b)=>b[1]-a[1]);
+  const cell=make('td','rank-empty',message);
+  cell.colSpan=3;
 
-    const body=$('summaryBody');
+  body.insertRow().appendChild(cell);
+ }
 
-    body.textContent='';
+ sorted.forEach(([name,score],index)=>{
+  const row=body.insertRow();
 
-    const title=rankingPeriod==='ALL'
-        ?'全部年份'
-        :rankingLabel();
+  if(index===0){
+   row.className='rank-leader';
+  }
 
-    const count=recordsStatus==='ready'
-        ?rankingRecords.length+' 場 · '+sorted.length+' 位牌友'
-        :'';
+  const boss=sorted.length>1&&index===sorted.length-1;
 
-    setContents(
-        $('rankingSummary'),
-        make('strong','',title),
-        make('span','',count)
-    );
+  const badgeText=boss?
+   '👑 老闆':
+   (['🥇','🥈','🥉'][index]||String(index+1));
 
-    $('rankingHint').hidden=sorted.length===0;
+  const badgeStyle=boss?'boss':index<3?index+1:'other';
 
-    if(sorted.length===0){
+  const badge=make(
+   'span',
+   'rank-badge rank-'+badgeStyle,
+   badgeText
+  );
 
-        const message=recordsStatus==='loading'
-            ?'戰績載入中…'
-            :recordsStatus==='error'
-            ?'無法讀取戰績'
-            :rankingPeriod==='ALL'
-            ?'目前還沒有戰績'
-            :rankingPeriod+' 年尚無戰績';
+  badge.setAttribute('aria-label','第 '+(index+1)+' 名');
 
-        const cell=make('td','rank-empty',message);
+  row.insertCell().appendChild(badge);
 
-        cell.colSpan=3;
+  const playerBtn=make('button','rank-player',name);
 
-        body.insertRow().appendChild(cell);
-    }
+  playerBtn.type='button';
+  playerBtn.setAttribute('aria-haspopup','dialog');
 
-    sorted.forEach(([name,score],index)=>{
+  row.insertCell().appendChild(playerBtn);
 
-        const row=body.insertRow();
+  const total=row.insertCell();
 
-        if(index===0){
-            row.className='rank-leader';
-        }
+  total.className=scoreColor(score);
+  total.textContent=formattedScore(score);
 
-        const boss=sorted.length>1&&index===sorted.length-1;
+  row.onclick=()=>showMatchBook(name);
+ });
 
-        const badgeText=boss
-            ?'👑 老闆'
-            :(['🥇','🥈','🥉'][index]||String(index+1));
-
-        const badgeStyle=boss
-            ?'boss'
-            :index<3
-            ?index+1
-            :'other';
-
-        const badge=make(
-            'span',
-            'rank-badge rank-'+badgeStyle,
-            badgeText
-        );
-
-        row.insertCell().appendChild(badge);
-
-        const playerBtn=make('button','rank-player',name);
-
-        playerBtn.type='button';
-
-        playerBtn.setAttribute('aria-haspopup','dialog');
-
-        row.insertCell().appendChild(playerBtn);
-
-        const total=row.insertCell();
-
-        total.className=scoreColor(score);
-
-        total.textContent=formattedScore(score);
-
-        /* V3.2 使用全新的明細函式 */
-        row.onclick=()=>showMatchBook(name);
-    });
-
-    /* 雲端修改後，同步更新已開啟的明細 */
-    if(modalName!==null){
-
-        showMatchBook(modalName);
-    }
+ if(modalName!==null){
+  showMatchBook(modalName);
+ }
 }
 
-/* 同一天打多場的辨識 */
-function sameDayLabels(){
-
-    const counts=new Map();
-
-    const labels=new Map();
-
-    for(const rec of rankingRecords){
-
-        counts.set(
-            rec.date,
-            (counts.get(rec.date)||0)+1
-        );
-    }
-
-    const repeated=new Set(
-        [...counts]
-            .filter(([,n])=>n>1)
-            .map(([date])=>date)
-    );
-
-    for(const rec of rankingRecords){
-
-        if(!repeated.has(rec.date))continue;
-
-        const n=counts.get(rec.date);
-
-        labels.set(rec.id,'同日第 '+n+' 筆');
-
-        counts.set(rec.date,n-1);
-    }
-
-    return labels;
-}
-
-/* ==========================================
-   V3.2 核心修正版
-   完整重新製作個人戰績及單場明細
-   ========================================== */
-
-/* 取得所有可展開的牌局 */
-function matchRows(){
-
-    return [
-        ...$('playerStatsList').querySelectorAll('.match-switch')
-    ];
-}
-
-/* 更新全部展開按鈕 */
-function syncAll(){
-
-    const rows=matchRows();
-
-    $('allMatches').disabled=!rows.length;
-
-    $('allMatches').textContent=
-        rows.length&&rows.every(x=>x.checked)
-            ?'全部收合'
-            :'全部展開';
-}
-
-/* 一鍵全部展開 */
-$('allMatches').onclick=()=>{
-
-    const rows=matchRows();
-
-    const open=rows.some(x=>!x.checked);
-
-    rows.forEach(x=>{
-        x.checked=open;
-    });
-
-    syncAll();
-};
-
-/* 開啟牌友戰績 */
-function showMatchBook(name){
-
-    const list=$('playerStatsList');
-
-    const first=modalName===null;
-
-    const scroll=first?0:list.scrollTop;
-
-    /* 記住已展開的資料 */
-    const opened=new Set(
-        matchRows()
-            .filter(x=>x.checked)
-            .map(x=>x.dataset.key)
-    );
-
-    if(first){
-
-        oldOverflow=document.body.style.overflow;
-
-        document.body.style.overflow='hidden';
-    }
-
-    modalName=name;
-
-    $('playerStatsTitle').textContent=
-        name+' · '+rankingLabel();
-
-    const labels=sameDayLabels();
-
-    const frag=document.createDocumentFragment();
-
-    let count=0;
-
-    let total=0;
-
-    for(const rec of rankingRecords){
-
-        const people=playersIn(rec);
-
-        const mine=people.filter(p=>p.name===name);
-
-        if(!mine.length)continue;
-
-        const n=mine.reduce(
-            (s,p)=>s+asNumber(p.score),
-            0
-        );
-
-        count++;
-
-        total+=n;
-
-        /* 建立每一場的獨立卡片 */
-        const box=make('section','match');
-
-        /* 每一場都使用獨立的原生開關 */
-        const sw=make('input','match-switch');
-
-        sw.type='checkbox';
-
-        sw.id='mj32-'+(++rowSerial);
-
-        sw.dataset.key=rec.id;
-
-        sw.checked=opened.has(rec.id);
-
-        /* 點擊日期、時間、金額、按鈕都會切換開關 */
-        const label=make('label','match-label');
-
-        label.htmlFor=sw.id;
-
-        const date=make('span','match-date',rec.date);
-
-        const saved=saveTime(rec);
-
-        const sub=[
-            labels.get(rec.id),
-            saved&&'儲存 '+saved
-        ].filter(Boolean).join(' · ');
-
-        if(sub){
-
-            date.append(
-                make('small','',sub)
-            );
-        }
-
-        /* 實際按鈕文字 */
-        const control=make('span','match-control');
-
-        control.append(
-            make('span','more','看明細'),
-            make('span','less','收合')
-        );
-
-        label.append(
-            date,
-            make(
-                'span',
-                'match-amount '+scoreColor(n),
-                formattedScore(n)
-            ),
-            control
-        );
-
-        /* 預設已顯示本場所有人的輸贏 */
-        const grid=make('div','match-grid');
-
-        for(const p of people){
-
-            const line=make(
-                'div',
-                'match-person'+(
-                    p.name===name?' chosen':''
-                )
-            );
-
-            const x=asNumber(p.score);
-
-            line.append(
-                make('span','',p.name),
-                make(
-                    'b',
-                    scoreColor(x),
-                    formattedScore(x)
-                )
-            );
-
-            grid.append(line);
-        }
-
-        /* 展開後額外顯示的資訊 */
-        const extra=make('div','match-extra');
-
-        extra.append(
-
-            make(
-                'div',
-                '',
-                $('currentLocationName').textContent
-            ),
-
-            make(
-                'div',
-                '',
-                people.length+' 人 · '+
-                asNumber(rec.jiangCount)+' 將 · 東錢 $'+
-                asNumber(rec.dongQian).toLocaleString('zh-TW')
-            )
-        );
-
-        /* 本場大牌 */
-        const h=rec.highlight;
-
-        if(h&&h.hand){
-
-            const parts=[
-                h.player,
-                h.hand,
-                asNumber(h.tai)>0?h.tai+' 台':''
-            ].filter(Boolean);
-
-            extra.append(
-                make(
-                    'div',
-                    '',
-                    '🏆 '+parts.join(' · ')
-                )
-            );
-        }
-
-        /* 儲存時間 */
-        if(saved){
-
-            extra.append(
-                make(
-                    'div',
-                    'period-note',
-                    '最後儲存時間（台灣） '+saved
-                )
-            );
-        }
-
-        /* 展開後調整閱讀位置 */
-        sw.onchange=()=>{
-
-            syncAll();
-
-            if(
-                sw.checked&&
-                box.getBoundingClientRect().bottom>
-                list.getBoundingClientRect().bottom
-            ){
-
-                list.scrollTop+=
-                    box.getBoundingClientRect().top-
-                    list.getBoundingClientRect().top;
-            }
-        };
-
-        /* 排列順序對應 CSS 的原生開關 */
-        box.append(
-            sw,
-            label,
-            grid,
-            extra
-        );
-
-        frag.append(box);
-    }
-
-    if(!count){
-
-        frag.append(
-            make('p','period-note','這段期間沒有戰績。')
-        );
-    }
-
-    setContents(list,frag);
-
-    /* 顯示該玩家總計 */
-    setContents(
-
-        $('playerStatsTotal'),
-
-        make(
-            'span',
-            'period-note',
-            '共 '+count+' 場'
-        ),
-
-        make(
-            'span',
-            scoreColor(total),
-            '總計 '+formattedScore(total)
-        )
-    );
-
-    $('playerStatsModal').style.display='flex';
-
-    list.scrollTop=scroll;
-
-    syncAll();
-
-    if(first){
-
-        $('closePlayerStatsBtn').focus({
-            preventScroll:true
-        });
-    }
-}
-
-/* 關閉牌友戰績 */
-function closePlayerStats(){
-
-    const name=modalName;
-
-    modalName=null;
-
-    $('playerStatsModal').style.display='none';
-
-    $('playerStatsList').textContent='';
-
-    if(name!==null){
-
-        document.body.style.overflow=oldOverflow;
-
-        const btn=[
-            ...document.querySelectorAll('.rank-player')
-        ].find(b=>b.textContent===name);
-
-        if(btn){
-
-            btn.focus({
-                preventScroll:true
-            });
-        }
-    }
-}
-
-/* 電腦版 ESC 及 Tab */
-document.addEventListener('keydown',e=>{
-
-    if(modalName===null)return;
-
-    if(e.key==='Escape'){
-
-        const row=matchRows().find(x=>x.checked);
-
-        if(row){
-
-            row.checked=false;
-
-            syncAll();
-
-            row.focus();
-
-        }else{
-
-            closePlayerStats();
-        }
-    }
-
-    if(e.key==='Tab'){
-
-        const items=[
-            ...$('playerStatsModal').querySelectorAll(
-                'button:not(:disabled),input'
-            )
-        ];
-
-        const first=items[0];
-
-        const last=items[items.length-1];
-
-        if(e.shiftKey&&document.activeElement===first){
-
-            e.preventDefault();
-
-            last.focus();
-
-        }else if(!e.shiftKey&&document.activeElement===last){
-
-            e.preventDefault();
-
-            first.focus();
-        }
-    }
+/* 儲存時間使用台灣時間 */
+const saveClockTW=new Intl.DateTimeFormat('en-GB',{
+ timeZone:'Asia/Taipei',
+ hour:'2-digit',
+ minute:'2-digit',
+ hourCycle:'h23'
 });
 
-/* ==========================================
-   台灣時間自動跨年
-   ========================================== */
+function saveTime(rec){
+ const ms=Number(rec.timestamp);
+ const time=new Date(ms);
 
+ if(!(ms>0)||!Number.isFinite(time.getTime())){
+  return '';
+ }
+
+ const parts=Object.fromEntries(
+  twDateFormatter.formatToParts(time).map(p=>[p.type,p.value])
+ );
+
+ const day=[parts.year,parts.month,parts.day].join('-');
+
+ return (day===rec.date?'':day+' ')+saveClockTW.format(time);
+}
+
+/* 同一天多場保留獨立紀錄 */
+function sameDayLabels(){
+ const counts=new Map();
+ const labels=new Map();
+
+ for(const rec of rankingRecords){
+  counts.set(rec.date,(counts.get(rec.date)||0)+1);
+ }
+
+ const repeated=new Set(
+  [...counts]
+   .filter(([,n])=>n>1)
+   .map(([date])=>date)
+ );
+
+ for(const rec of rankingRecords){
+  if(!repeated.has(rec.date))continue;
+
+  const n=counts.get(rec.date);
+
+  labels.set(rec.id,'同日第 '+n+' 筆');
+
+  counts.set(rec.date,n-1);
+ }
+
+ return labels;
+}
+
+/* ====================================
+   V3.3 簡潔版個人戰績明細
+   預設收合，日期和金額整列均可點擊
+   ==================================== */
+
+let modalName=null;
+let oldOverflow='';
+let rowSerial=0;
+
+function matchRows(){
+ return [
+  ...$('playerStatsList').querySelectorAll('.match-switch')
+ ];
+}
+
+function showMatchBook(name){
+ const list=$('playerStatsList');
+ const first=modalName===null;
+
+ const scroll=first?0:list.scrollTop;
+
+ /* 僅在相同視窗收到即時更新時保留展開狀態 */
+ const opened=new Set(
+  (modalName===name?matchRows():[])
+   .filter(x=>x.checked)
+   .map(x=>x.dataset.key)
+ );
+
+ if(first){
+  oldOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+ }
+
+ modalName=name;
+
+ $('playerStatsTitle').textContent=
+  name+' · '+rankingLabel();
+
+ const labels=sameDayLabels();
+ const frag=document.createDocumentFragment();
+
+ let count=0;
+ let total=0;
+
+ for(const rec of rankingRecords){
+
+  const people=playersIn(rec);
+  const mine=people.filter(p=>p.name===name);
+
+  if(!mine.length)continue;
+
+  const n=mine.reduce(
+   (s,p)=>s+asNumber(p.score),0
+  );
+
+  count++;
+  total+=n;
+
+  const box=make('section','match');
+
+  /* 每一筆戰績都有獨立開關 */
+  const sw=make('input','match-switch');
+
+  sw.type='checkbox';
+  sw.id='mj33-'+(++rowSerial);
+  sw.dataset.key=rec.id;
+
+  /* 第一次開啟時全部為收合狀態 */
+  sw.checked=opened.has(rec.id);
+
+  /* 日期與金額位在同一個可點擊區域 */
+  const label=make('label','match-label');
+
+  label.htmlFor=sw.id;
+
+  const date=make('span','match-date',rec.date);
+
+  const saved=saveTime(rec);
+
+  if(labels.has(rec.id)){
+   date.append(
+    make('small','',labels.get(rec.id))
+   );
+  }
+
+  const amount=make(
+   'span',
+   'match-amount '+scoreColor(n),
+   formattedScore(n)
+  );
+
+  label.append(date,amount);
+
+  /* 以下明細預設完全隱藏 */
+  const grid=make('div','match-grid');
+
+  for(const p of people){
+
+   const line=make(
+    'div',
+    'match-person'+(p.name===name?' chosen':'')
+   );
+
+   const x=asNumber(p.score);
+
+   line.append(
+    make('span','',p.name),
+    make('b',scoreColor(x),formattedScore(x))
+   );
+
+   grid.append(line);
+  }
+
+  const extra=make('div','match-extra');
+
+  extra.append(
+   make('div','',$('currentLocationName').textContent),
+
+   make(
+    'div',
+    '',
+    people.length+' 人 · '+
+    asNumber(rec.jiangCount)+' 將 · 東錢 $'+
+    asNumber(rec.dongQian).toLocaleString('zh-TW')
+   )
+  );
+
+  const h=rec.highlight;
+
+  if(h&&h.hand){
+   extra.append(
+    make(
+     'div',
+     '',
+     '🏆 '+[
+      h.player,
+      h.hand,
+      asNumber(h.tai)>0?h.tai+' 台':''
+     ].filter(Boolean).join(' · ')
+    )
+   );
+  }
+
+  /* 儲存時間只有點開後才顯示 */
+  if(saved){
+   extra.append(
+    make(
+     'div',
+     'period-note',
+     '最後儲存時間（台灣） '+saved
+    )
+   );
+  }
+
+  /* 展開靠近底部的紀錄時，自動捲動到可閱讀位置 */
+  sw.onchange=()=>{
+   if(
+    sw.checked&&
+    box.getBoundingClientRect().bottom>
+    list.getBoundingClientRect().bottom
+   ){
+    list.scrollTop+=
+     box.getBoundingClientRect().top-
+     list.getBoundingClientRect().top;
+   }
+  };
+
+  box.append(sw,label,grid,extra);
+  frag.append(box);
+ }
+
+ if(!count){
+  frag.append(
+   make('p','period-note','這段期間沒有戰績。')
+  );
+ }
+
+ setContents(list,frag);
+
+ setContents(
+  $('playerStatsTotal'),
+  make('span','period-note','共 '+count+' 場'),
+  make(
+   'span',
+   scoreColor(total),
+   '總計 '+formattedScore(total)
+  )
+ );
+
+ $('playerStatsModal').style.display='flex';
+
+ list.scrollTop=scroll;
+
+ if(first){
+  $('closePlayerStatsBtn').focus({
+   preventScroll:true
+  });
+ }
+}
+
+function closePlayerStats(){
+ const name=modalName;
+
+ modalName=null;
+
+ $('playerStatsModal').style.display='none';
+
+ /* 關閉後清除展開狀態，下次重新收合 */
+ $('playerStatsList').textContent='';
+
+ if(name!==null){
+  document.body.style.overflow=oldOverflow;
+
+  const btn=[
+   ...document.querySelectorAll('.rank-player')
+  ].find(b=>b.textContent===name);
+
+  if(btn){
+   btn.focus({preventScroll:true});
+  }
+ }
+}
+
+document.addEventListener('keydown',e=>{
+ if(modalName===null)return;
+
+ if(e.key==='Escape'){
+  const row=matchRows().find(x=>x.checked);
+
+  if(row){
+   row.checked=false;
+   row.focus();
+  }else{
+   closePlayerStats();
+  }
+ }
+
+ if(e.key==='Tab'){
+  const items=[
+   ...$('playerStatsModal').querySelectorAll(
+    'button:not(:disabled),input'
+   )
+  ];
+
+  const first=items[0];
+  const last=items[items.length-1];
+
+  if(e.shiftKey&&document.activeElement===first){
+   e.preventDefault();
+   last.focus();
+  }else if(!e.shiftKey&&document.activeElement===last){
+   e.preventDefault();
+   first.focus();
+  }
+ }
+});
+
+/* 台灣時間跨年自動更新 */
 function refreshCalendar(){
+ const day=todayTW();
 
-    const day=todayTW();
+ if(day===calendarDayTW)return;
 
-    if(day===calendarDayTW)return;
+ const previous=calendarDayTW;
 
-    const previous=calendarDayTW;
+ calendarDayTW=day;
 
-    calendarDayTW=day;
+ const dateInput=$('dateInput');
 
-    const dateInput=$('dateInput');
+ if(
+  !currentEditId&&
+  dateInput.value===previous&&
+  !dateInput.dataset.manual
+ ){
+  dateInput.value=day;
+ }
 
-    if(
-        !currentEditId&&
-        dateInput.value===previous&&
-        !dateInput.dataset.manual
-    ){
+ if(previous.slice(0,4)!==day.slice(0,4)){
 
-        dateInput.value=day;
-    }
+  if(rankingPeriod===previous.slice(0,4)){
+   rankingPeriod=day.slice(0,4);
+  }
 
-    if(previous.slice(0,4)!==day.slice(0,4)){
-
-        if(rankingPeriod===previous.slice(0,4)){
-
-            rankingPeriod=day.slice(0,4);
-        }
-
-        renderRanking();
-    }
+  renderRanking();
+ }
 }
 
-/* 統一更新 */
+/* 畫面更新 */
 function render(){
+ if(currentLocType==='group'){
+  renderRanking();
+ }
 
-    if(currentLocType==='group'){
-        renderRanking();
-    }
-
-    renderHistoryAndStats();
+ renderHistoryAndStats();
 }
 
-/* ==========================================
-   歷史紀錄
-   ========================================== */
-
+/* 歷史紀錄篩選獨立於英雄榜 */
 function renderHistoryAndStats(){
+ const filterYear=$('filterYear').value;
+ const filterMonth=$('filterMonth').value;
 
-    const filterYear=$('filterYear').value;
+ const prefix=filterMonth||
+  (filterYear==='ALL'?'':filterYear);
 
-    const filterMonth=$('filterMonth').value;
+ displayRecords=prefix?
+  localRecords.filter(rec=>rec.date.startsWith(prefix+'-')):
+  localRecords;
 
-    const prefix=filterMonth||
-        (filterYear==='ALL'?'':filterYear);
+ const list=$('historyList');
+ list.textContent='';
 
-    displayRecords=prefix
-        ?localRecords.filter(rec=>rec.date.startsWith(prefix+'-'))
-        :localRecords;
+ if(!displayRecords.length){
+  const empty=make(
+   'p',
+   'period-note',
+   recordsStatus==='loading'?
+   '載入中…':
+   recordsStatus==='error'?
+   '無法讀取戰績':'無紀錄'
+  );
 
-    const list=$('historyList');
+  empty.style.textAlign='center';
+  list.appendChild(empty);
+ }
 
-    list.textContent='';
+ const group=currentLocType==='group';
 
-    if(!displayRecords.length){
+ for(const rec of displayRecords){
 
-        const empty=make(
-            'p',
-            'period-note',
-            recordsStatus==='loading'
-                ?'載入中…'
-                :recordsStatus==='error'
-                ?'無法讀取戰績'
-                :'無紀錄'
-        );
+  const item=make('div','history-item');
 
-        empty.style.textAlign='center';
+  if(isBatchMode){
+   const checkbox=make('input','batch-checkbox');
 
-        list.appendChild(empty);
-    }
+   checkbox.type='checkbox';
+   checkbox.value=rec.id;
 
-    const group=currentLocType==='group';
+   checkbox.setAttribute(
+    'aria-label',
+    '選取 '+rec.date+' 紀錄'
+   );
 
-    for(const rec of displayRecords){
+   item.appendChild(checkbox);
+  }
 
-        const item=make('div','history-item');
+  const content=make('div','history-content');
+  const header=make('div','history-header');
 
-        if(isBatchMode){
+  header.appendChild(
+   make('span','history-date',rec.date)
+  );
 
-            const checkbox=make('input','batch-checkbox');
+  header.insertAdjacentHTML(
+   'beforeend',
+   getHolidayTag(rec.date)
+  );
 
-            checkbox.type='checkbox';
+  content.appendChild(header);
 
-            checkbox.value=rec.id;
+  const info=label=>{
+   header.appendChild(
+    make('span','history-tag tag-info',label)
+   );
+  };
 
-            checkbox.setAttribute(
-                'aria-label',
-                '選取 '+rec.date+' 紀錄'
-            );
+  if(group){
 
-            item.appendChild(checkbox);
-        }
+   if(rec.jiangCount){
+    info('🀄 '+rec.jiangCount+'將');
+   }
 
-        const content=make('div','history-content');
+   if(rec.dongQian){
+    info('💰 東'+rec.dongQian);
+   }
 
-        content.style.flex='1';
+   const scores=make('div','history-scores');
 
-        const header=make('div','history-header');
+   for(const p of playersIn(rec)){
+    const line=make('div');
+    const n=asNumber(p.score);
 
-        header.appendChild(
-            make('span','history-date',rec.date)
-        );
+    line.append(
+     make('span','',p.name+' '),
+     make('span',scoreColor(n),formattedScore(n))
+    );
 
-        header.insertAdjacentHTML(
-            'beforeend',
-            getHolidayTag(rec.date)
-        );
+    scores.appendChild(line);
+   }
 
-        content.appendChild(header);
+   content.appendChild(scores);
 
-        const info=label=>{
+  }else{
 
-            header.appendChild(
-                make('span','history-tag tag-info',label)
-            );
-        };
+   info('📍 '+(rec.location||'未知'));
 
-        if(group){
+   const n=asNumber(rec.score);
 
-            if(rec.jiangCount){
+   const amount=make(
+    'div',
+    scoreColor(n),
+    formattedScore(n)
+   );
 
-                info('🀄 '+rec.jiangCount+'將');
-            }
+   amount.style.cssText=
+    'font-size:18px;font-weight:bold;margin-top:5px';
 
-            if(rec.dongQian){
+   content.appendChild(amount);
 
-                info('💰 東'+rec.dongQian);
-            }
+   if(rec.note){
+    content.appendChild(
+     make('div','period-note','📏 '+rec.note)
+    );
+   }
+  }
 
-            const scores=make('div','history-scores');
+  if(rec.highlight&&rec.highlight.hand){
+   const h=rec.highlight;
 
-            for(const p of playersIn(rec)){
+   const label='🏆 '+
+    (h.player?h.player+' · ':'')+
+    h.hand+
+    (h.tai?' '+h.tai+'台':'');
 
-                const line=make('div');
+   const highlight=make(
+    'span',
+    'history-tag tag-highlight',
+    label
+   );
 
-                const n=asNumber(p.score);
+   highlight.style.marginTop='4px';
+   content.appendChild(highlight);
+  }
 
-                line.append(
+  item.appendChild(content);
 
-                    make('span','',p.name+' '),
+  if(!isBatchMode){
 
-                    make(
-                        'span',
-                        scoreColor(n),
-                        formattedScore(n)
-                    )
-                );
+   const actions=make('div','history-actions');
 
-                scores.appendChild(line);
-            }
+   const edit=make('button','edit-btn','✎');
+   const remove=make('button','delete-btn','✕');
 
-            content.appendChild(scores);
+   edit.setAttribute(
+    'aria-label',
+    '修改 '+rec.date+' 紀錄'
+   );
 
-        }else{
+   remove.setAttribute(
+    'aria-label',
+    '刪除 '+rec.date+' 紀錄'
+   );
 
-            info('📍 '+(rec.location||'未知'));
+   edit.onclick=()=>editRecord(rec.id);
+   remove.onclick=()=>deleteRecord(rec.id);
 
-            const n=asNumber(rec.score);
+   actions.append(edit,remove);
+   item.appendChild(actions);
+  }
 
-            const amount=make(
-                'div',
-                scoreColor(n),
-                formattedScore(n)
-            );
+  list.appendChild(item);
+ }
 
-            amount.style.cssText=
-                'font-size:18px;font-weight:bold;margin-top:5px';
+ if(group){
 
-            content.appendChild(amount);
+  $('statsRange').textContent=filterMonth?
+   filterMonth.replace('-',' 年 ')+' 月':
+   (prefix?prefix+' 年':'全部年份');
 
-            if(rec.note){
+  renderGroupStats(displayRecords);
 
-                content.appendChild(
-                    make('div','period-note','📏 '+rec.note)
-                );
-            }
-        }
-
-        if(rec.highlight&&rec.highlight.hand){
-
-            const h=rec.highlight;
-
-            const label='🏆 '+
-                (h.player?h.player+' · ':'')+
-                h.hand+
-                (h.tai?' '+h.tai+'台':'');
-
-            const highlight=make(
-                'span',
-                'history-tag tag-highlight',
-                label
-            );
-
-            highlight.style.marginTop='4px';
-
-            content.appendChild(highlight);
-        }
-
-        item.appendChild(content);
-
-        if(!isBatchMode){
-
-            const actions=make('div','history-actions');
-
-            const edit=make('button','edit-btn','✎');
-
-            const remove=make('button','delete-btn','✕');
-
-            edit.setAttribute(
-                'aria-label',
-                '修改 '+rec.date+' 紀錄'
-            );
-
-            remove.setAttribute(
-                'aria-label',
-                '刪除 '+rec.date+' 紀錄'
-            );
-
-            edit.onclick=()=>editRecord(rec.id);
-
-            remove.onclick=()=>deleteRecord(rec.id);
-
-            actions.append(edit,remove);
-
-            item.appendChild(actions);
-        }
-
-        list.appendChild(item);
-    }
-
-    if(group){
-
-        $('statsRange').textContent=filterMonth
-            ?filterMonth.replace('-',' 年 ')+' 月'
-            :(prefix?prefix+' 年':'全部年份');
-
-        renderGroupStats(displayRecords);
-
-    }else{
-
-        renderPersonalStats(displayRecords);
-    }
+ }else{
+  renderPersonalStats(displayRecords);
+ }
 }
 
 /* 批次刪除 */
 function toggleBatchMode(){
+ isBatchMode=!isBatchMode;
 
-    isBatchMode=!isBatchMode;
+ $('batchToolbar').classList.toggle('hidden',!isBatchMode);
 
-    $('batchToolbar').classList.toggle(
-        'hidden',
-        !isBatchMode
-    );
-
-    renderHistoryAndStats();
+ renderHistoryAndStats();
 }
 
 function toggleSelectAll(){
+ const checkboxes=[
+  ...document.querySelectorAll('.batch-checkbox')
+ ];
 
-    const checkboxes=[
-        ...document.querySelectorAll('.batch-checkbox')
-    ];
+ const allChecked=checkboxes.every(cb=>cb.checked);
 
-    const allChecked=checkboxes.every(cb=>cb.checked);
-
-    checkboxes.forEach(cb=>{
-        cb.checked=!allChecked;
-    });
+ checkboxes.forEach(cb=>{
+  cb.checked=!allChecked;
+ });
 }
 
 async function deleteBatch(){
+ const ids=[
+  ...document.querySelectorAll('.batch-checkbox:checked')
+ ].map(cb=>cb.value);
 
-    const ids=[
-        ...document.querySelectorAll('.batch-checkbox:checked')
-    ].map(cb=>cb.value);
+ if(!ids.length){
+  alert('請先勾選要刪除的項目');
+  return;
+ }
 
-    if(!ids.length){
+ if(currentLocType==='group'&&!checkPassword()){
+  alert('❌ 密碼錯誤');
+  return;
+ }
 
-        alert('請先勾選要刪除的項目');
+ if(!confirm('⚠️ 確定要刪除這 '+ids.length+' 筆紀錄嗎？')){
+  return;
+ }
 
-        return;
-    }
+ const target=recordsRef;
 
-    if(currentLocType==='group'&&!checkPassword()){
+ try{
+  await target.update(
+   Object.fromEntries(ids.map(id=>[id,null]))
+  );
 
-        alert('❌ 密碼錯誤');
+  if(recordsRef!==target)return;
 
-        return;
-    }
+  if(ids.includes(currentEditId)){
+   cancelEdit();
+  }
 
-    if(!confirm('⚠️ 確定要刪除這 '+ids.length+' 筆紀錄嗎？')){
+  if(isBatchMode){
+   toggleBatchMode();
+  }
 
-        return;
-    }
+  alert('🗑️ 刪除成功！');
 
-    const target=recordsRef;
-
-    try{
-
-        await target.update(
-            Object.fromEntries(ids.map(id=>[id,null]))
-        );
-
-        if(recordsRef!==target)return;
-
-        if(ids.includes(currentEditId)){
-            cancelEdit();
-        }
-
-        if(isBatchMode){
-            toggleBatchMode();
-        }
-
-        alert('🗑️ 刪除成功！');
-
-    }catch(err){
-
-        alert('刪除失敗：'+err.message);
-    }
+ }catch(err){
+  alert('刪除失敗：'+err.message);
+ }
 }
 
-/* ==========================================
-   群組統計資料
-   ========================================== */
-
+/* 群組統計 */
 function renderGroupStats(records){
+ const monthly=new Map();
+ const yearly=new Map();
 
-    const monthly=new Map();
+ let totalJiang=0;
+ let totalDong=0;
+ let maxTai=null;
 
-    const yearly=new Map();
+ for(const rec of records){
+  const key=rec.date.slice(0,7);
+  const year=key.slice(0,4);
 
-    let totalJiang=0;
+  const row=monthly.get(key)||{
+   jiang:0,
+   dong:0
+  };
 
-    let totalDong=0;
+  const j=asNumber(rec.jiangCount);
+  const d=asNumber(rec.dongQian);
 
-    let maxTai=null;
+  row.jiang+=j;
+  row.dong+=d;
 
-    for(const rec of records){
+  monthly.set(key,row);
 
-        const key=rec.date.slice(0,7);
+  yearly.set(
+   year,
+   (yearly.get(year)||0)+j
+  );
 
-        const year=key.slice(0,4);
+  totalJiang+=j;
+  totalDong+=d;
 
-        const row=monthly.get(key)||{
-            jiang:0,
-            dong:0
-        };
+  if(
+   rec.highlight&&
+   asNumber(rec.highlight.tai)>
+   (maxTai?asNumber(maxTai.tai):0)
+  ){
+   maxTai=rec.highlight;
+  }
+ }
 
-        const j=asNumber(rec.jiangCount);
+ $('grandTotalJiang').textContent=
+  totalJiang.toLocaleString('zh-TW');
 
-        const d=asNumber(rec.dongQian);
+ $('grandTotalDong').textContent=
+  '$'+totalDong.toLocaleString('zh-TW');
 
-        row.jiang+=j;
+ $('maxTaiRecord').textContent=maxTai?
+  maxTai.player+' / '+maxTai.hand+' ('+maxTai.tai+'台)':
+  '尚無紀錄';
 
-        row.dong+=d;
+ const body=$('monthlyStatsBody');
+ body.textContent='';
 
-        monthly.set(key,row);
+ if(!monthly.size){
+  const cell=body.insertRow().insertCell();
+  cell.colSpan=3;
+  cell.textContent='無資料';
+ }
 
-        yearly.set(
-            year,
-            (yearly.get(year)||0)+j
-        );
+ for(const key of [...monthly.keys()].sort().reverse()){
+  const line=body.insertRow();
+  const stats=monthly.get(key);
 
-        totalJiang+=j;
+  line.insertCell().textContent=key.replace('-',' / ');
+  line.insertCell().textContent=stats.jiang;
+  line.insertCell().textContent=
+   '$'+stats.dong.toLocaleString('zh-TW');
+ }
 
-        totalDong+=d;
+ const footer=$('yearlyStatsFoot');
 
-        if(
-            rec.highlight&&
-            asNumber(rec.highlight.tai)>
-            (maxTai?asNumber(maxTai.tai):0)
-        ){
+ footer.textContent='';
 
-            maxTai=rec.highlight;
-        }
-    }
-
-    $('grandTotalJiang').textContent=totalJiang;
-
-    $('grandTotalDong').textContent=
-        '$'+totalDong.toLocaleString('zh-TW');
-
-    $('maxTaiRecord').textContent=maxTai
-        ?(maxTai.player||'')+' / '+maxTai.hand+' ('+maxTai.tai+'台)'
-        :'尚無紀錄';
-
-    const body=$('monthlyStatsBody');
-
-    body.textContent='';
-
-    if(!monthly.size){
-
-        const cell=body.insertRow().insertCell();
-
-        cell.colSpan=3;
-
-        cell.textContent='無資料';
-    }
-
-    for(const key of [...monthly.keys()].sort().reverse()){
-
-        const line=body.insertRow();
-
-        const stats=monthly.get(key);
-
-        line.insertCell().textContent=
-            key.replace('-',' / ');
-
-        line.insertCell().textContent=stats.jiang;
-
-        line.insertCell().textContent=
-            '$'+stats.dong.toLocaleString('zh-TW');
-    }
-
-    const footer=$('yearlyStatsFoot');
-
-    footer.textContent='';
-
-    if(!$('filterMonth').value){
-
-        for(const year of [...yearly.keys()].sort().reverse()){
-
-            footer.appendChild(
-                make(
-                    'div',
-                    '',
-                    year+' 年合計 '+yearly.get(year)+' 將'
-                )
-            );
-        }
-    }
+ if(!$('filterMonth').value){
+  for(const year of [...yearly.keys()].sort().reverse()){
+   footer.appendChild(
+    make(
+     'div',
+     '',
+     year+' 年合計 '+yearly.get(year)+' 將'
+    )
+   );
+  }
+ }
 }
 
-/* ==========================================
-   私人金庫統計
-   ========================================== */
-
+/* 私人金庫統計 */
 function renderPersonalStats(records){
+ const years=new Map();
+ const locations=new Map();
 
-    const years=new Map();
+ let total=0;
 
-    const locations=new Map();
+ for(const rec of records){
+  const n=asNumber(rec.score);
+  const loc=rec.location||'未知';
 
-    let total=0;
+  locations.set(
+   loc,
+   (locations.get(loc)||0)+n
+  );
 
-    for(const rec of records){
+  total+=n;
 
-        const n=asNumber(rec.score);
+  const y=rec.date.slice(0,4);
+  const m=rec.date.slice(5,7);
 
-        const loc=rec.location||'未知';
+  const year=years.get(y)||{
+   total:0,
+   months:new Map()
+  };
 
-        locations.set(
-            loc,
-            (locations.get(loc)||0)+n
-        );
+  const month=year.months.get(m)||{
+   count:0,
+   score:0
+  };
 
-        total+=n;
+  month.count++;
+  month.score+=n;
+  year.total+=n;
 
-        const y=rec.date.slice(0,4);
+  year.months.set(m,month);
+  years.set(y,year);
+ }
 
-        const m=rec.date.slice(5,7);
+ const amount=$('personalTotalScore');
 
-        const year=years.get(y)||{
-            total:0,
-            months:new Map()
-        };
+ amount.textContent=formattedScore(total,true);
 
-        const month=year.months.get(m)||{
-            count:0,
-            score:0
-        };
+ amount.style.color=total>0?
+  'var(--win-color)':
+  total<0?'#187845':'#666';
 
-        month.count++;
+ $('personalTotalCount').textContent=records.length;
 
-        month.score+=n;
+ const list=$('personalLocationStats');
+ list.textContent='';
 
-        year.total+=n;
+ if(!locations.size){
+  list.appendChild(
+   make('div','loc-stat-item','暫無戰績')
+  );
+ }
 
-        year.months.set(m,month);
+ for(const [loc,score] of [...locations].sort((a,b)=>b[1]-a[1])){
 
-        years.set(y,year);
-    }
+  const line=make('div','loc-stat-item');
 
-    const amount=$('personalTotalScore');
+  line.append(
+   make('span','','📍 '+loc),
+   make(
+    'span',
+    scoreColor(score),
+    formattedScore(score,true)
+   )
+  );
 
-    amount.textContent=formattedScore(total,true);
+  list.appendChild(line);
+ }
 
-    amount.style.color=total>0
-        ?'var(--win-color)'
-        :total<0
-        ?'#187845'
-        :'#666';
+ const container=$('personalYearlyContainer');
+ container.textContent='';
 
-    $('personalTotalCount').textContent=records.length;
+ for(const y of [...years.keys()].sort().reverse()){
 
-    const list=$('personalLocationStats');
+  const data=years.get(y);
 
-    list.textContent='';
+  const cls=data.total>0?
+   'win':data.total<0?'lose':'';
 
-    if(!locations.size){
+  const card=make('div','year-card '+cls);
+  const header=make('div','year-header');
 
-        list.appendChild(
-            make('div','loc-stat-item','暫無戰績')
-        );
-    }
+  header.onclick=()=>toggleYear(header);
 
-    for(const [loc,score] of [...locations].sort((a,b)=>b[1]-a[1])){
+  const title=make('div','year-title');
 
-        const line=make('div','loc-stat-item');
+  title.append(
+   make('span','year-arrow','▼'),
+   y+'年'
+  );
 
-        line.append(
+  header.append(
+   title,
+   make(
+    'div',
+    'year-score '+scoreColor(data.total),
+    formattedScore(data.total,true)
+   )
+  );
 
-            make('span','','📍 '+loc),
+  const months=make('div','month-list');
 
-            make(
-                'span',
-                scoreColor(score),
-                formattedScore(score,true)
-            )
-        );
+  for(const m of [...data.months.keys()].sort().reverse()){
 
-        list.appendChild(line);
-    }
+   const val=data.months.get(m);
+   const item=make('div','month-item');
 
-    const container=$('personalYearlyContainer');
+   item.append(
+    make('span','month-name',m+'月'),
+    make('span','month-count',val.count+'場'),
+    make(
+     'span',
+     'month-score '+scoreColor(val.score),
+     formattedScore(val.score,true)
+    )
+   );
 
-    container.textContent='';
+   months.appendChild(item);
+  }
 
-    for(const y of [...years.keys()].sort().reverse()){
-
-        const data=years.get(y);
-
-        const cls=data.total>0
-            ?'win'
-            :data.total<0
-            ?'lose'
-            :'';
-
-        const card=make('div','year-card '+cls);
-
-        const header=make('div','year-header');
-
-        header.onclick=()=>toggleYear(header);
-
-        const title=make('div','year-title');
-
-        title.append(
-            make('span','year-arrow','▼'),
-            y+'年'
-        );
-
-        header.append(
-
-            title,
-
-            make(
-                'div',
-                'year-score '+scoreColor(data.total),
-                formattedScore(data.total,true)
-            )
-        );
-
-        const months=make('div','month-list');
-
-        for(const m of [...data.months.keys()].sort().reverse()){
-
-            const val=data.months.get(m);
-
-            const item=make('div','month-item');
-
-            item.append(
-
-                make('span','month-name',m+'月'),
-
-                make('span','month-count',val.count+'場'),
-
-                make(
-                    'span',
-                    'month-score '+scoreColor(val.score),
-                    formattedScore(val.score,true)
-                )
-            );
-
-            months.appendChild(item);
-        }
-
-        card.append(header,months);
-
-        container.appendChild(card);
-    }
+  card.append(header,months);
+  container.appendChild(card);
+ }
 }
 
 function toggleYear(header){
+ const expanded=header.classList.toggle('year-expanded');
 
-    const expanded=header.classList.toggle('year-expanded');
-
-    header.nextElementSibling.style.display=
-        expanded?'block':'none';
+ header.nextElementSibling.style.display=
+  expanded?'block':'none';
 }
 
-/* ==========================================
-   備份及 Excel 匯出
-   ========================================== */
-
+/* 匯出及備份 */
 function downloadText(data,type,name){
+ const url=URL.createObjectURL(
+  new Blob([data],{type})
+ );
 
-    const url=URL.createObjectURL(
-        new Blob([data],{type})
-    );
+ const link=document.createElement('a');
 
-    const link=document.createElement('a');
+ link.href=url;
+ link.download=name;
 
-    link.href=url;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
 
-    link.download=name;
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-    setTimeout(()=>{
-        URL.revokeObjectURL(url);
-    },30000);
+ setTimeout(()=>{
+  URL.revokeObjectURL(url);
+ },30000);
 }
 
 function exportCSV(){
+ if(recordsStatus!=='ready'){
+  alert('尚未讀取戰績');
+  return;
+ }
 
-    if(recordsStatus!=='ready'){
+ const group=currentLocType==='group';
 
-        alert('請等待戰績載入完成');
+ const rows=[
+  group?
+  ['日期','將數','東錢','玩家','金額']:
+  ['日期','地點','金額','備註']
+ ];
 
-        return;
-    }
+ for(const rec of localRecords){
 
-    const group=currentLocType==='group';
+  if(group){
 
-    const rows=[
-        group
-            ?['日期','將數','東錢','玩家','金額']
-            :['日期','地點','金額','備註']
-    ];
+   playersIn(rec).forEach(p=>{
+    rows.push([
+     rec.date,
+     rec.jiangCount||0,
+     rec.dongQian||0,
+     p.name,
+     p.score
+    ]);
+   });
 
-    for(const rec of localRecords){
+  }else{
+   rows.push([
+    rec.date,
+    rec.location,
+    rec.score,
+    rec.note||''
+   ]);
+  }
+ }
 
-        if(group){
+ const csvCell=value=>{
+  const text=String(value??'').replace(/"/g,'""');
+  return '"'+text+'"';
+ };
 
-            playersIn(rec).forEach(p=>{
+ const data='\uFEFF'+rows.map(row=>
+  row.map(csvCell).join(',')
+ ).join('\r\n');
 
-                rows.push([
-                    rec.date,
-                    rec.jiangCount||0,
-                    rec.dongQian||0,
-                    p.name,
-                    p.score
-                ]);
-            });
-
-        }else{
-
-            rows.push([
-                rec.date,
-                rec.location,
-                rec.score,
-                rec.note||''
-            ]);
-        }
-    }
-
-    const csvCell=value=>
-        '"'+String(value??'').replace(/"/g,'""')+'"';
-
-    const data='\uFEFF'+rows.map(
-        row=>row.map(csvCell).join(',')
-    ).join('\r\n');
-
-    downloadText(
-        data,
-        'text/csv;charset=utf-8;',
-        '麻將_'+currentLocType+'_'+todayTW()+'.csv'
-    );
+ downloadText(
+  data,
+  'text/csv;charset=utf-8;',
+  '麻將_'+currentLocType+'_'+todayTW()+'.csv'
+ );
 }
 
 function backupData(){
+ if(recordsStatus!=='ready'){
+  alert('尚未讀取戰績');
+  return;
+ }
 
-    if(recordsStatus!=='ready'){
-
-        alert('請等待戰績載入完成');
-
-        return;
-    }
-
-    downloadText(
-        JSON.stringify(localRecords,null,2),
-        'application/json',
-        '麻將備份_'+todayTW()+'.json'
-    );
+ downloadText(
+  JSON.stringify(localRecords,null,2),
+  'application/json',
+  '麻將備份_'+todayTW()+'.json'
+ );
 }
 
-/* 匯入私人戰績 */
 function showImportModal(){
-
-    $('importModal').style.display='flex';
+ $('importModal').style.display='flex';
 }
 
 async function processImport(){
+ const json=$('importJsonArea').value.trim();
 
-    const json=$('importJsonArea').value.trim();
+ if(!json){
+  alert('請先貼上 JSON 資料！');
+  return;
+ }
 
-    if(!json){
+ if(currentLocType!=='personal'){
+  alert('⚠️ 請先切換到私人金庫再匯入！');
+  return;
+ }
 
-        alert('請先貼上 JSON 資料！');
+ try{
+  const data=JSON.parse(json);
 
-        return;
-    }
+  if(!Array.isArray(data)){
+   alert('格式錯誤，必須是 JSON 陣列 [ ... ]');
+   return;
+  }
 
-    if(currentLocType!=='personal'){
+  const updates={};
 
-        alert('⚠️ 請先切換到私人金庫再匯入！');
+  for(const item of data){
 
-        return;
-    }
+   if(
+    !item||
+    !/^\d{4}-\d{2}-\d{2}$/.test(item.date)||
+    item.score==null||
+    item.score===''||
+    !Number.isFinite(Number(item.score))
+   ){
+    alert('請檢查每筆紀錄的日期和金額。');
+    return;
+   }
 
-    try{
+   const entry={
+    date:item.date,
+    location:item.location||'自動匯入',
+    score:Number(item.score),
+    note:item.note||'',
+    timestamp:Date.now()
+   };
 
-        const data=JSON.parse(json);
+   if(item.highlight&&item.highlight.hand){
+    entry.highlight=item.highlight;
+   }
 
-        if(!Array.isArray(data)){
+   updates[recordsRef.push().key]=entry;
+  }
 
-            alert('格式錯誤：必須是 JSON 陣列');
+  if(!data.length){
+   alert('沒有可以匯入的資料');
+   return;
+  }
 
-            return;
-        }
+  if(!confirm('確定要匯入 '+data.length+' 筆私人戰績？')){
+   return;
+  }
 
-        const updates={};
+  await recordsRef.update(updates);
 
-        for(const item of data){
+  alert('✅ 成功匯入 '+data.length+' 筆資料！');
 
-            if(
-                !item||
-                !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(item.date)||
-                item.score==null||
-                item.score===''||
-                !Number.isFinite(Number(item.score))
-            ){
+  $('importModal').style.display='none';
+  $('importJsonArea').value='';
 
-                alert('請檢查每筆紀錄的日期和金額。');
-
-                return;
-            }
-
-            const entry={
-                date:item.date,
-                location:item.location||'自動匯入',
-                score:Number(item.score),
-                note:item.note||'',
-                timestamp:Date.now()
-            };
-
-            if(item.highlight&&item.highlight.hand){
-
-                entry.highlight=item.highlight;
-            }
-
-            updates[recordsRef.push().key]=entry;
-        }
-
-        if(!confirm('確定要新增匯入 '+data.length+' 筆戰績嗎？')){
-
-            return;
-        }
-
-        await recordsRef.update(updates);
-
-        alert('✅ 成功匯入 '+data.length+' 筆資料！');
-
-        $('importModal').style.display='none';
-
-        $('importJsonArea').value='';
-
-    }catch(err){
-
-        alert('❌ 匯入失敗：'+err.message);
-    }
+ }catch(err){
+  alert('❌ 匯入失敗：'+err.message);
+ }
 }
 
-/* ==========================================
-   啟動網頁
-   ========================================== */
-
+/* 啟動網頁 */
 function startApp(){
 
-    /* 英雄榜年度按鈕 */
-    $('rankingTabs').addEventListener('click',event=>{
+ $('rankingTabs').addEventListener('click',event=>{
 
-        const button=event.target.closest('button[data-period]');
+  const button=event.target.closest('button[data-period]');
 
-        if(!button||currentLocType!=='group')return;
+  if(!button||currentLocType!=='group')return;
 
-        const period=button.dataset.period;
+  const period=button.dataset.period;
 
-        if(rankingPeriod!==period){
+  if(rankingPeriod!==period){
+   rankingPeriod=period;
+   renderRanking();
+  }
+ });
 
-            rankingPeriod=period;
+ initSelectOptions();
+ initQuickSquads();
 
-            renderRanking();
-        }
-    });
+ $('dateInput').addEventListener('input',e=>{
+  e.target.dataset.manual='true';
+ });
 
-    initSelectOptions();
+ try{
+  firebase.initializeApp(firebaseConfig);
+  db=firebase.database();
 
-    initQuickSquads();
+ }catch(err){
 
-    $('dateInput').addEventListener('input',e=>{
+  recordsStatus='error';
 
-        e.target.dataset.manual='true';
-    });
+  $('statusText').textContent='無法連線';
 
-    /* 初始化 Firebase */
-    try{
+  resetForm();
+  render();
 
-        firebase.initializeApp(firebaseConfig);
+  showError('無法啟動 Firebase，請確認網路連線後重新整理。');
 
-        db=firebase.database();
+  $('saveBtn').disabled=true;
 
-    }catch(err){
+  console.error(err);
+  return;
+ }
 
-        recordsStatus='error';
+ let id,name,type;
 
-        $('statusText').textContent='無法連線';
+ try{
+  id=localStorage.getItem('mj_last_loc_id');
+  name=localStorage.getItem('mj_last_loc_name');
+  type=localStorage.getItem('mj_last_loc_type');
+ }catch(e){}
 
-        resetForm();
+ if(id&&name&&(type==='group'||type==='personal')){
+  initLocation(id,name,type);
+ }else{
+  initLocation('default','蕙儀家','group');
+ }
 
-        render();
+ renderLocationList();
 
-        showError('無法啟動 Firebase，請確認網路連線與資料庫設定後重新整理。');
+ db.ref('.info/connected').on('value',snap=>{
+  const online=snap.val()===true;
 
-        $('saveBtn').disabled=true;
+  $('statusText').textContent=online?
+   '已連線':'連線中...';
 
-        console.error(err);
+  $('dot').classList.toggle('connected',online);
+ });
 
-        return;
-    }
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+   refreshCalendar();
+  }
+ });
 
-    /* 恢復最後使用的帳本 */
-    let id,name,type;
+ window.addEventListener('pageshow',refreshCalendar);
+ window.addEventListener('focus',refreshCalendar);
 
-    try{
-
-        id=localStorage.getItem('mj_last_loc_id');
-
-        name=localStorage.getItem('mj_last_loc_name');
-
-        type=localStorage.getItem('mj_last_loc_type');
-
-    }catch(e){}
-
-    if(id&&name&&(type==='group'||type==='personal')){
-
-        initLocation(id,name,type);
-
-    }else{
-
-        initLocation('default','蕙儀家','group');
-    }
-
-    renderLocationList();
-
-    /* 雲端連線狀態 */
-    db.ref('.info/connected').on('value',snap=>{
-
-        const online=snap.val()===true;
-
-        $('statusText').textContent=online
-            ?'已連線'
-            :'連線中...';
-
-        $('dot').classList.toggle('connected',online);
-    });
-
-    /* 手機切換背景後，檢查是否跨日或跨年 */
-    document.addEventListener('visibilitychange',()=>{
-
-        if(!document.hidden){
-
-            refreshCalendar();
-        }
-    });
-
-    window.addEventListener('pageshow',refreshCalendar);
-
-    window.addEventListener('focus',refreshCalendar);
-
-    setInterval(refreshCalendar,60000);
+ setInterval(refreshCalendar,60000);
 }
 
-/* 將 HTML 按鈕需要使用的函式提供給網頁 */
+/* 提供 HTML 按鈕使用 */
 Object.assign(window,{
-    showLocationMenu,
-    closeLocationMenu,
-    createNewLocation,
-    closePlayerStats,
-    processImport,
-    addPlayerRow,
-    toggleHighlightInputs,
-    handlePersonalSelect,
-    toggleLocManager,
-    togglePersonalSign,
-    saveData,
-    togglePlayerManager,
-    cancelEdit,
-    handleYearFilter,
-    handleMonthFilter,
-    toggleBatchMode,
-    showImportModal,
-    backupData,
-    exportCSV,
-    toggleSelectAll,
-    deleteBatch,
-    handleNameChange,
-    toggleSign,
-    removePlayerRow
+ showLocationMenu,
+ closeLocationMenu,
+ createNewLocation,
+ closePlayerStats,
+ processImport,
+ addPlayerRow,
+ toggleHighlightInputs,
+ handlePersonalSelect,
+ toggleLocManager,
+ togglePersonalSign,
+ saveData,
+ togglePlayerManager,
+ cancelEdit,
+ handleYearFilter,
+ handleMonthFilter,
+ toggleBatchMode,
+ showImportModal,
+ backupData,
+ exportCSV,
+ toggleSelectAll,
+ deleteBatch,
+ handleNameChange,
+ toggleSign,
+ removePlayerRow
 });
 
-/* 啟動雀神記帳本 V3.2 */
 startApp();
 
 })();
